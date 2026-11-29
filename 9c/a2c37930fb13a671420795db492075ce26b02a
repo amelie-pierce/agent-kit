@@ -1,0 +1,41 @@
+README.md
+  s_3c4939d95f05b9::t_eb1dc308f38a60 416,470-477,624,632
+docs/features.md
+  s_3c4939d95f05b9::t_0449ccf5059267 3,113,115,251
+docs/user-guide.md
+  s_3c4939d95f05b9::t_e0483edb36fb3d 5,23,125,404,670,672-676,1153,1248,1484,1841,2114-2118,2120,2599,2695
+manifests/npm-codex/package-lock.json
+  s_3c4939d95f05b9::t_d3f41cbe581195 11,15-17,26-31,36-38,53-55,70-72,87-89,104-106,121-123
+manifests/npm-codex/package.json
+  s_3c4939d95f05b9::t_9e1a4452a5df5f 6
+manifests/pilot-skeleton.json
+  s_3c4939d95f05b9::t_609e11702204e0 3,79,91-92,97-98,103-104,109-110,935,947-948,953-954,959-960,965-966,1155
+test/doctor-update.test.mjs
+  s_3c4939d95f05b9::t_4ded1d340b1b67 297-329
+test/kit.test.mjs
+  s_1ed3b2880eaa2d::t_c3c2adcbfc47c3 39,41,43,540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ca2c37930fb13a671420795db492075ce26b02a",
+  "prompts": {},
+  "sessions": {
+    "s_1ed3b2880eaa2d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a13619-3485-7663-a1e5-4f589bc899ae",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    },
+    "s_3c4939d95f05b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2259c-3e9d-7fe3-91e9-de21a0971750",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
