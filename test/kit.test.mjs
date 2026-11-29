@@ -36,11 +36,11 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-22');
+  assert.equal(manifest.release, 'pilot-23');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.version.value, '657f0af6ccb54841f5cba81dd1674d1980b9f005');
+  assert.equal(firstmate.version.value, '453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
-  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, 'f3dcd3aedf85c868393d0895948d1c528411325e57bbe9c718cdc09512b76038');
+  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5');
   const zoetropePlugin = manifest.tools.find(x => x.id === 'zoetrope-herdr-plugin');
   assert.equal(zoetropePlugin.version.value, 'b1736f30d34e0ace87eb871b3d6fd1cc79f17c84');
   assert.equal(zoetropePlugin.artifacts['darwin-arm64'].sha256, '5843ffdb9b258b31ec26b5b74233b983aacfd9e65aaf35bafbff697fac1bad22');
@@ -537,7 +537,7 @@ test('the figma-cli version probe runs with disposable HOME and never writes the
 
 test('codex version probe runs with disposable HOME and never writes the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
-  writeFileSync(join(bin, 'codex'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.codex/tmp/arg0"\necho codex-cli 0.164.0\n', { mode: 0o755 });
+  writeFileSync(join(bin, 'codex'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.codex/tmp/arg0"\necho codex-cli 0.167.0\n', { mode: 0o755 });
   const context = { env: { HOME: home, PATH: bin }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   const result = run(['check', '--json', '--harness', 'codex'], manifest, context);

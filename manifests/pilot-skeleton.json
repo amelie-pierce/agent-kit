@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "pilot-22",
+  "release": "pilot-23",
   "nodeMinimum": "24.15.0",
   "tools": [
     {
@@ -76,7 +76,7 @@
       "classification": "shareable",
       "version": {
         "kind": "git-commit",
-        "value": "657f0af6ccb54841f5cba81dd1674d1980b9f005",
+        "value": "453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
         "status": "verified",
         "reason": "Commit verified on approved upstream."
       },
@@ -88,26 +88,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/657f0af6ccb54841f5cba81dd1674d1980b9f005",
-          "sha256": "f3dcd3aedf85c868393d0895948d1c528411325e57bbe9c718cdc09512b76038",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
+          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "darwin-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/657f0af6ccb54841f5cba81dd1674d1980b9f005",
-          "sha256": "f3dcd3aedf85c868393d0895948d1c528411325e57bbe9c718cdc09512b76038",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
+          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "linux-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/657f0af6ccb54841f5cba81dd1674d1980b9f005",
-          "sha256": "f3dcd3aedf85c868393d0895948d1c528411325e57bbe9c718cdc09512b76038",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
+          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },
         "linux-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/657f0af6ccb54841f5cba81dd1674d1980b9f005",
-          "sha256": "f3dcd3aedf85c868393d0895948d1c528411325e57bbe9c718cdc09512b76038",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
+          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },
@@ -932,7 +932,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "1.79.0",
+        "value": "1.106.1",
         "status": "verified",
         "reason": "Verified against the upstream release or commit."
       },
@@ -944,26 +944,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.79.0/no-mistakes-v1.79.0-darwin-arm64.tar.gz",
-          "sha256": "80c2f4b9b3d01cb5d60ca294226b41d7331408e6e5cf0400a576cf3ec25166d7",
+          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-darwin-arm64.tar.gz",
+          "sha256": "3105ae3ffd9f5f6dc27674302dcd126a89ba9c23d43ecb8be5e266ac52f1472c",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "darwin-x64": {
-          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.79.0/no-mistakes-v1.79.0-darwin-amd64.tar.gz",
-          "sha256": "97a7fa50be1ec0e07e4b00d38b4fc83b12dc961cbe1a4628a13a5b620662069b",
+          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-darwin-amd64.tar.gz",
+          "sha256": "a1df9a1e456e265c989ddb17968317f3d21bf80b23b9828cbd426777f279bfb1",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-arm64": {
-          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.79.0/no-mistakes-v1.79.0-linux-arm64.tar.gz",
-          "sha256": "eac3f8e494c7d2487594b7eb513e605e59588be4ce147390b8fd184a7e6a8b05",
+          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-linux-arm64.tar.gz",
+          "sha256": "8529f37d3b11a213abe9162851e84208e9c12e9d8ebf830e037f05e00558a656",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-x64": {
-          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.79.0/no-mistakes-v1.79.0-linux-amd64.tar.gz",
-          "sha256": "d178c8a5134763b8e5f6d82545a3a76285fbbcdc13d09020d1091ec80a3f8da6",
+          "url": "https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-linux-amd64.tar.gz",
+          "sha256": "fbf131356a278623a509b6b50ecb39c5375b1a82e7dcfc48e42d10e761416d1e",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
@@ -1152,7 +1152,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "0.164.0",
+        "value": "0.167.0",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm-codex/package-lock.json) from registry.npmjs.org."
       },
