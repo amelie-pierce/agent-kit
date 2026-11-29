@@ -2,7 +2,7 @@
 
 ## Status of this guide
 
-This guide describes the `pilot-22` kit. `pilot-21` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
+This guide describes the `pilot-23` kit. `pilot-22` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
 
 | Release | What it added |
 | --- | --- |
@@ -20,6 +20,7 @@ This guide describes the `pilot-22` kit. `pilot-21` is the previous version. Rel
 | `pilot-19` | Firstmate at `b69fcebc`, which removes the local-only bot's support, files, hooks, docs and tests from Firstmate; every other pin is as in `pilot-18`. An upgrade asks you to run `/updatefirstmate` first; see the [release note](../README.md#pins-and-approval) |
 | `pilot-21` | Adds OpenCode 2.3.2 as a separate Firstmate CLI choice, with a pinned npm lock, persistent TUI launcher and receipt-owned ambient helper plugin. Pins Firstmate at `657f0af6` for its OpenCode 2 project plugins and inherited Claude watcher repair. OpenCode's session digest, supervision wake and turn-end follow-up have passive TUI semantics. |
 | `pilot-22` | Adds OpenCode as a worker choice, alongside the OpenCode Firstmate CLI choice from `pilot-21`. All pins stay unchanged; upgrading from `pilot-21` needs no `/updatefirstmate`, while upgrading from `pilot-19` does. |
+| `pilot-23` | Re-pins Firstmate from `657f0af6` to `453d9ea0` (Codex workers can be steered again), no-mistakes from 1.79.0 to 1.106.1 and the Codex CLI from 0.164.0 to 0.167.0. Every other pin stays. Upgrading from `pilot-22` or `pilot-21` needs `/updatefirstmate` first. |
 
 **Branch-rule finder limits.** It may miss `feature/*` globs and tables headed `Naming convention`. It may over-count a sentence that mixes branch advice with a path, or file-name tables under a `Branching` heading. If this happens, record the project's branch pattern.
 
@@ -121,7 +122,7 @@ You install these yourself first. The installer checks them and tells you what i
 | Optional: Claude Code | 2.1.293 | <https://code.claude.com/docs/en/setup> (an older Claude Code cannot run the models the routing rules use). Needed for the Claude plugins |
 | Optional: Figma Desktop | — | <https://www.figma.com/downloads/>, only if you work with Figma |
 
-The kit installs the Codex CLI itself (version 0.164.0), so you do not install Codex first. If you say yes to Figma, it also installs the Figma CLI itself, so you do not install that either.
+The kit installs the Codex CLI itself (version 0.167.0), so you do not install Codex first. If you say yes to Figma, it also installs the Figma CLI itself, so you do not install that either.
 
 You also need:
 
@@ -400,7 +401,7 @@ AK="$HOME/Agentic/.tools/kit/<commit>/bin/agent-kit.mjs"
 node "$AK" doctor
 ```
 
-Healthy output starts with `Agent Kit doctor: pass (pilot-22)`. These lines are normal and expected: `UNKNOWN authenticated: …`, `UNKNOWN live-tested: …`, and `WARN jev: not ready: TYPESAFE_API_KEY is not set…` if you did not add a key. You should also see `PASS firstmate-fork: firstmate origin: … (approved fork)` and, with Codex, `PASS codex-full-access: codex full-access launch: on` (or `off`). A `FAIL` line is not normal: see A6.1 and A10.
+Healthy output starts with `Agent Kit doctor: pass (pilot-23)`. These lines are normal and expected: `UNKNOWN authenticated: …`, `UNKNOWN live-tested: …`, and `WARN jev: not ready: TYPESAFE_API_KEY is not set…` if you did not add a key. You should also see `PASS firstmate-fork: firstmate origin: … (approved fork)` and, with Codex, `PASS codex-full-access: codex full-access launch: on` (or `off`). A `FAIL` line is not normal: see A6.1 and A10.
 
 **3. Sign in to your agent CLIs yourself.** In the same Terminal window:
 
@@ -666,9 +667,13 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - If you skipped question 5b, change `<release>` in your PATH line (A2.7) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (A6.1).
 
-**Moving from `pilot-21` to `pilot-22`**, when you are asked to: run the reviewed upgrade plan. The Firstmate pin remains `657f0af6`, so no `/updatefirstmate` is needed. OpenCode is also available as a worker: rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. The kit never selects an OpenCode model. A fresh install may open on a free model that collects data; check `/models` and its provider terms before use. Lifecycle process checks now scope to the current account. Claude and Codex routing stays as saved.
+**Moving from `pilot-22` to `pilot-23`**, when you are asked to: run the reviewed upgrade plan and complete `/updatefirstmate` in the Firstmate home before applying. The plan shows `Release: pilot-22 -> pilot-23` and a Firstmate pin line (`657f0af6` -> `453d9ea0`) asking for it; rerun upgrade after `/updatefirstmate`. It also moves no-mistakes from 1.79.0 to 1.106.1 and the Codex CLI from 0.164.0 to 0.167.0. Every other pin stays.
 
-**Moving from `pilot-19` to `pilot-22`**, when you are asked to: run the reviewed upgrade plan and complete `/updatefirstmate` in the Firstmate home before applying. After upgrade, OpenCode is an optional Firstmate CLI choice and worker, while Claude/Codex worker routing remains as saved. To add OpenCode as a worker, rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. To choose OpenCode as the Firstmate CLI, rerun setup with `--reconfigure --captain opencode`; sign in yourself with `opencode auth login` or `/connect` and select a model with `/models`. OpenCode may preselect a free model whose provider terms collect or train on your data; check the model in `/models` and its terms at https://opencode.ai/docs/console/models/ before use. Verify the `opencode-version`, `opencode-primary-plugins`, and global hooks doctor rows. Use a persistent TUI for its passive supervision callbacks.
+**Moving from `pilot-21` to `pilot-23`**, when you are asked to: do the same as from `pilot-22`, because `pilot-21` has the same Firstmate pin. Read the `pilot-21` to `pilot-22` note below for OpenCode as a worker.
+
+**Moving from `pilot-21` to `pilot-22`** (history; going on to `pilot-23` follows the note above), when you are asked to: run the reviewed upgrade plan. The Firstmate pin remains `657f0af6`, so no `/updatefirstmate` is needed. OpenCode is also available as a worker: rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. The kit never selects an OpenCode model. A fresh install may open on a free model that collects data; check `/models` and its provider terms before use. Lifecycle process checks now scope to the current account. Claude and Codex routing stays as saved.
+
+**Moving from `pilot-19` to `pilot-23`**, when you are asked to: run the reviewed upgrade plan and complete `/updatefirstmate` in the Firstmate home before applying. After upgrade, OpenCode is an optional Firstmate CLI choice and worker, while Claude/Codex worker routing remains as saved. To add OpenCode as a worker, rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. To choose OpenCode as the Firstmate CLI, rerun setup with `--reconfigure --captain opencode`; sign in yourself with `opencode auth login` or `/connect` and select a model with `/models`. OpenCode may preselect a free model whose provider terms collect or train on your data; check the model in `/models` and its terms at https://opencode.ai/docs/console/models/ before use. Verify the `opencode-version`, `opencode-primary-plugins`, and global hooks doctor rows. Use a persistent TUI for its passive supervision callbacks. `pilot-23` also moves no-mistakes from 1.79.0 to 1.106.1 and the Codex CLI from 0.164.0 to 0.167.0.
 
 **Moving from `pilot-18` to `pilot-19`**, when you are asked to:
 
@@ -1145,7 +1150,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## A8. Shortcuts and commands
 
-Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, Codex CLI 0.164.0, the pinned Firstmate and tower), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
+Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, the pinned Firstmate and tower, and for the Codex rows Codex CLI 0.164.0, not re-checked against 0.167.0), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
 
 ### A8.1 Herdr (the terminal workspace)
 
@@ -1240,7 +1245,7 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 | `/hooks` | Review the kit's hooks (asked the first time) |
 | `/resume`, `/diff`, `/review` | Reopen a saved conversation; show changes; review changes |
 
-The Codex rows come from the Codex 0.164.0 source, because its online docs moved to a site that could not be checked.
+The Codex rows come from the Codex 0.164.0 source, and have not been re-checked against the 0.167.0 the kit now installs, because its online docs moved to a site that could not be checked.
 
 ### A8.5 Firstmate
 
@@ -1476,7 +1481,7 @@ You install these yourself first. The installer checks them and tells you what i
 
 **Optional on Windows:** Figma Desktop (<https://www.figma.com/downloads/>), only if you work with Figma.
 
-The kit installs the Codex CLI itself (version 0.164.0), inside Ubuntu, so you do not install Codex first. If you say yes to Figma, it also installs the Figma CLI itself inside Ubuntu.
+The kit installs the Codex CLI itself (version 0.167.0), inside Ubuntu, so you do not install Codex first. If you say yes to Figma, it also installs the Figma CLI itself inside Ubuntu.
 
 **For the tower (question 4):** the tower's own health check and Firstmate's fleet view need python3 (required anyway) and jq inside Ubuntu. If jq is missing, the installer shows a `tower-jq` warning; it does not stop the install.
 
@@ -1833,7 +1838,7 @@ AK="$HOME/Agentic/.tools/kit/<commit>/bin/agent-kit.mjs"
 node "$AK" doctor
 ```
 
-Healthy output starts with `Agent Kit doctor: pass (pilot-22)`. These lines are normal and expected: `UNKNOWN authenticated: …`, `UNKNOWN live-tested: …`, and `WARN jev: not ready: TYPESAFE_API_KEY is not set…` if you did not add a key. You should also see `PASS firstmate-fork: firstmate origin: … (approved fork)` and, with Codex, `PASS codex-full-access: codex full-access launch: on` (or `off`). A `FAIL` line is not normal: see B6.1 and B10.
+Healthy output starts with `Agent Kit doctor: pass (pilot-23)`. These lines are normal and expected: `UNKNOWN authenticated: …`, `UNKNOWN live-tested: …`, and `WARN jev: not ready: TYPESAFE_API_KEY is not set…` if you did not add a key. You should also see `PASS firstmate-fork: firstmate origin: … (approved fork)` and, with Codex, `PASS codex-full-access: codex full-access launch: on` (or `off`). A `FAIL` line is not normal: see B6.1 and B10.
 
 **3. Sign in to your agent CLIs yourself, inside Ubuntu.** Signing in on Windows does not count here.
 
@@ -2106,9 +2111,13 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - If you skipped question 5b, change `<release>` in your Ubuntu PATH line (B2.11) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (B6.1).
 
-**Moving from `pilot-21` to `pilot-22`**, when you are asked to: run the reviewed upgrade plan. The Firstmate pin remains `657f0af6`, so no `/updatefirstmate` is needed. OpenCode is also available as a worker: rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. The kit never selects an OpenCode model. A fresh install may open on a free model that collects data; check `/models` and its provider terms before use. Lifecycle process checks now scope to the current account. Claude and Codex routing stays as saved.
+**Moving from `pilot-22` to `pilot-23`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu and complete `/updatefirstmate` in the Firstmate home before applying. The plan shows `Release: pilot-22 -> pilot-23` and a Firstmate pin line (`657f0af6` -> `453d9ea0`) asking for it; rerun upgrade after `/updatefirstmate`. It also moves no-mistakes from 1.79.0 to 1.106.1 and the Codex CLI from 0.164.0 to 0.167.0. Every other pin stays.
 
-**Moving from `pilot-19` to `pilot-22`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu and complete `/updatefirstmate` in the Firstmate home before applying. OpenCode is an optional Firstmate CLI choice and worker inside Ubuntu, while Claude/Codex worker routing remains as saved. To add OpenCode as a worker, rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. To choose OpenCode as the Firstmate CLI, rerun setup with `--reconfigure --captain opencode`; sign in yourself inside Ubuntu with `opencode auth login` or `/connect` and select a model with `/models`. OpenCode may preselect a free model whose provider terms collect or train on your data; check the model in `/models` and its terms at https://opencode.ai/docs/console/models/ before use. Verify the `opencode-version`, `opencode-primary-plugins`, and global hooks doctor rows. Use a persistent TUI for its passive supervision callbacks.
+**Moving from `pilot-21` to `pilot-23`**, when you are asked to: do the same as from `pilot-22`, because `pilot-21` has the same Firstmate pin. Read the `pilot-21` to `pilot-22` note below for OpenCode as a worker.
+
+**Moving from `pilot-21` to `pilot-22`** (history; going on to `pilot-23` follows the note above), when you are asked to: run the reviewed upgrade plan. The Firstmate pin remains `657f0af6`, so no `/updatefirstmate` is needed. OpenCode is also available as a worker: rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. The kit never selects an OpenCode model. A fresh install may open on a free model that collects data; check `/models` and its provider terms before use. Lifecycle process checks now scope to the current account. Claude and Codex routing stays as saved.
+
+**Moving from `pilot-19` to `pilot-23`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu and complete `/updatefirstmate` in the Firstmate home before applying. OpenCode is an optional Firstmate CLI choice and worker inside Ubuntu, while Claude/Codex worker routing remains as saved. To add OpenCode as a worker, rerun setup with `--reconfigure` and select it, or use `--harness ...,opencode`. To choose OpenCode as the Firstmate CLI, rerun setup with `--reconfigure --captain opencode`; sign in yourself inside Ubuntu with `opencode auth login` or `/connect` and select a model with `/models`. OpenCode may preselect a free model whose provider terms collect or train on your data; check the model in `/models` and its terms at https://opencode.ai/docs/console/models/ before use. Verify the `opencode-version`, `opencode-primary-plugins`, and global hooks doctor rows. Use a persistent TUI for its passive supervision callbacks. `pilot-23` also moves no-mistakes from 1.79.0 to 1.106.1 and the Codex CLI from 0.164.0 to 0.167.0.
 
 **Moving from `pilot-18` to `pilot-19`**, when you are asked to:
 
@@ -2587,7 +2596,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## B8. Shortcuts and commands
 
-Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, Codex CLI 0.164.0, the pinned Firstmate and tower), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
+Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, the pinned Firstmate and tower, and for the Codex rows Codex CLI 0.164.0, not re-checked against 0.167.0), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
 
 ### B8.1 Herdr (the terminal workspace)
 
@@ -2683,7 +2692,7 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 | `/hooks` | Review the kit's hooks (asked the first time) |
 | `/resume`, `/diff`, `/review` | Reopen a saved conversation; show changes; review changes |
 
-The Codex rows come from the Codex 0.164.0 source, because its online docs moved to a site that could not be checked.
+The Codex rows come from the Codex 0.164.0 source, and have not been re-checked against the 0.167.0 the kit now installs, because its online docs moved to a site that could not be checked.
 
 ### B8.5 Firstmate
 

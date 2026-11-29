@@ -294,6 +294,39 @@ test('Firstmate pin change finishes after the guarded /updatefirstmate handoff',
   assert.equal(doctor(changed, f.options).checks.find(x => x.id === 'firstmate').status, 'pass');
 });
 
+test('pilot-22 to pilot-23 plan shows the Firstmate, no-mistakes and Codex pins and is refused until /updatefirstmate', { skip: process.platform === 'win32' }, async t => {
+  const f = fixture(t);
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const oldPin = git('rev-parse', 'HEAD');
+  const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
+  receipt.release = 'pilot-22';
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  const tool = id => structuredClone(bundled.tools.find(x => x.id === id));
+  const next = tool('firstmate');
+  const manifest = { ...f.manifest, release: 'pilot-23', tools: [next, tool('no-mistakes'), tool('codex'), ...f.manifest.tools.filter(x => x.id === 'herdr')] };
+  assert.equal(next.version.value, '453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd');
+  assert.equal(tool('no-mistakes').version.value, '1.106.1');
+  assert.equal(tool('codex').version.value, '0.167.0');
+  const before = readFileSync(f.receiptPath, 'utf8');
+  const plan = planUpdate(manifest, { ...f.options, harness: 'codex' });
+  assert.equal(plan.fromRelease, 'pilot-22');
+  assert.equal(plan.toRelease, 'pilot-23');
+  assert.equal(plan.changes.find(x => x.id === 'firstmate').to.version, next.version.value);
+  assert.equal(plan.changes.find(x => x.id === 'no-mistakes').to.version, '1.106.1');
+  assert.equal(plan.changes.find(x => x.id === 'codex').to.version, '0.167.0');
+  assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
+  const result = await applyUpdate({ ...manifest, tools: manifest.tools.filter(x => x.id === 'firstmate' || x.id === 'herdr') }, f.options);
+  const firstmate = result.components.find(x => x.id === 'firstmate');
+  assert.equal(firstmate.status, 'conflict');
+  assert.match(firstmate.reason, /\/updatefirstmate/);
+  assert.equal(JSON.parse(readFileSync(f.receiptPath)).release, 'pilot-22', 'refused until /updatefirstmate');
+  assert.equal(git('rev-parse', 'HEAD'), oldPin);
+});
+
 test('no-mistakes daemon status asks the receipt-recorded kit binary, not PATH', { skip: process.platform === 'win32' }, t => {
   const f = fixture(t), bin = join(f.base, 'kit-no-mistakes'), marker = join(f.base, 'asked');
   writeFileSync(bin, `#!/bin/sh\necho "$1 $2" > '${marker}'\necho "daemon running"\n`, { mode: 0o755 });

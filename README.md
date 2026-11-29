@@ -413,7 +413,7 @@ Codex asks each person to review new or changed hooks through `/hooks`; the kit 
 
 Standalone Linux has no tower release asset, so it keeps the previous behaviour: if Cargo and a compatible Rust toolchain are available, the installer runs `cargo build --locked --release --bin zoe` from the verified source archive at the same commit, with its own Cargo home and target directory. The fleet runtime is not pinned for standalone Linux, so no launcher is configured there, and a successful build reports the tower as `source build; no Linux tower release this round`. A missing toolchain or failed build is reported as partial. A standalone Linux kit root that already holds a tower built from the earlier source pin keeps that build: rerun reports the tower phase as a conflict (`older tower build present; an explicit update is needed (planned)`), leaves the build and its receipt entry unchanged, and still completes Firstmate, npm, hooks and the other tool phases.
 
-Herdr 0.9.3, Treehouse 2.3.0, no-mistakes 1.79.0, ShellCheck 0.11.0, and actionlint 1.7.12 use upstream macOS and Linux release assets with published SHA-256 digests in the manifest. The axi tools and optional Codex CLI use committed npm lockfiles with registry integrity data, including Codex Linux arm64/x64 optional packages. `npm ci` runs in a kit-owned prefix with `--ignore-scripts`, an empty kit npm configuration, a kit cache, and the public registry. No global npm installation occurs. figma-cli comes from the pinned amelie-pierce/figma-cli commit through the committed `manifests/npm-figma` lock, whose only non-registry entry is that commit's codeload archive. Node, Git, GitHub CLI, Claude CLI and python3 are person-installed prerequisites: the kit checks their minimum versions and never installs them (see [Pins and approval](#pins-and-approval)). Other components without a verified adapter or artifact are reported as unverified and skipped. No floating `latest` pin or remote install script is used.
+Herdr 0.9.3, Treehouse 2.3.0, no-mistakes 1.106.1, ShellCheck 0.11.0, and actionlint 1.7.12 use upstream macOS and Linux release assets with published SHA-256 digests in the manifest. The axi tools and optional Codex CLI use committed npm lockfiles with registry integrity data, including Codex Linux arm64/x64 optional packages. `npm ci` runs in a kit-owned prefix with `--ignore-scripts`, an empty kit npm configuration, a kit cache, and the public registry. No global npm installation occurs. figma-cli comes from the pinned amelie-pierce/figma-cli commit through the committed `manifests/npm-figma` lock, whose only non-registry entry is that commit's codeload archive. Node, Git, GitHub CLI, Claude CLI and python3 are person-installed prerequisites: the kit checks their minimum versions and never installs them (see [Pins and approval](#pins-and-approval)). Other components without a verified adapter or artifact are reported as unverified and skipped. No floating `latest` pin or remote install script is used.
 
 After installation, each person uses the printed vendor commands and documentation to sign in themselves. The kit does not run or capture logins and does not read or store their credentials; its only secret is the optional key in [Optional dispatch key](#optional-dispatch-key). A partial install is not a ready Control Tower.
 
@@ -466,6 +466,14 @@ Afterwards, open Windows Terminal with your distribution's profile and run Herdr
 ## Pins and approval
 
 In the manifest, `verified` means the artifact's identity and integrity were checked against the approved upstream: a source commit, a published SHA-256 digest, or registry integrity in a committed npm lock. It does not mean owner approval, and no pin field claims it. The owner approves a release by merging the PR that changes the manifest. `install` installs only `verified` pins. Unverified pins are reported and skipped. Person-installed `kind: "prerequisite"` entries have a minimum version and vendor install link instead of a kit pin or artifact; `install` and `update` never stage them. `check`, `plan` and `doctor` test their `--version` on PATH. Version probes use disposable HOME state, because figma-cli can initialize its own settings even for `--version` and Codex can leave `~/.codex/tmp` behind when the probe times out; figma-cli is now detected by presence only.
+
+### Release changes (`pilot-22` -> `pilot-23`)
+
+- **Firstmate.** The pin advances from `657f0af6` to `453d9ea0`, the head of Firstmate `main` after [PR 54](https://github.com/pikenguyen227/firstmate/pull/54) ("fix(bin): read codex's glyph-less placeholder composer as empty"), which lets Codex workers be steered again. The new source archive digest is in `manifests/pilot-skeleton.json`.
+- **no-mistakes.** The pin moves from 1.79.0 to 1.106.1. Its macOS and Linux release-asset digests match upstream's published checksums.
+- **Codex CLI.** The `@openai/codex` pin and its lock move from 0.164.0 to 0.167.0, with every platform package.
+- **Unchanged.** Treehouse 2.3.0, Herdr and its plugin manager, the Zoe pins, the axi tools, OpenCode, figma-cli and the Claude Code floor stay as they were.
+- **Upgrade.** The Firstmate pin changes, so run `/updatefirstmate` in your Firstmate home first, then rerun upgrade. The plan shows `Release: pilot-22 -> pilot-23` and a Firstmate pin line asking for it. `pilot-21` has the same Firstmate pin as `pilot-22`, so the same applies from there. See the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
 ### Release changes (`pilot-21` -> `pilot-22`)
 
@@ -613,7 +621,7 @@ Earlier releases: `pilot-8` (from `pilot-7`) added only the WSL2 tower and runti
 | Zoe fleet and runtime (macOS, WSL2, standalone Linux fallback) | [Manifest pins](manifests/pilot-skeleton.json) | Reviewed Zoetrope release archives on macOS and WSL2; source fallback on standalone Linux |
 | Herdr | 0.9.3 | github.com/herdrdev/herdr release asset |
 | Treehouse | 2.3.0 | github.com/kunchenguid/treehouse release asset |
-| no-mistakes | 1.79.0 | github.com/kunchenguid/no-mistakes release asset |
+| no-mistakes | 1.106.1 | github.com/kunchenguid/no-mistakes release asset |
 | ShellCheck | 0.11.0 | github.com/koalaman/shellcheck release asset |
 | actionlint | 1.7.12 | github.com/rhysd/actionlint release asset |
 | gh-axi | 0.1.35 | registry.npmjs.org via `manifests/npm/package-lock.json` |
@@ -621,7 +629,7 @@ Earlier releases: `pilot-8` (from `pilot-7`) added only the WSL2 tower and runti
 | lavish-axi | 0.1.78 | registry.npmjs.org via `manifests/npm/package-lock.json` |
 | quota-axi | 0.1.53 | registry.npmjs.org via `manifests/npm/package-lock.json` |
 | tasks-axi | 0.2.6 | registry.npmjs.org via `manifests/npm/package-lock.json` |
-| Codex CLI (`@openai/codex`) | 0.164.0 | registry.npmjs.org via `manifests/npm-codex/package-lock.json` |
+| Codex CLI (`@openai/codex`) | 0.167.0 | registry.npmjs.org via `manifests/npm-codex/package-lock.json` |
 
 ## Verification and next work
 
