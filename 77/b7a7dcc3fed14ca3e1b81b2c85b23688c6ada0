@@ -1,0 +1,19 @@
+docs/global-hooks.md
+  s_727997d7d0f3de::t_686c31fce189db 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77b7a7dcc3fed14ca3e1b81b2c85b23688c6ada0",
+  "prompts": {},
+  "sessions": {
+    "s_727997d7d0f3de": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2298c0ca-de84-4ae0-8fba-b00126de057f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
