@@ -1,0 +1,28 @@
+README.md
+  h_eb882fdf9e0ce8 416,470-477,631
+_vaults/agent-kit/wiki/architecture/firstmate-sync-audit.md
+  h_eb882fdf9e0ce8 1-39
+_vaults/agent-kit/wiki/architecture/index.md
+  h_eb882fdf9e0ce8 26
+docs/features.md
+  h_eb882fdf9e0ce8 3,112
+docs/user-guide.md
+  h_eb882fdf9e0ce8 5,24,405,671,673,675,677-683,1848,2121-2127,2129,2131,2133
+manifests/pilot-skeleton.json
+  h_eb882fdf9e0ce8 3,79,91-92,97-98,103-104,109-110,539,551-552,557-558,563-564,569-570
+test/doctor-update.test.mjs
+  h_eb882fdf9e0ce8 297,306-307,309,312-314,316-318,320-321,323-325,330
+test/kit.test.mjs
+  h_eb882fdf9e0ce8 39,41,43-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fabce948d8abf9465846d1fad659586193b0d2c9",
+  "prompts": {},
+  "humans": {
+    "h_eb882fdf9e0ce8": {
+      "author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
