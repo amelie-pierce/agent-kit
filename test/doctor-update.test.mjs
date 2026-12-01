@@ -294,7 +294,7 @@ test('Firstmate pin change finishes after the guarded /updatefirstmate handoff',
   assert.equal(doctor(changed, f.options).checks.find(x => x.id === 'firstmate').status, 'pass');
 });
 
-test('pilot-22 to pilot-23 plan shows the Firstmate, no-mistakes and Codex pins and is refused until /updatefirstmate', { skip: process.platform === 'win32' }, async t => {
+test('pilot-23 to pilot-24 plan shows the Firstmate and Treehouse pins and is refused until /updatefirstmate', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t);
   const git = (...args) => {
     const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
@@ -303,27 +303,31 @@ test('pilot-22 to pilot-23 plan shows the Firstmate, no-mistakes and Codex pins 
   };
   const oldPin = git('rev-parse', 'HEAD');
   const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
-  receipt.release = 'pilot-22';
+  receipt.release = 'pilot-23';
+  receipt.phases.treehouse = { state: 'complete', version: '2.3.0', artifactSha256: sha('old-treehouse'), path: 'releases/old-release/bin/treehouse', ownedSha256: sha('old-treehouse-binary') };
   writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  writeFileSync(join(f.root, 'releases', 'old-release', 'bin', 'treehouse'), 'old-treehouse-binary', { mode: 0o755 });
   const tool = id => structuredClone(bundled.tools.find(x => x.id === id));
   const next = tool('firstmate');
-  const manifest = { ...f.manifest, release: 'pilot-23', tools: [next, tool('no-mistakes'), tool('codex'), ...f.manifest.tools.filter(x => x.id === 'herdr')] };
-  assert.equal(next.version.value, '453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd');
-  assert.equal(tool('no-mistakes').version.value, '1.106.1');
-  assert.equal(tool('codex').version.value, '0.167.0');
+  const manifest = { ...f.manifest, release: 'pilot-24', tools: [next, tool('treehouse'), ...f.manifest.tools.filter(x => x.id === 'herdr')] };
+  assert.equal(next.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
+  assert.equal(tool('treehouse').version.value, '3.0.1');
   const before = readFileSync(f.receiptPath, 'utf8');
-  const plan = planUpdate(manifest, { ...f.options, harness: 'codex' });
-  assert.equal(plan.fromRelease, 'pilot-22');
-  assert.equal(plan.toRelease, 'pilot-23');
+  const plan = planUpdate(manifest, f.options);
+  assert.equal(plan.fromRelease, 'pilot-23');
+  assert.equal(plan.toRelease, 'pilot-24');
   assert.equal(plan.changes.find(x => x.id === 'firstmate').to.version, next.version.value);
-  assert.equal(plan.changes.find(x => x.id === 'no-mistakes').to.version, '1.106.1');
-  assert.equal(plan.changes.find(x => x.id === 'codex').to.version, '0.167.0');
+  assert.equal(plan.changes.find(x => x.id === 'treehouse').from.version, '2.3.0');
+  assert.equal(plan.changes.find(x => x.id === 'treehouse').to.version, '3.0.1');
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
+  // The apply stage narrows the manifest to the Firstmate pin, so the Treehouse phase leaves the receipt with it.
+  delete receipt.phases.treehouse;
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
   const result = await applyUpdate({ ...manifest, tools: manifest.tools.filter(x => x.id === 'firstmate' || x.id === 'herdr') }, f.options);
   const firstmate = result.components.find(x => x.id === 'firstmate');
   assert.equal(firstmate.status, 'conflict');
   assert.match(firstmate.reason, /\/updatefirstmate/);
-  assert.equal(JSON.parse(readFileSync(f.receiptPath)).release, 'pilot-22', 'refused until /updatefirstmate');
+  assert.equal(JSON.parse(readFileSync(f.receiptPath)).release, 'pilot-23', 'refused until /updatefirstmate');
   assert.equal(git('rev-parse', 'HEAD'), oldPin);
 });
 

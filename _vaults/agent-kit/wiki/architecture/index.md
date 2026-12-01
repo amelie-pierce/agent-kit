@@ -23,3 +23,4 @@ date: 2026-10-26
 - [figma-cli pin locations](figma-cli-pin.md) — every file that pins a figma-cli commit, why the npm lock and marketplace pin move together, and where the deploy contract lives.
 - [Launcher refresh on upgrade](launcher-refresh.md) — how an unchanged kit launcher is rewritten on upgrade and an edited one kept.
 - [OpenCode captain](opencode-captain.md) — captain selection, pinned OpenCode 2 install, passive plugin boundaries and receipt ownership.
+- [Firstmate sync dependency audit](firstmate-sync-audit.md) — the kit's touchpoints into Firstmate, the audit method for a re-pin and the `pilot-24` findings.

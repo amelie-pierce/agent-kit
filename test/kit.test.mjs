@@ -36,11 +36,17 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-23');
+  assert.equal(manifest.release, 'pilot-24');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.version.value, '453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd');
+  assert.equal(firstmate.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
-  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5');
+  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e');
+  const treehouse = manifest.tools.find(x => x.id === 'treehouse');
+  assert.equal(treehouse.version.value, '3.0.1');
+  assert.deepEqual(Object.fromEntries(['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64'].map(target => [target, treehouse.artifacts[target].sha256])), {
+    'darwin-arm64': '6134acb449e85013036df2c2089927cd910765c6f7a72e59049b687dfe5c1b4f', 'darwin-x64': '700b8b35ef68b68d2e0158035c30b9e58293ef92a2ad9501f7c39f582b32bf45',
+    'linux-arm64': '069a6912b9ecc95a4cc538bf47db88cbdb8340afb06c2088fcd47d31e05a2e8d', 'linux-x64': '89c97dccbc677441923b45686a6c066d1f479a0e61ca2835d0896ebff51a1cd7' });
+  for (const target of ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64']) assert.match(treehouse.artifacts[target].url, /^https:\/\/github\.com\/kunchenguid\/treehouse\/releases\/download\/v3\.0\.1\/treehouse-v3\.0\.1-/);
   const zoetropePlugin = manifest.tools.find(x => x.id === 'zoetrope-herdr-plugin');
   assert.equal(zoetropePlugin.version.value, 'b1736f30d34e0ace87eb871b3d6fd1cc79f17c84');
   assert.equal(zoetropePlugin.artifacts['darwin-arm64'].sha256, '5843ffdb9b258b31ec26b5b74233b983aacfd9e65aaf35bafbff697fac1bad22');

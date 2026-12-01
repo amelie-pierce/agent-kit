@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "pilot-23",
+  "release": "pilot-24",
   "nodeMinimum": "24.15.0",
   "tools": [
     {
@@ -76,7 +76,7 @@
       "classification": "shareable",
       "version": {
         "kind": "git-commit",
-        "value": "453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
+        "value": "40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
         "status": "verified",
         "reason": "Commit verified on approved upstream."
       },
@@ -88,26 +88,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
-          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
+          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "darwin-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
-          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
+          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "linux-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
-          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
+          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },
         "linux-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/453d9ea0a7907ae1bec9e9d1f6b92a57f35361bd",
-          "sha256": "25956186dfb0076de6a445b37937f34fd22b6dedc9a7baa9bb4ef0eeebb001a5",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
+          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },
@@ -536,7 +536,7 @@
       "classification": "shareable",
       "version": {
         "kind": "release",
-        "value": "2.3.0",
+        "value": "3.0.1",
         "status": "verified",
         "reason": "Verified against the upstream release or commit."
       },
@@ -548,26 +548,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v2.3.0/treehouse-v2.3.0-darwin-arm64.tar.gz",
-          "sha256": "1cb09bcfa830b4eec5e54beeaa71589adb9c5d828573dda0f5150e2d80cf13d5",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-darwin-arm64.tar.gz",
+          "sha256": "6134acb449e85013036df2c2089927cd910765c6f7a72e59049b687dfe5c1b4f",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "darwin-x64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v2.3.0/treehouse-v2.3.0-darwin-amd64.tar.gz",
-          "sha256": "349afcc13c2beb20d846eb560a11b30e1a5cab8e2dfb22988a36aa7f213b5881",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-darwin-amd64.tar.gz",
+          "sha256": "700b8b35ef68b68d2e0158035c30b9e58293ef92a2ad9501f7c39f582b32bf45",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-arm64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v2.3.0/treehouse-v2.3.0-linux-arm64.tar.gz",
-          "sha256": "408589ba72b58d5e942071ed863a83fd96566cfd1e514945daa59defde528bbb",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-linux-arm64.tar.gz",
+          "sha256": "069a6912b9ecc95a4cc538bf47db88cbdb8340afb06c2088fcd47d31e05a2e8d",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-x64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v2.3.0/treehouse-v2.3.0-linux-amd64.tar.gz",
-          "sha256": "94fd2b2c20c35aac1ddc2941317890ad82c9916f5ccecbac4a50cda783eed10f",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-linux-amd64.tar.gz",
+          "sha256": "89c97dccbc677441923b45686a6c066d1f479a0e61ca2835d0896ebff51a1cd7",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
