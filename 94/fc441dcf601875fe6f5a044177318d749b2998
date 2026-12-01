@@ -1,0 +1,16 @@
+README.md
+  h_eb882fdf9e0ce8 476
+docs/user-guide.md
+  h_eb882fdf9e0ce8 673,2123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "94fc441dcf601875fe6f5a044177318d749b2998",
+  "prompts": {},
+  "humans": {
+    "h_eb882fdf9e0ce8": {
+      "author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
