@@ -1,6 +1,6 @@
 # Agent Kit: all features
 
-This page lists the functions in the `pilot-23` kit. `pilot-22` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
+This page lists the functions in the `pilot-24` kit. `pilot-23` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
 
 **How to read the support columns.** **Yes**: works today. **Partial**: works with a limit, explained in the row. **No**: not supported.
 
@@ -109,7 +109,7 @@ Every download is checked against a fixed checksum. Nothing is started and no on
 | Firstmate home | Your own Firstmate, at the version in the [kit manifest](../manifests/pilot-skeleton.json), from the kit owner's approved copy of Firstmate, in `<root>/firstmate`. Its `origin` is that approved copy, so `/updatefirstmate` updates from it; doctor's `firstmate-fork` row checks it | Start it inside Herdr (section 4b) | Yes | Yes | Yes |
 | Firstmate strategy | Your routing mode (2c) selected through Firstmate's own `fm-strategy.sh --plans`, plus the kit's `check` and `research` rules. Only in a home with no strategy or rules yet | Question 2c | Yes | Yes | Yes |
 | Herdr 0.9.3 | The terminal workspace the agents run in | `herdr` | Yes | Yes | Yes |
-| Treehouse 2.3.0 | Gives each worker its own clean copy of a repo; a kit wrapper keeps the copies under `<root>/.treehouse` | Used by Firstmate | Yes | Yes | Yes |
+| Treehouse 3.0.1 | Gives each worker its own clean copy of a repo; a kit wrapper keeps the copies under `<root>/.treehouse` | Used by Firstmate | Yes | Yes | Yes |
 | Codex CLI 0.167.0 | OpenAI's agent CLI, installed only when you choose `codex` | `codex` (sign in with `codex login`) | Yes | Yes | Yes |
 | OpenCode CLI 2.3.2 | Separate integrity-locked npm group, installed only when chosen as the Firstmate CLI or a worker. `firstmate opencode` passes `--standalone`, plus `--auto` only when you answered yes to 2e so tool requests do not prompt unless explicitly denied; the kit leaves OpenCode config alone. Sign in with `opencode auth login` or `/connect` and choose your own model with `/models`; the kit sets neither provider nor model. OpenCode may preselect a free model whose provider terms collect or train on your data; check the model in `/models` and its terms at https://opencode.ai/docs/console/models/ before use. | `firstmate opencode` | Yes (package and preview) | Yes (Ubuntu arm64 live TUI) | Yes inside Ubuntu (unverified live) |
 | no-mistakes 1.106.1 | Checks code before a PR is opened | Used by Firstmate | Yes | Yes | Yes |
