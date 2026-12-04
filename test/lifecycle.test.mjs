@@ -732,7 +732,6 @@ test('pilot-24 to pilot-25 upgrade plans the Figma CLI pin without changing the 
   assert.equal(plan.firstmatePinChange, false);
   assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);
-  if (process.env.KIT_SHOW_PLAN === '1') console.log(text.split('\n').filter(line => line.startsWith('Release:') || line.startsWith('- figma-cli:')).join('\n'));
 });
 
 test('pilot-12 upgrade and guarded rollback restore Firstmate and kit-owned Figma marketplace', { skip: process.platform === 'win32' }, async t => {
