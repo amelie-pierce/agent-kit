@@ -1,0 +1,21 @@
+README.md
+  s_5f43aa433935d9::t_9b2a8f6aa3ab89 473
+docs/user-guide.md
+  s_5f43aa433935d9::t_7d0fc5cd37ed5c 674,676,678,680,682,684,686,2126,2128,2130,2132,2134,2136,2138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "81f4d9158981a6f329105df9c6c7f502b8095991",
+  "prompts": {},
+  "sessions": {
+    "s_5f43aa433935d9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f70-dca7-7630-9410-731c485627f6",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
