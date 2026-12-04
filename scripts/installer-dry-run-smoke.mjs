@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { sandboxEnv } from '../test/sandbox-env.mjs';
 
 // Dry run of the single installers against this checkout (--kit-dir), so CI tests the code under review rather
 // than fetching main. install.sh runs with a disposable HOME; install.ps1 only checks Windows and prints the handoff.
@@ -44,7 +45,7 @@ if (process.platform === 'win32') {
     mkdirSync(home);
     // gh 2.102+ records a telemetry device id in ~/.local/state/gh on every call, including the sign-in checks that
     // must use the person's own gh state. That is gh's state, not the kit's, so it is switched off for this check.
-    const result = spawn('bash', ['install.sh', '--dry-run', '--yes', '--kit-dir', '.', '--root', root], { ...process.env, HOME: home, XDG_CONFIG_HOME: '', XDG_STATE_HOME: '', GH_TELEMETRY: 'false' });
+    const result = spawn('bash', ['install.sh', '--dry-run', '--yes', '--kit-dir', '.', '--root', root], sandboxEnv(home, { PATH: process.env.PATH, SHELL: process.env.SHELL, GH_TELEMETRY: 'false' }));
     process.stdout.write(result.stdout);
     process.stderr.write(result.stderr);
     assert.ok([0, 1].includes(result.status), `install.sh --dry-run exited ${result.status}`);

@@ -759,7 +759,7 @@ test('the kit Treehouse wrapper sets only the default root and still lets --root
   writeFileSync(fake, '#!/bin/sh\nprintf "%s|%s\\n" "$TREEHOUSE_ROOT" "$*"\n', { mode: 0o755 });
   const wrapper = join(f.base, 'wrapper');
   writeFileSync(wrapper, wrapperScript(join(f.base, "it's root"), fake), { mode: 0o755 });
-  const out = spawnSync(wrapper, ['get', '--root', '/explicit'], { encoding: 'utf8', env: { PATH: '/usr/bin:/bin' } }).stdout;
+  const out = spawnSync(wrapper, ['get', '--root', '/explicit'], { encoding: 'utf8', env: sandboxEnv(f.home, { PATH: '/usr/bin:/bin' }) }).stdout;
   assert.equal(out, `${join(f.base, "it's root")}|get --root /explicit\n`);
 });
 

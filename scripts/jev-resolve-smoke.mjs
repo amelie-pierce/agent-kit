@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { strategyTakesPlans } from '../src/dispatch.mjs';
+import { sandboxEnv } from '../test/sandbox-env.mjs';
 
 // End-to-end proof that typing a key into `agent-kit keys` is the only step Jev routing needs: the kit writes
 // the key and its plan-fitted starter rules (Claude Max 20x, balanced: quota ladders) into a copy of the pinned Firstmate, and that Firstmate's own
@@ -41,7 +42,7 @@ try {
   mkdirSync(tools, { recursive: true });
   cpSync(source, firstmate, { recursive: true });
   for (const dir of ['data', 'state', 'config', 'projects']) mkdirSync(join(firstmate, dir), { recursive: true });
-  const gitEnv = { HOME: home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
+  const gitEnv = sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
   assert.equal(run('git', ['init', '-q', firstmate], { env: gitEnv }).status, 0);
   writeFileSync(join(tools, 'receipt.json'), `${JSON.stringify({ schemaVersion: 1, release: manifest.release, phases: {},
     setup: { answers: { harness: 'claude', plans: { claude: 'max20x' }, dispatchMode: 'balanced' }, paths: { root, installRoot: tools, firstmateHome: firstmate } } })}\n`, { mode: 0o600 });
@@ -119,7 +120,7 @@ JSON
   const jq = run('/bin/sh', ['-c', 'command -v jq']).stdout.trim();
   assert.ok(jq, 'jq is required, as Firstmate requires it');
   const resolve = run('bash', [join(firstmate, 'bin', 'fm-dispatch-resolve.sh'), join(base, 'brief.md'), '--project', 'sample'],
-    { env: { HOME: home, FM_HOME: firstmate, PATH: [stubs, dirname(jq), '/usr/bin', '/bin'].join(':') } });
+    { env: sandboxEnv(home, { FM_HOME: firstmate, PATH: [stubs, dirname(jq), '/usr/bin', '/bin'].join(':') }) });
   process.stdout.write(resolve.stdout); process.stderr.write(resolve.stderr);
   assert.equal(resolve.status, 0);
   assert.equal(readFileSync(join(base, 'auth'), 'utf8').trim(), 'delivered', 'the resolver read the key the kit wrote to .env');
@@ -127,7 +128,7 @@ JSON
   assert.ok(resolve.stdout.includes(`profile: --harness '${expected.harness}' --model '${expected.model}' --effort '${expected.effort}'`), 'profile comes from the written standard rule');
   for (const text of [resolve.stdout, resolve.stderr, readFileSync(join(base, 'request.json'), 'utf8')]) assert.equal(text.includes(placeholder), false, 'no key in output or request body');
 
-  const health = run(process.execPath, [join(kit, 'bin', 'agent-kit.mjs'), 'doctor', '--install-root', tools], { env: { HOME: home, PATH: [stubs, dirname(jq), '/usr/bin', '/bin'].join(':') } });
+  const health = run(process.execPath, [join(kit, 'bin', 'agent-kit.mjs'), 'doctor', '--install-root', tools], { env: sandboxEnv(home, { PATH: [stubs, dirname(jq), '/usr/bin', '/bin'].join(':') }) });
   assert.match(health.stdout, /PASS jev: ready \(key set, rules present\)/);
   assert.equal(health.stdout.includes(placeholder), false);
   console.log(`Jev end-to-end smoke passed against Firstmate ${process.env.AGENT_KIT_FIRSTMATE_SRC ? 'at AGENT_KIT_FIRSTMATE_SRC' : pin.version.value}: keys wrote the key and ${native ? 'selected the strategy' : 'the bridge rules'}, fm-dispatch-resolve.sh returned ${expected.harness} ${expected.model} ${expected.effort}`);

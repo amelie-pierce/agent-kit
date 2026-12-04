@@ -199,7 +199,7 @@ test('doctor reports every bundled figma-cli skill linked per agent, including t
   mkdirSync(join(targets.codex, 'atomicaui-release'), { recursive: true }); writeFileSync(join(targets.codex, 'atomicaui-release', '.figma-cli-skill.json'), JSON.stringify({ owner: 'amelie-pierce/figma-cli' }));
   receipt.phases['npm-figma'].skills = paths.filter(path => !path.startsWith(targets.codex) || !path.includes('atomicaui'));
   writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const configured = { ...f.options, env: { ...f.options.env, CLAUDE_CONFIG_DIR: join(f.home, '.claude-work') } };
+  const configured = { ...f.options, env: sandboxEnv(f.home, { PATH: f.options.env.PATH, CLAUDE_CONFIG_DIR: join(f.home, '.claude-work') }) };
   assert.equal(doctor(f.manifest, configured).checks.find(x => x.id === 'figma-skills-claude').status, 'pass', 'figma-cli links Claude skills under HOME, whatever CLAUDE_CONFIG_DIR says');
   receipt.setup.answers.harness = 'claude';
   writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });

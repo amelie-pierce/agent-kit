@@ -312,7 +312,7 @@ test('manifest accepts wsl2 artifact targets and refuses other operating systems
 test('Linux unsupported architecture, libc and WSL1 refuse before inspection or writes', async t => {
   const f = installFixture(t);
   for (const override of [{ arch: 'mips', libc: 'glibc' }, { arch: 'x64', libc: 'musl' }, { arch: 'x64', libc: 'glibc', env: { WSL_DISTRO_NAME: 'Ubuntu' }, procVersion: 'Microsoft WSL1' }]) {
-    const options = { ...f.options, platform: 'linux', ...override };
+    const options = { ...f.options, platform: 'linux', ...override, env: sandboxEnv(f.home, override.env) };
     const result = await installPlatform(f.fixtureManifest, options);
     assert.equal(result.status, 'unsupported');
     assert.equal(existsSync(f.installRoot), false);
@@ -575,7 +575,7 @@ function installFixture(t) {
   herdr.artifacts['darwin-arm64'] = { url: 'https://fixture.test/herdr', sha256: digest, status: 'verified', reason: '' };
   const fixtureManifest = { ...manifest, release: 'fixture-1', tools: [herdr] };
   const downloads = [];
-  const options = { platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', home, installRoot, firstmateHome,
+  const options = { platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', home, installRoot, firstmateHome, env: sandboxEnv(home),
     fetchArtifact: async (url, target) => { downloads.push(url); copyFileSync(artifact, target); } };
   return { root, home, bin, installRoot, firstmateHome, artifact, fixtureManifest, options, downloads };
 }
@@ -655,7 +655,7 @@ test('Linux fixture install reuses receipts, checksum verification and global ho
 test('WSL2 install selects Linux artifact and prints Windows-side notes', async t => {
   const f = installFixture(t);
   f.fixtureManifest.tools[0].artifacts['linux-arm64'] = { ...f.fixtureManifest.tools[0].artifacts['darwin-arm64'] };
-  const result = await installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: { WSL_INTEROP: '/run/WSL/1_interop' } });
+  const result = await installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: sandboxEnv(f.home, { WSL_INTEROP: '/run/WSL/1_interop' }) });
   assert.equal(result.components[0].status, 'installed');
   assert.match(formatInstall(result), /Windows Terminal and a browser on the Windows side/);
 });
@@ -702,14 +702,14 @@ function hookFixture(t) {
   packageSkills();
   const receipt = { schemaVersion: 1, release: fixtureManifest.release, phases: {} };
   const save = async () => {};
-  return { ...f, installRoot, fixtureManifest, receipt, save, packageSkills };
+  return { ...f, installRoot, fixtureManifest, receipt, save, packageSkills, env: sandboxEnv(f.home) };
 }
 
 test('OpenCode ambient plugin is receipt owned, keeps foreign files, and uninstalls only unchanged content', { skip: process.platform === 'win32' }, async t => {
   const f = hookFixture(t);
   f.fixtureManifest.tools.push(structuredClone(manifest.tools.find(t => t.id === 'opencode')));
   const plugin = join(f.home, '.config', 'opencode', 'plugins', 'agent-kit-ambient.js');
-  const opts = { ...f, captain: 'opencode', env: sandboxEnv(f.home) };
+  const opts = { ...f, captain: 'opencode' };
   mkdirSync(dirname(plugin), { recursive: true });
   writeFileSync(plugin, '// personal\n');
   assert.throws(() => previewHooks(f.fixtureManifest, opts), /unowned or changed OpenCode plugin/);
@@ -1044,8 +1044,8 @@ test('existing launcher config or used fleet state is left untouched', { skip: p
   assert.equal(owned.towerParity, 'release binary installed; fleet runtime or launcher configuration incomplete');
   assert.equal(readFileSync(configPath, 'utf8'), 'FM_HOME=/someone/else\n');
 
-  const xdgConfig = join(f.root, 'xdg-config'), xdgState = join(f.root, 'xdg-state');
-  const options = { ...f.options, env: { XDG_CONFIG_HOME: xdgConfig, XDG_STATE_HOME: xdgState } };
+  const xdgConfig = join(f.home, 'xdg-config'), xdgState = join(f.home, 'xdg-state');
+  const options = { ...f.options, env: sandboxEnv(f.home, { XDG_CONFIG_HOME: xdgConfig, XDG_STATE_HOME: xdgState }) };
   mkdirSync(join(xdgState, 'zoe-fleet', f.digest), { recursive: true });
   writeFileSync(join(xdgState, 'zoe-fleet', f.digest, 'fleet.json'), '{}');
   const used = await installPlatform(f.fixtureManifest, options);
@@ -1055,7 +1055,7 @@ test('existing launcher config or used fleet state is left untouched', { skip: p
   const fresh = await installPlatform(f.fixtureManifest, options);
   assert.equal(fresh.components.find(x => x.id === 'zoe-fleet-tower').status, 'installed');
   assert.match(readFileSync(join(xdgConfig, 'zoe-fleet', 'config'), 'utf8'), new RegExp(`ZOE_FLEET_STATE_DIR=${join(xdgState, 'zoe-fleet', f.digest)}\n`));
-  const relative = await installPlatform(f.fixtureManifest, { ...options, env: { XDG_CONFIG_HOME: 'relative' } });
+  const relative = await installPlatform(f.fixtureManifest, { ...options, env: { ...options.env, XDG_CONFIG_HOME: 'relative' } });
   assert.match(relative.components.find(x => x.id === 'zoe-fleet-tower').reason, /XDG_CONFIG_HOME must be an absolute path/);
 });
 
@@ -1073,10 +1073,10 @@ test('failed launcher setup removes only the fleet state it created so a rerun s
   assert.equal(rerun.components.find(x => x.id === 'zoe-fleet-tower').status, 'installed');
   assert.deepEqual(readdirSync(state), ['telemetry']);
 
-  const xdgState = join(f.root, 'xdg-state'), kept = join(xdgState, 'zoe-fleet', f.digest);
+  const xdgState = join(f.home, 'xdg-state'), kept = join(xdgState, 'zoe-fleet', f.digest);
   mkdirSync(kept, { recursive: true });
   writeFileSync(`${f.firstmateHome}.fail`, '');
-  const preexisting = await installPlatform(f.fixtureManifest, { ...f.options, env: { XDG_CONFIG_HOME: join(f.root, 'xdg-config'), XDG_STATE_HOME: xdgState } });
+  const preexisting = await installPlatform(f.fixtureManifest, { ...f.options, env: sandboxEnv(f.home, { XDG_CONFIG_HOME: join(f.home, 'xdg-config'), XDG_STATE_HOME: xdgState }) });
   assert.equal(preexisting.components.find(x => x.id === 'zoe-fleet-tower').status, 'conflict');
   assert.deepEqual(readdirSync(kept), ['telemetry']);
 });
@@ -1117,7 +1117,7 @@ function wsl2TowerFixture(t, towerBinary = elf(0xb7)) {
     else tool.artifacts['wsl2-arm64'] = tool.artifacts['darwin-arm64'];
     delete tool.artifacts['darwin-arm64'];
   }
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', glibcVersion: '2.35', procVersion: wsl2Kernel, env: { WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' } };
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', glibcVersion: '2.35', procVersion: wsl2Kernel, env: sandboxEnv(f.home, { WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' }) };
   return { ...f, towerBinary };
 }
 
@@ -1172,7 +1172,7 @@ test('Linux keeps the source-built tower and has no fleet runtime pin', { skip: 
   tower.artifacts['linux-arm64'] = { ...tower.artifacts['darwin-arm64'], kind: 'source-archive' };
   f.fixtureManifest.tools.push(tower, structuredClone(manifest.tools.find(x => x.id === 'zoe-fleet-runtime')));
   let builds = 0;
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', env: {}, runCargo: async (_stage, target) => {
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', runCargo: async (_stage, target) => {
     builds++;
     mkdirSync(join(target, 'release'), { recursive: true });
     writeFileSync(join(target, 'release', 'zoe'), 'fixture tower', { mode: 0o755 });
@@ -1195,7 +1195,7 @@ test('Linux rerun over an older source-built tower reports a tower conflict and 
   const axi = ['gh-axi', 'chrome-devtools-axi', 'lavish-axi', 'quota-axi', 'tasks-axi'];
   f.fixtureManifest.tools.push(tower, ...axi.map(id => structuredClone(manifest.tools.find(x => x.id === id))));
   let builds = 0;
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', env: {}, runCargo: async (_stage, target) => {
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', runCargo: async (_stage, target) => {
     builds++;
     mkdirSync(join(target, 'release'), { recursive: true });
     writeFileSync(join(target, 'release', 'zoe'), 'fixture tower', { mode: 0o755 });
@@ -1283,11 +1283,11 @@ test('Firstmate home outside the install root is refused when unsafe', async t =
   // System locations are POSIX paths; on Windows they resolve under the current drive.
   if (process.platform !== 'win32') for (const path of ['/usr/local/agent-kit-firstmate', '/Library/agent-kit-firstmate', join(f.home, 'Library', 'firstmate')]) await refuse(path, /system location/);
   if (process.platform !== 'win32') for (const path of ['/var/lib/firstmate', '/srv/firstmate', '/run/firstmate']) {
-    await assert.rejects(installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: {}, firstmateHome: path }), /system location/);
+    await assert.rejects(installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', firstmateHome: path }), /system location/);
     assert.equal(existsSync(f.installRoot), false);
   }
   if (process.platform !== 'win32') {
-    await assert.rejects(installPlatform({ ...f.fixtureManifest, release: '../stop-before-writes' }, { ...f.options, platform: 'linux', libc: 'glibc', env: {}, home: '/var/home/u', firstmateHome: '/var/home/u/firstmate' }), /unsafe release name/);
+    await assert.rejects(installPlatform({ ...f.fixtureManifest, release: '../stop-before-writes' }, { ...f.options, platform: 'linux', libc: 'glibc', home: '/var/home/u', firstmateHome: '/var/home/u/firstmate' }), /unsafe release name/);
     assert.equal(existsSync(f.installRoot), false);
   }
   await refuse(join(f.installRoot, 'firstmate'), /outside --install-root/);

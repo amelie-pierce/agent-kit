@@ -602,7 +602,7 @@ export async function placeCaptainHelp(inputs, bound, { record = null, repair = 
 // Doctor rows for everything above: each kit launcher by digest, the Herdr blocks, the plugins and their keys, the
 // Fleet autostart hook, the captain's guide and the full-access answer. Warnings, never failures: the kit still
 // works without them, and repair restores what changed.
-export function shortcutsHealth(receipt, root) {
+export function shortcutsHealth(receipt, root, env, home) {
   const record = receipt.setup?.shortcuts, checks = [], row = (id, ok, detail) => checks.push({ id, status: ok ? 'pass' : 'warn', detail });
   if (receipt.setup?.answers?.globalHooks === false) return [{ id: 'shortcuts', status: 'unknown', detail: 'global hooks and skills not selected; no launchers or Herdr changes' }];
   if (!record) return [{ id: 'shortcuts', status: 'warn', detail: 'kit launchers and Herdr keys not placed yet; rerun the installer or run agent-kit repair' }];
@@ -639,7 +639,7 @@ export function shortcutsHealth(receipt, root) {
     row('fleet-autostart', ok, ok ? `marker-owned SessionStart entry in ${path}` : `Fleet autostart entry missing from ${path}; agent-kit repair restores it`);
   }
   if (record.captainHelp?.path) row('captain-help', existsSync(record.captainHelp.path), existsSync(record.captainHelp.path) ? `${record.captainHelp.path} (print it with fm-help)` : `${record.captainHelp.path} is missing`);
-  checks.push(...claudePluginsHealth(record.claudePlugins, process.env, process.env.HOME, receipt.setup?.answers || {}));
+  checks.push(...claudePluginsHealth(record.claudePlugins, env, home, receipt.setup?.answers || {}));
   if (receipt.setup?.answers?.codexFullAccess !== undefined) checks.push({ id: 'codex-full-access', status: 'pass', detail: `codex full-access launch: ${receipt.setup.answers.codexFullAccess ? 'on' : 'off'}` });
   if (receipt.setup?.answers?.opencodeAuto !== undefined) checks.push({ id: 'opencode-auto', status: 'pass', detail: `opencode auto-approve launch: ${receipt.setup.answers.opencodeAuto ? 'on' : 'off'}` });
   return checks;

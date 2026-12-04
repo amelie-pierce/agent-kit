@@ -136,7 +136,7 @@ test('install.sh --reconfigure keys asks for an upgrade of the receipt it read w
   assert.match(run.stderr, /predates the keys command; upgrade it first/);
   assert.doesNotMatch(run.stdout, /^keys /m);
   const hint = run.stderr.match(/upgrade it first with: (node .*?) \(or rerun/)[1];
-  const upgrade = spawnSync('bash', ['-c', hint], { encoding: 'utf8' });
+  const upgrade = spawnSync('bash', ['-c', hint], { encoding: 'utf8', env: sandboxEnv(f.home, { PATH: process.env.PATH }) });
   assert.equal(upgrade.stdout, `upgrade --install-root ${custom}\n`);
   assert.ok(existsSync(join(custom, 'receipt.json')));
 });

@@ -388,7 +388,7 @@ test('the full-access Codex launcher swaps Firstmate\'s bypass flags for full ac
   const base = realpathSync(mkdtempSync(join(tmpdir(), 'kit-codex-')));
   t.after(() => rmSync(base, { recursive: true, force: true }));
   writeFileSync(join(base, 'codex'), '#!/bin/sh\necho "$@"\n', { mode: 0o755 });
-  const run = (args, extra = {}) => spawnSync('python3', [join(kit, 'templates', 'shortcuts', 'codex_launch.py'), ...args], { env: { PATH: process.env.PATH, AGENT_KIT_REAL_CODEX: join(base, 'codex'), ...extra }, encoding: 'utf8' });
+  const run = (args, extra = {}) => spawnSync('python3', [join(kit, 'templates', 'shortcuts', 'codex_launch.py'), ...args], { env: sandboxEnv(base, { PATH: process.env.PATH, AGENT_KIT_REAL_CODEX: join(base, 'codex'), ...extra }), encoding: 'utf8' });
   assert.equal(run(['--dangerously-bypass-approvals-and-sandbox', 'exec', 'x']).stdout.trim(), '--sandbox danger-full-access --ask-for-approval never --enable hooks exec x');
   assert.equal(run(['exec', 'x'], { FM_TASK_ID: 't1' }).stdout.trim(), '--sandbox danger-full-access --ask-for-approval never --dangerously-bypass-hook-trust --enable hooks exec x');
   assert.equal(run(['resume']).stdout.trim(), 'resume', 'a launch without Firstmate\'s flags is untouched');
@@ -401,7 +401,7 @@ test('the full-access Codex launcher swaps Firstmate\'s bypass flags for full ac
 test('the gh-axi and chrome-devtools-axi hooks run through gates that keep them to the Firstmate home', posixOnly, t => {
   const f = fixture(t);
   const hookManifest = { ...manifest, release: 'r' };
-  const preview = previewHooks(hookManifest, { home: f.home, installRoot: f.root });
+  const preview = previewHooks(hookManifest, { home: f.home, installRoot: f.root, env: f.env });
   const codex = JSON.parse(preview.files.find(x => x.path.endsWith('hooks.json')).after);
   const commands = codex.hooks.SessionStart.flatMap(g => g.hooks.map(h => h.command));
   assert.ok(commands.includes(`'${join(f.root, 'releases', 'r', 'hook-gates', 'ambient-gh-axi')}' # agent-kit:gh-axi`));
@@ -411,7 +411,7 @@ test('the gh-axi and chrome-devtools-axi hooks run through gates that keep them 
   // An earlier ungated kit entry is still the kit's and is replaced, not refused.
   mkdirSync(join(f.home, '.codex'), { recursive: true });
   writeFileSync(join(f.home, '.codex', 'hooks.json'), `${JSON.stringify({ hooks: { SessionStart: [{ matcher: '', hooks: [{ type: 'command', command: `'${join(f.root, 'releases', 'old', 'npm', 'node_modules', '.bin', 'gh-axi')}' # agent-kit:gh-axi`, timeout: 10 }] }] } })}\n`);
-  const again = previewHooks(hookManifest, { home: f.home, installRoot: f.root });
+  const again = previewHooks(hookManifest, { home: f.home, installRoot: f.root, env: f.env });
   assert.ok(again.files.find(x => x.path.endsWith('hooks.json')).changes.some(c => c.op === 'replace' && c.owner === 'agent-kit:gh-axi'));
 });
 
@@ -473,11 +473,11 @@ test('doctor reports each kit piece from the receipt and the full-access answer'
   const f = fixture(t);
   const result = await plugins(f);
   const receipt = { ...f.receipt, setup: { ...f.receipt.setup, answers: { ...f.receipt.setup.answers, codexFullAccess: true }, shortcuts: { files: {}, plugin: result.record, keys: { path: f.configPath } } } };
-  const rows = Object.fromEntries(shortcutsHealth(receipt, f.root).map(r => [r.id, r.status]));
+  const rows = Object.fromEntries(shortcutsHealth(receipt, f.root, f.env, f.home).map(r => [r.id, r.status]));
   assert.deepEqual([rows['herdr-plugin-furkankly.zoetrope'], rows['herdr-plugin-ray.plugin-manager'], rows.zoe, rows['zoetrope-keys'], rows['codex-full-access']], ['pass', 'pass', 'pass', 'pass', 'pass']);
-  assert.ok(shortcutsHealth(receipt, f.root).some(r => r.id === 'codex-full-access' && r.detail === 'codex full-access launch: on'));
+  assert.ok(shortcutsHealth(receipt, f.root, f.env, f.home).some(r => r.id === 'codex-full-access' && r.detail === 'codex full-access launch: on'));
   writeFileSync(f.registry, '[]\n');
-  assert.equal(Object.fromEntries(shortcutsHealth(receipt, f.root).map(r => [r.id, r.status]))['herdr-plugin-furkankly.zoetrope'], 'warn');
+  assert.equal(Object.fromEntries(shortcutsHealth(receipt, f.root, f.env, f.home).map(r => [r.id, r.status]))['herdr-plugin-furkankly.zoetrope'], 'warn');
 });
 
 test('regression: on a fresh install the kit keys and plugin-keys blocks are written once, keep their digests through repair and upgrade, and uninstall removes them cleanly', posixOnly, async t => {
