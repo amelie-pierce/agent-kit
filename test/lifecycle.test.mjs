@@ -729,8 +729,8 @@ test('pilot-24 to pilot-25 upgrade plans the Figma CLI pin without changing the 
   t.after(() => rmSync(plan.stage, { recursive: true, force: true }));
   const text = formatLifecycle(plan);
   assert.match(text, /\nRelease: pilot-24 -> pilot-25\n/);
-  // The plan does not read the installed figma-cli commit from the receipt, so the docs describe this line as absent -> 12eaf9c.
-  assert.match(text, /\n- figma-cli: absent -> 12eaf9cac98bd892c2d7c482df5fc49d4e5decca; stage and verify\n/);
+  // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
+  assert.match(text, /\n- figma-cli: 21e8322764b6f6e24cc33ec9ac080182e82c3a57 -> 12eaf9cac98bd892c2d7c482df5fc49d4e5decca; stage and verify\n/);
   assert.equal(plan.firstmatePinChange, false);
   assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);

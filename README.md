@@ -470,7 +470,7 @@ In the manifest, `verified` means the artifact's identity and integrity were che
 ### Release changes (`pilot-24` -> `pilot-25`)
 
 - **Figma CLI.** With Figma selected, the CLI and Claude marketplace move from `21e8322` to `12eaf9c`. This range improves Make tree scans and reads, batches durable writes, handles Make-managed configuration in save checks, and strengthens deploy verification with guarded recovery for a specific override save drift. The package version and dependencies stay the same; the archive integrity is updated in the npm lock.
-- **Upgrade.** Review the plan showing `Release: pilot-24 -> pilot-25` and, when Figma was selected, a figma-cli line (`absent` -> `12eaf9c`); `absent` there only means the plan does not read the installed figma-cli commit. Firstmate and all other pins stay the same; no `/updatefirstmate` is needed for this move. From `pilot-23` or older, the plan shows `Release: <old> -> pilot-25` and also brings the `pilot-24` changes below, so its Firstmate pin line asks for `/updatefirstmate` first. See the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
+- **Upgrade.** Review the plan showing `Release: pilot-24 -> pilot-25` and, when Figma was selected, a figma-cli line (`21e8322` -> `12eaf9c`). Firstmate and all other pins stay the same; no `/updatefirstmate` is needed for this move. From `pilot-23` or older, the plan shows `Release: <old> -> pilot-25` and also brings the `pilot-24` changes below, so its Firstmate pin line asks for `/updatefirstmate` first. See the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
 ### Release changes (`pilot-23` -> `pilot-24`)
 
