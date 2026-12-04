@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -17,7 +18,7 @@ function fixture(t) {
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const home = join(base, 'home'), root = join(home, 'Agentic'), firstmate = join(root, 'firstmate'), tools = join(root, '.tools');
   mkdirSync(firstmate, { recursive: true }); mkdirSync(tools); writeFileSync(join(firstmate, '.gitignore'), '.env\n');
-  const init = spawnSync('git', ['init', '-q', firstmate], { encoding: 'utf8', env: { HOME: home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+  const init = spawnSync('git', ['init', '-q', firstmate], { encoding: 'utf8', env: sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
   assert.equal(init.status, 0, init.stderr);
   const receipt = join(tools, 'receipt.json');
   writeFileSync(receipt, `${JSON.stringify({ schemaVersion: 1, release: 'fixture', phases: {}, setup: { paths: { firstmateHome: firstmate } } })}\n`, { mode: 0o600 });
@@ -59,7 +60,7 @@ test('hidden TTY entry never echoes the fake value', async () => {
 
 test('keys CLI without a terminal or with --yes leaves the key unchanged and says how to add it', posixOnly, t => {
   const f = fixture(t);
-  const env = { HOME: f.home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', TYPESAFE_API_KEY: fakeKey };
+  const env = sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', TYPESAFE_API_KEY: fakeKey });
   const run = extra => spawnSync(process.execPath, ['bin/agent-kit.mjs', 'keys', '--root', f.root, ...extra], { cwd: kit, env, encoding: 'utf8', input: `add\n${fakeKey}\n` });
   const first = run([]);
   assert.equal(first.status, 0, first.stderr);
@@ -86,7 +87,7 @@ function installedKit(f, { withKeys = true } = {}) {
   writeFileSync(f.receipt, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
 }
 const installSh = (f, extra) => spawnSync('bash', ['install.sh', '--reconfigure', 'keys', '--root', f.root, ...extra], {
-  cwd: kit, env: { HOME: f.home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }, encoding: 'utf8' });
+  cwd: kit, env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }), encoding: 'utf8' });
 
 test('install.sh --reconfigure keys routes to the installed command without GitHub access', posixOnly, t => {
   const f = fixture(t);
@@ -114,7 +115,7 @@ test('install.sh --dry-run --reconfigure keys never prompts and writes no key, .
   for (const env of [null, 'TYPESAFE_API_KEY=existing-fixture-123\n']) {
     if (env) writeFileSync(f.envPath, env, { mode: 0o600 });
     const run = spawnSync('bash', ['install.sh', '--dry-run', '--reconfigure', 'keys', '--root', f.root], {
-      cwd: kit, env: { HOME: f.home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }, encoding: 'utf8', input: `add\n${fakeKey}\ny\n` });
+      cwd: kit, env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }), encoding: 'utf8', input: `add\n${fakeKey}\ny\n` });
     assert.equal(run.status, 0, run.stderr);
     assert.match(run.stdout, env ? /TYPESAFE_API_KEY: set\n/ : /TYPESAFE_API_KEY: not set\n/);
     assert.match(run.stdout, /Left unchanged\./);

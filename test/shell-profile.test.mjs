@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import assert from 'node:assert/strict';
 import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,7 @@ function fixture(t) {
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const home = join(base, 'home'), root = join(home, 'Agentic', '.tools');
   mkdirSync(home, { recursive: true });
-  return { home, root, rc: join(home, '.zshrc'), env: { SHELL: '/bin/zsh', HOME: home }, folders: kitFolders(root, 'r1', ['npm', 'npm-codex']) };
+  return { home, root, rc: join(home, '.zshrc'), env: sandboxEnv(home, { SHELL: '/bin/zsh' }), folders: kitFolders(root, 'r1', ['npm', 'npm-codex']) };
 }
 const plan = (f, extra = {}) => planProfile({ folders: f.folders, env: f.env, home: f.home, platform: 'linux', want: true, ...extra });
 

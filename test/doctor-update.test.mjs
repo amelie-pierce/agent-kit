@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, readdirSync, existsSync } from 'node:fs';
@@ -20,7 +21,7 @@ function fixture(t) {
   for (const dir of ['bin', 'data', 'state', 'config', 'projects']) mkdirSync(join(firstmate, dir));
   writeFileSync(join(firstmate, 'README.md'), 'source fixture\n');
   const git = (...args) => {
-    const result = spawnSync('git', args, { cwd: firstmate, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const result = spawnSync('git', args, { cwd: firstmate, encoding: 'utf8', env: sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };
@@ -41,7 +42,7 @@ function fixture(t) {
   } };
   const receiptPath = join(root, 'receipt.json');
   writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const options = { installRoot: root, home, env: { HOME: home, PATH: '/usr/bin:/bin' }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0', reviewed: true,
+  const options = { installRoot: root, home, env: sandboxEnv(home, { PATH: '/usr/bin:/bin' }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0', reviewed: true,
     fetchArtifact: async (_url, destination) => writeFileSync(destination, 'new-binary'), isRunning: async () => false };
   return { base, home, root, firstmate, manifest, receiptPath, options };
 }
@@ -211,7 +212,7 @@ test('doctor checks person-installed floors and links; Figma is a kit component,
   for (const [name, version] of Object.entries({ node: 'v24.15.0', git: 'git version 2.20.0', gh: 'gh version 2.0.0', claude: '2.1.293 (Claude Code)' }))
     writeFileSync(join(bin, name), `#!/bin/sh\necho '${version}'\n`, { mode: 0o755 });
   const manifest = { ...f.manifest, tools: [...bundled.tools.filter(x => x.kind === 'prerequisite'), ...f.manifest.tools] };
-  const options = { ...f.options, env: { HOME: f.home, PATH: `${bin}:/usr/bin:/bin`, SHELL: '/bin/bash' } };
+  const options = { ...f.options, env: sandboxEnv(f.home, { PATH: `${bin}:/usr/bin:/bin`, SHELL: '/bin/bash' }) };
   const checks = doctor(manifest, options).checks;
   assert.equal(checks.find(x => x.id === 'prerequisite-github-cli').status, 'pass');
   assert.equal(checks.some(x => x.id === 'prerequisite-figma-cli'), false);
@@ -269,7 +270,7 @@ test('digest failure keeps the prior binary; changed Firstmate pin uses guarded 
 test('Firstmate pin change finishes after the guarded /updatefirstmate handoff', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t);
   const git = (...args) => {
-    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };
@@ -297,7 +298,7 @@ test('Firstmate pin change finishes after the guarded /updatefirstmate handoff',
 test('pilot-23 to pilot-24 plan shows the Firstmate and Treehouse pins and is refused until /updatefirstmate', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t);
   const git = (...args) => {
-    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };
@@ -343,7 +344,7 @@ test('doctor catches a shadowing binary without running it', { skip: process.pla
   mkdirSync(shadow);
   const ran = join(f.base, 'shadow-ran');
   for (const name of ['herdr', 'treehouse', 'no-mistakes']) writeFileSync(join(shadow, name), `#!/bin/sh\necho "${name} $*" >> '${ran}'\nexit 99\n`, { mode: 0o755 });
-  const result = doctor(f.manifest, { ...f.options, env: { HOME: f.home, PATH: `${shadow}:/usr/bin:/bin` } });
+  const result = doctor(f.manifest, { ...f.options, env: sandboxEnv(f.home, { PATH: `${shadow}:/usr/bin:/bin` }) });
   assert.equal(result.checks.find(x => x.id === 'herdr-path').status, 'fail');
   assert.equal(existsSync(ran), false, 'doctor must not execute PATH binaries');
 });

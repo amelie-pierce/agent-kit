@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -35,7 +36,7 @@ function fixture(t, { harness = 'both', captain = null, opencodePhase = captain 
     firstmate: { state: 'complete', path: firstmate } },
   setup: { answers: { harness, ...(captain ? { captain } : {}), globalHooks: true, tower, ...answers }, paths: { firstmateHome: firstmate, installRoot: root }, kit: { commit: 'fixture', path: kit } } };
   writeFileSync(join(root, 'receipt.json'), `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin` };
+  const env = sandboxEnv(home, { PATH: `${bin}:/usr/bin:/bin` });
   const readReceipt = () => JSON.parse(readFileSync(join(root, 'receipt.json'), 'utf8'));
   const run = async (options = {}) => {
     const r = readReceipt();

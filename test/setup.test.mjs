@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, linkSync, readdirSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -32,7 +33,7 @@ function fixture(t) {
   writeFileSync(join(bin, 'gh'), '#!/bin/sh\nif [ "$1 $2" = "api user" ]; then echo fixture-owner; exit 0; fi\nif [ "$1 $2" = "auth status" ]; then exit 0; fi\nexit 1\n', { mode: 0o755 });
   // PATH holds only these stubs plus the real git and bash, so a removed stub is really missing.
   for (const name of ['git', 'bash']) symlinkSync(spawnSync('/bin/sh', ['-c', `command -v ${name}`], { encoding: 'utf8' }).stdout.trim(), join(bin, name));
-  const env = { HOME: home, PATH: bin, SHELL: '/bin/bash', GIT_CONFIG_NOSYSTEM: '1' };
+  const env = sandboxEnv(home, { PATH: bin, SHELL: '/bin/bash', GIT_CONFIG_NOSYSTEM: '1' });
   const artifacts = {};
   const tools = ['herdr', 'treehouse'].map(id => {
     const tool = structuredClone(manifest.tools.find(x => x.id === id));
@@ -59,7 +60,7 @@ function kitCheckout(t, base) {
   mkdirSync(join(dir, 'bin'), { recursive: true });
   writeFileSync(join(dir, 'bin', 'agent-kit.mjs'), '// fixture kit\n');
   const git = (...args) => {
-    const r = spawnSync('git', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const r = spawnSync('git', args, { cwd: dir, encoding: 'utf8', env: sandboxEnv(base, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(r.status, 0, r.stderr);
     return r.stdout.trim();
   };

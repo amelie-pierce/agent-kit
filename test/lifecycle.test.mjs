@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -27,7 +28,7 @@ function fixture(t, channel = 'releases') {
   writeFileSync(join(firstmate, 'README.md'), 'fixture\n');
   writeFileSync(join(firstmate, '.gitignore'), '.env\n');
   const git = (...args) => {
-    const r = spawnSync('git', ['-C', firstmate, ...args], { encoding: 'utf8', env: { ...process.env, HOME: home, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const r = spawnSync('git', ['-C', firstmate, ...args], { encoding: 'utf8', env: sandboxEnv(home, { GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(r.status, 0, r.stderr); return r.stdout.trim();
   };
   git('init', '-q'); git('add', 'README.md', '.gitignore'); git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'fixture');
@@ -47,7 +48,7 @@ function fixture(t, channel = 'releases') {
   }, setup: { version: 1, answers: { channel, harness: 'claude', tower: false, globalHooks: false }, paths: { root: setupRoot, installRoot: root, firstmateHome: firstmate } } };
   const receiptPath = join(root, 'receipt.json');
   writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const options = { installRoot: root, home, env: { HOME: home, PATH: '/usr/bin:/bin' }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const options = { installRoot: root, home, env: sandboxEnv(home, { PATH: '/usr/bin:/bin' }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     isRunning: stopped, fetchArtifact: async (_url, path) => writeFileSync(path, 'restored') };
   return { base, home, root, setupRoot, firstmate, bin, manifest, receiptPath, options, git };
 }
@@ -958,12 +959,12 @@ test('Windows lifecycle handoff executes the installed kit inside a disposable W
   const inspected = { supported: true, ready: true, build: 'fixture', linuxArch: 'x64', prerequisites: [], steps: [], wsl: { target: { name: 'Ubuntu' } } };
   const handoff = windowsLifecycle({ command: 'repair', installRoot: '~/Agentic/.tools', yes: true }, {}, inspected);
   const result = spawnSync('bash', ['-c', handoff.argv[6], 'agent-kit-lifecycle', ...handoff.argv.slice(8)],
-    { env: { ...process.env, HOME: base }, encoding: 'utf8' });
+    { env: sandboxEnv(base), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), ['repair', '--install-root', root, '--yes']);
   const rollback = windowsLifecycle({ command: 'rollback', targetRelease: 'pilot-12', installRoot: '~/Agentic/.tools', yes: true }, {}, inspected);
   const rolled = spawnSync('bash', ['-c', rollback.argv[6], 'agent-kit-lifecycle', ...rollback.argv.slice(8)],
-    { env: { ...process.env, HOME: base }, encoding: 'utf8' });
+    { env: sandboxEnv(base), encoding: 'utf8' });
   assert.equal(rolled.status, 0, rolled.stderr);
   assert.deepEqual(JSON.parse(rolled.stdout), ['rollback', '--install-root', root, 'pilot-12', '--yes']);
 });

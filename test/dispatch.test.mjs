@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -15,7 +16,7 @@ const bundled = JSON.parse(readFileSync(new URL('../manifests/pilot-skeleton.jso
 const sha = body => createHash('sha256').update(body).digest('hex');
 const fakeKey = 'fixture-typesafe-key-123';
 const posixOnly = { skip: process.platform === 'win32' };
-const gitEnv = home => ({ HOME: home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
+const gitEnv = home => sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
 
 // The shape of Firstmate's bin/strategies/balanced.json: autonomy and coordinator settings the kit must never write.
 const template = {
@@ -129,7 +130,7 @@ function lifecycleFixture(t, { key = true } = {}) {
     setup: { version: 1, answers: { channel: 'releases', harness: 'claude', tower: false, globalHooks: false }, paths: { root: setupRoot, installRoot: root, firstmateHome: firstmate } } };
   const receiptPath = join(root, 'receipt.json');
   writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const options = { installRoot: root, home, env: { HOME: home, PATH: '/usr/bin:/bin' }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0', isRunning: () => false };
+  const options = { installRoot: root, home, env: sandboxEnv(home, { PATH: '/usr/bin:/bin' }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0', isRunning: () => false };
   const rules = join(firstmate, 'config', 'crew-dispatch.json');
   const readReceipt = () => JSON.parse(readFileSync(receiptPath, 'utf8'));
   const write = async () => {
@@ -419,17 +420,17 @@ test('doctor reports jev ready only with the key, rules and resolver tools, as a
   const tools = join(f.base, 'tools'); mkdirSync(tools);
   for (const name of ['jq', 'curl', 'quota-axi', 'awk', 'grep', 'sed', 'tr']) writeFileSync(join(tools, name), '#!/bin/sh\n', { mode: 0o755 });
   const row = env => doctor(f.manifest, { installRoot: f.root, home: f.home, env }).checks.find(x => x.id === 'jev');
-  const missing = row({ HOME: f.home, PATH: '/nonexistent' });
+  const missing = row(sandboxEnv(f.home, { PATH: '/nonexistent' }));
   assert.equal(missing.status, 'warn');
   assert.match(missing.detail, /^not ready: TYPESAFE_API_KEY is not set; add it from your own terminal with agent-kit keys; no config\/crew-dispatch\.json; not on PATH: jq, curl, quota-axi/);
   writeFileSync(join(f.firstmate, '.env'), `TYPESAFE_API_KEY=${fakeKey}\n`, { mode: 0o600 });
   await f.write();
-  const result = doctor(f.manifest, { installRoot: f.root, home: f.home, env: { HOME: f.home, PATH: tools } });
+  const result = doctor(f.manifest, { installRoot: f.root, home: f.home, env: sandboxEnv(f.home, { PATH: tools }) });
   assert.deepEqual(result.checks.find(x => x.id === 'jev'), { id: 'jev', status: 'pass', detail: 'ready (key set, rules present)' });
   assert.match(formatDoctor(result), /PASS jev: ready \(key set, rules present\)/);
   assert.equal(JSON.stringify(result).includes(fakeKey) || formatDoctor(result).includes(fakeKey), false);
   writeFileSync(f.rules, '{"rules":[]}\n');
-  assert.match(row({ HOME: f.home, PATH: tools }).detail, /^not ready: config\/crew-dispatch\.json has no well-formed rules$/);
+  assert.match(row(sandboxEnv(f.home, { PATH: tools })).detail, /^not ready: config\/crew-dispatch\.json has no well-formed rules$/);
 });
 
 // A stand-in for a Firstmate whose fm-strategy.sh takes --plans: set renders crew-dispatch.json from its own

@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -154,7 +155,7 @@ test('WSL2 ready: plan targets Linux artifacts, Linux-side paths and prints the 
   const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
   const wt = 'C:\\Users\\teammate\\AppData\\Local\\Microsoft\\WindowsApps\\wt.exe';
   const context = windowsContext({ status: 'Default Distribution: Ubuntu-24.04\nDefault Version: 1\n', distros: [{ ...ubuntu, name: 'Ubuntu-24.04' }, { name: 'docker-desktop', state: 'Stopped', version: 2, default: false }],
-    files: [chrome, wt], env: { HOME: home } });
+    files: [chrome, wt], env: sandboxEnv(home) });
   const result = run(['plan', '--json', '--harness', 'codex', '--install-root', '~/.agent-kit', '--firstmate-home', '~/firstmate'], manifest, context);
   const { platform, plan } = result.result;
   assert.equal(platform.ready, true);
@@ -236,7 +237,7 @@ test('handoff script fetches the pinned kit once inside a Linux HOME and execs t
   writeFileSync(join(bin, 'node'), '#!/bin/sh\necho "$*" > "$HOME/node.args"\n', { mode: 0o755 });
   const argv = handoffArgv({ distro: 'Ubuntu', commit, installRoot: '~/.agent-kit', firstmateHome: '~/firstmate', harness: 'codex' });
   const script = argv.slice(argv.indexOf('-c') + 1);
-  const runScript = () => spawnSync('/bin/bash', ['-c', ...script], { env: { HOME: home, PATH: `${bin}:/usr/bin:/bin` }, encoding: 'utf8' });
+  const runScript = () => spawnSync('/bin/bash', ['-c', ...script], { env: sandboxEnv(home, { PATH: `${bin}:/usr/bin:/bin` }), encoding: 'utf8' });
   const first = runScript();
   assert.equal(first.status, 0, first.stderr);
   const src = join(home, '.agent-kit', 'kit', commit);
@@ -246,7 +247,7 @@ test('handoff script fetches the pinned kit once inside a Linux HOME and execs t
   const second = runScript();
   assert.equal(second.status, 0, second.stderr);
   assert.equal(readFileSync(join(home, 'git.log'), 'utf8').split('\n').filter(x => x.includes(' fetch ')).length, 1);
-  const noNode = spawnSync('/bin/bash', ['-c', ...script], { env: { HOME: home, PATH: gitOnly }, encoding: 'utf8' });
+  const noNode = spawnSync('/bin/bash', ['-c', ...script], { env: sandboxEnv(home, { PATH: gitOnly }), encoding: 'utf8' });
   assert.equal(noNode.status, 1);
   assert.match(noNode.stderr, /install Node\.js 24\.15\.0 or newer inside this WSL distribution/);
 });
@@ -331,7 +332,7 @@ test('setup handoff script fetches install.sh at the pinned commit with gh and k
   mkdirSync(bin); mkdirSync(home);
   writeFileSync(join(bin, 'gh'), `#!/bin/sh\nprintf 'gh %s\\n' "$*" >> '${log}'\nprintf '%s\\n' 'for a in "$@"; do printf "arg:%s\\\\n" "$a" >> ${log}; done; printf "dir:%s\\\\n" "$(dirname "$0")" >> ${log}; exit 4'\n`, { mode: 0o755 });
   const result = spawnSync('bash', ['-c', setupHandoffScript, 'agent-kit-setup', commit, '--root', '~/Agentic', '--starter-scope', 'two words'],
-    { encoding: 'utf8', env: { HOME: home, PATH: `${bin}:/usr/bin:/bin` } });
+    { encoding: 'utf8', env: sandboxEnv(home, { PATH: `${bin}:/usr/bin:/bin` }) });
   assert.equal(result.status, 4, result.stderr);
   const lines = readFileSync(log, 'utf8').trim().split('\n');
   assert.equal(lines[0], `gh api -H Accept:application/vnd.github.raw repos/amelie-pierce/agent-kit/contents/install.sh?ref=${commit}`);
@@ -340,7 +341,7 @@ test('setup handoff script fetches install.sh at the pinned commit with gh and k
   assert.equal(readdirSync(dirname(dir)).includes(basename(dir)), false, 'the fetched install.sh is removed');
   const empty = join(base, 'empty');
   mkdirSync(empty);
-  const noGh = spawnSync('/bin/bash', ['-c', setupHandoffScript, 'agent-kit-setup', commit], { encoding: 'utf8', env: { HOME: home, PATH: empty } });
+  const noGh = spawnSync('/bin/bash', ['-c', setupHandoffScript, 'agent-kit-setup', commit], { encoding: 'utf8', env: sandboxEnv(home, { PATH: empty }) });
   assert.equal(noGh.status, 1);
   assert.match(noGh.stderr, /install the GitHub CLI inside this WSL distribution/);
 });

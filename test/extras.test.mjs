@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -18,7 +19,7 @@ const kit = fileURLToPath(new URL('..', import.meta.url));
 const manifest = JSON.parse(readFileSync(new URL('../manifests/pilot-skeleton.json', import.meta.url)));
 const sha = body => createHash('sha256').update(body).digest('hex');
 const posixOnly = { skip: process.platform === 'win32' };
-const gitEnv = home => ({ HOME: home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
+const gitEnv = home => sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
 const sink = () => { const chunks = []; return { write: chunk => { chunks.push(String(chunk)); return true; }, get text() { return chunks.join(''); } }; };
 
 // A kit root with Herdr, the tower runtime and the three Herdr plugins recorded in its receipt, a temp HOME and a
@@ -45,7 +46,7 @@ function fixture(t, { tower = true } = {}) {
     firstmate: { state: 'complete', path: firstmate } },
     setup: { answers: { harness: 'both', globalHooks: true, tower, figma: true }, paths: { root: agentic, firstmateHome: firstmate, installRoot: root }, kit: { commit: 'k', path: kit } } };
   writeFileSync(join(root, 'receipt.json'), `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const env = { HOME: home, PATH: '/usr/bin:/bin' }, configPath = join(home, '.config', 'herdr', 'config.toml'), registry = join(home, '.config', 'herdr', 'plugins.json');
+  const env = sandboxEnv(home, { PATH: '/usr/bin:/bin' }), configPath = join(home, '.config', 'herdr', 'config.toml'), registry = join(home, '.config', 'herdr', 'plugins.json');
   return { base, home, root, firstmate, receipt, env, configPath, registry };
 }
 const plugins = async (f, extra = {}) => applyPlugin(planPlugin(f.receipt, f.root, { env: f.env, home: f.home, configPath: f.configPath, isRunning: () => false, ...extra }), { env: f.env });
