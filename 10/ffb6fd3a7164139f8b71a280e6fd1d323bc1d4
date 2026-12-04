@@ -1,0 +1,52 @@
+test/doctor-update.test.mjs
+  s_96cd1fe1c65e84::t_08c501c1267e60 24,273,301
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,45,215,347
+test/sandbox-env.test.mjs
+  s_96cd1fe1c65e84::t_7cfa5a07c3754b 1-25
+test/shell-profile.test.mjs
+  s_96cd1fe1c65e84::t_8a4331986a1c33 1,15
+test/windows.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,158,240,250,335,344
+test/install-sh.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,50
+test/sandbox-env.mjs
+  s_96cd1fe1c65e84::t_8a4331986a1c33 19-21
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1-14,16-18,23-28
+  s_96cd1fe1c65e84::t_c0561f2d9d3b88 15,22
+test/shortcuts.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,39
+test/setup.test.mjs
+  s_96cd1fe1c65e84::t_08c501c1267e60 63
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,36
+test/extras.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,49
+  s_96cd1fe1c65e84::t_08c501c1267e60 22
+test/lifecycle.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,31,51,962,967
+test/kit.test.mjs
+  s_96cd1fe1c65e84::t_08c501c1267e60 880
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,91,108,124,133,145,148,176,179,221,235,271,274,319,324,336,352,358,361,365,372,394,411,433,450,481,522,533,548,558,712,749,761,822,1088
+  s_96cd1fe1c65e84::t_8a4331986a1c33 250
+test/dispatch.test.mjs
+  s_96cd1fe1c65e84::t_8a4331986a1c33 423,433
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,133,428
+  s_96cd1fe1c65e84::t_08c501c1267e60 19
+test/keys.test.mjs
+  s_96cd1fe1c65e84::t_b7c2c1b0a98adb 1,21,63,90,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "10ffb6fd3a7164139f8b71a280e6fd1d323bc1d4",
+  "prompts": {},
+  "sessions": {
+    "s_96cd1fe1c65e84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f5d-79dc-7720-8706-cace80512e47",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
