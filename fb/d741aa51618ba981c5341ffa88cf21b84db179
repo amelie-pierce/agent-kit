@@ -1,0 +1,37 @@
+docs/user-guide.md
+  s_96cd1fe1c65e84::t_709524c505dd1f 25,672,674,686,1155,2124,2126,2138,2609
+test/lifecycle.test.mjs
+  s_96cd1fe1c65e84::t_709524c505dd1f 734
+test/extras.test.mjs
+  s_96cd1fe1c65e84::t_709524c505dd1f 425
+docs/features.md
+  s_96cd1fe1c65e84::t_709524c505dd1f 123,247
+manifests/npm-figma/package.json
+  s_96cd1fe1c65e84::t_709524c505dd1f 6
+manifests/pilot-skeleton.json
+  s_96cd1fe1c65e84::t_709524c505dd1f 1287,1289
+manifests/claude-plugins.json
+  s_96cd1fe1c65e84::t_709524c505dd1f 32
+README.md
+  s_96cd1fe1c65e84::t_709524c505dd1f 224,472-473
+test/kit.test.mjs
+  s_96cd1fe1c65e84::t_709524c505dd1f 386,1370-1371
+manifests/npm-figma/package-lock.json
+  s_96cd1fe1c65e84::t_3e34b55fac1c9c 11,16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fbd741aa51618ba981c5341ffa88cf21b84db179",
+  "prompts": {},
+  "sessions": {
+    "s_96cd1fe1c65e84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f5d-79dc-7720-8706-cace80512e47",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
