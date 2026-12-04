@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planRepair, planUninstall, planUpgrade } from '../src/lifecycle.mjs';
 import { windowsLifecycle } from '../src/install/windows.mjs';
+import { sandboxEnv } from '../test/sandbox-env.mjs';
 
 const source = fileURLToPath(new URL('..', import.meta.url));
 const base = mkdtempSync(join(tmpdir(), 'agent-kit-lifecycle-smoke-'));
@@ -32,7 +33,7 @@ try {
       assert.match(run.stdout, /handoff-ready|needs-setup/);
     }
   } else {
-    const options = { installRoot: root, home, env: { HOME: home, PATH: '/usr/bin:/bin' }, platform: process.platform, arch: process.arch,
+    const options = { installRoot: root, home, env: sandboxEnv(home, { PATH: '/usr/bin:/bin' }), platform: process.platform, arch: process.arch,
       nodeVersion: '24.21.0', isRunning: () => false };
     const manifest = JSON.parse(readFileSync(join(source, 'manifests', 'pilot-skeleton.json')));
     assert.equal(planRepair(manifest, options).command, 'repair');

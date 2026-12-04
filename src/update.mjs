@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { isAbsolute, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { doctor, firstmateIssue, gitCheck } from './doctor.mjs';
-import { atomicJson, installPlatform, npmGroup, selected } from './install/macos.mjs';
+import { atomicJson, installPlatform, npmGroup, npmTool, selected } from './install/macos.mjs';
 import { herdrConfigPath, ownedFiles, placeKitExtras, shortcutInputs } from './shortcuts.mjs';
 import { pluginsPath, zoeFile } from './herdr-plugin.mjs';
 import { ProfileChanged, profileTarget, reconcileProfile, saveProfileRecord } from './shell-profile.mjs';
@@ -45,7 +45,9 @@ export function planUpdate(manifest, { installRoot, home, env = process.env, pla
   const target = platform === 'linux' ? artifactTarget(linuxIdentity({ env }), arch) : `${platform}-${arch}`;
   const changes = selected(manifest, effectiveHarness, answers.figma ?? withFigma, answers.tower ?? true, effectiveCaptain).map(tool => {
     const group = npmGroup(tool.id), entry = receipt.phases[group || tool.id];
-    const beforeVersion = group ? entry?.packages?.[tool.id === 'codex' ? '@openai/codex' : tool.id === 'opencode' ? '@opencode/cli' : tool.id] || null : entry?.version || null;
+    // The installer records each npm dependency under its package name; a commit-pinned tool as its codeload archive URL.
+    const pinned = entry?.packages?.[Object.keys(npmTool).find(name => npmTool[name] === tool.id) || tool.id];
+    const beforeVersion = group ? (tool.version.kind === 'git-commit' ? pinned?.match(/\/tar\.gz\/([a-f0-9]{40})$/)?.[1] : pinned) || null : entry?.version || null;
     const beforeSha256 = entry?.artifactSha256 || null;
     const lock = group ? readFileSync(manifestsDir ? join(manifestsDir, group, 'package-lock.json') : new URL(`../manifests/${group}/package-lock.json`, import.meta.url)) : null;
     const afterSha256 = group ? sha(lock) : artifactFor(tool, target)?.sha256 || null;

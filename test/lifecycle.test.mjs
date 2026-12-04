@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -27,7 +28,7 @@ function fixture(t, channel = 'releases') {
   writeFileSync(join(firstmate, 'README.md'), 'fixture\n');
   writeFileSync(join(firstmate, '.gitignore'), '.env\n');
   const git = (...args) => {
-    const r = spawnSync('git', ['-C', firstmate, ...args], { encoding: 'utf8', env: { ...process.env, HOME: home, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const r = spawnSync('git', ['-C', firstmate, ...args], { encoding: 'utf8', env: sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(r.status, 0, r.stderr); return r.stdout.trim();
   };
   git('init', '-q'); git('add', 'README.md', '.gitignore'); git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'fixture');
@@ -47,7 +48,7 @@ function fixture(t, channel = 'releases') {
   }, setup: { version: 1, answers: { channel, harness: 'claude', tower: false, globalHooks: false }, paths: { root: setupRoot, installRoot: root, firstmateHome: firstmate } } };
   const receiptPath = join(root, 'receipt.json');
   writeFileSync(receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const options = { installRoot: root, home, env: { HOME: home, PATH: '/usr/bin:/bin' }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const options = { installRoot: root, home, env: sandboxEnv(home, { PATH: '/usr/bin:/bin' }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     isRunning: stopped, fetchArtifact: async (_url, path) => writeFileSync(path, 'restored') };
   return { base, home, root, setupRoot, firstmate, bin, manifest, receiptPath, options, git };
 }
@@ -706,6 +707,36 @@ test('upgrade from pilot-18 to pilot-21 shows the Firstmate re-pin, asks for /up
   assert.equal(readFileSync(join(f.firstmate, 'README.md'), 'utf8'), 'firstmate b69fcebc\n', 'the kit never touches the home');
 });
 
+test('pilot-24 to pilot-25 upgrade plans the Figma CLI pin without changing the receipt', { skip: process.platform === 'win32' }, async t => {
+  const f = fixture(t);
+  const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
+  receipt.release = 'pilot-24';
+  receipt.setup.answers.figma = true;
+  const figmaPath = join(f.root, 'releases', 'old-release', 'npm-figma', 'node_modules', '.bin');
+  mkdirSync(figmaPath, { recursive: true });
+  writeFileSync(join(figmaPath, 'figma-cli'), 'fixture');
+  receipt.phases['npm-figma'] = { state: 'complete', version: '0.1.0', path: 'releases/old-release/npm-figma', ownedSha256: sha(`node_modules/.bin/figma-cli\0${sha('fixture')}`),
+    packages: { '@amelie-pierce/figma-cli': 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/21e8322764b6f6e24cc33ec9ac080182e82c3a57' } };
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  const before = readFileSync(f.receiptPath, 'utf8');
+  const fetchKit = async (commit, env, destination) => {
+    await stagedKit(commit, env, destination);
+    const target = structuredClone(f.manifest);
+    target.release = bundled.release;
+    target.tools.push(structuredClone(bundled.tools.find(x => x.id === 'figma-cli')));
+    writeFileSync(join(destination, 'manifests', 'pilot-skeleton.json'), `${JSON.stringify(target)}\n`);
+  };
+  const plan = await planUpgrade({ ...f.options, resolveCommit: () => '8'.repeat(40), fetchKit });
+  t.after(() => rmSync(plan.stage, { recursive: true, force: true }));
+  const text = formatLifecycle(plan);
+  assert.match(text, /\nRelease: pilot-24 -> pilot-25\n/);
+  // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
+  assert.match(text, /\n- figma-cli: 21e8322764b6f6e24cc33ec9ac080182e82c3a57 -> f816d72d55a053062536ac8a112eec0a6de549c3; stage and verify\n/);
+  assert.equal(plan.firstmatePinChange, false);
+  assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
+  assert.equal(readFileSync(f.receiptPath, 'utf8'), before);
+});
+
 test('pilot-12 upgrade and guarded rollback restore Firstmate and kit-owned Figma marketplace', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t), market = pluginTable().marketplaces.find(m => m.name === 'amelie-pierce');
   const oldPin = 'cf6883a0084f4888f43e3dfcd5ce76c5f8a2a942', oldCommit = '9'.repeat(40), newCommit = '8'.repeat(40);
@@ -928,12 +959,12 @@ test('Windows lifecycle handoff executes the installed kit inside a disposable W
   const inspected = { supported: true, ready: true, build: 'fixture', linuxArch: 'x64', prerequisites: [], steps: [], wsl: { target: { name: 'Ubuntu' } } };
   const handoff = windowsLifecycle({ command: 'repair', installRoot: '~/Agentic/.tools', yes: true }, {}, inspected);
   const result = spawnSync('bash', ['-c', handoff.argv[6], 'agent-kit-lifecycle', ...handoff.argv.slice(8)],
-    { env: { ...process.env, HOME: base }, encoding: 'utf8' });
+    { env: sandboxEnv(base, { PATH: process.env.PATH }), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), ['repair', '--install-root', root, '--yes']);
   const rollback = windowsLifecycle({ command: 'rollback', targetRelease: 'pilot-12', installRoot: '~/Agentic/.tools', yes: true }, {}, inspected);
   const rolled = spawnSync('bash', ['-c', rollback.argv[6], 'agent-kit-lifecycle', ...rollback.argv.slice(8)],
-    { env: { ...process.env, HOME: base }, encoding: 'utf8' });
+    { env: sandboxEnv(base, { PATH: process.env.PATH }), encoding: 'utf8' });
   assert.equal(rolled.status, 0, rolled.stderr);
   assert.deepEqual(JSON.parse(rolled.stdout), ['rollback', '--install-root', root, 'pilot-12', '--yes']);
 });

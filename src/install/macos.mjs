@@ -14,7 +14,7 @@ const exec = promisify(execFile);
 const npmIds = new Set(['gh-axi', 'chrome-devtools-axi', 'lavish-axi', 'quota-axi', 'tasks-axi', 'codex', 'opencode']);
 export const npmGroup = id => id === 'codex' ? 'npm-codex' : id === 'opencode' ? 'npm-opencode' : id === 'figma-cli' ? 'npm-figma' : npmIds.has(id) ? 'npm' : null;
 // npm package names that map to a different manifest tool id.
-const npmTool = { '@openai/codex': 'codex', '@opencode/cli': 'opencode', '@amelie-pierce/figma-cli': 'figma-cli' };
+export const npmTool = { '@openai/codex': 'codex', '@opencode/cli': 'opencode', '@amelie-pierce/figma-cli': 'figma-cli' };
 // A tool pinned to a git commit installs from that commit's codeload archive, integrity-pinned in its lock.
 const codeload = tool => `https://codeload.github.com/${tool.approvedUpstream.replace(/^https:\/\/github\.com\//, '')}/tar.gz/${tool.version.value}`;
 const binaryIds = new Set(['herdr', 'treehouse', 'no-mistakes', 'shellcheck', 'actionlint']);

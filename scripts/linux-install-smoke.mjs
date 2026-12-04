@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { sandboxEnv } from '../test/sandbox-env.mjs';
 
 if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('run this smoke only on an Ubuntu x64 CI runner');
 const root = mkdtempSync(join(tmpdir(), 'agent-kit-linux-smoke-'));
@@ -13,7 +14,7 @@ try {
   writeFileSync(join(home, 'unrelated.txt'), 'untouched\n');
   const manifest = JSON.parse(readFileSync(new URL('../manifests/pilot-skeleton.json', import.meta.url)));
   const args = ['bin/agent-kit.mjs', 'install', '--json', '--install-root', installRoot, '--firstmate-home', firstmateHome];
-  const env = { HOME: home, PATH: process.env.PATH || '/usr/bin:/bin', SHELL: '/bin/bash' };
+  const env = sandboxEnv(home, { PATH: process.env.PATH || '/usr/bin:/bin', SHELL: '/bin/bash' });
   const install = () => {
     const result = spawnSync(process.execPath, args, { env, encoding: 'utf8', timeout: 35 * 60_000, maxBuffer: 2 * 1024 * 1024 });
     if (result.error) throw result.error;

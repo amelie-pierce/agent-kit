@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -18,7 +19,7 @@ const kit = fileURLToPath(new URL('..', import.meta.url));
 const manifest = JSON.parse(readFileSync(new URL('../manifests/pilot-skeleton.json', import.meta.url)));
 const sha = body => createHash('sha256').update(body).digest('hex');
 const posixOnly = { skip: process.platform === 'win32' };
-const gitEnv = home => ({ HOME: home, PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
+const gitEnv = home => sandboxEnv(home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
 const sink = () => { const chunks = []; return { write: chunk => { chunks.push(String(chunk)); return true; }, get text() { return chunks.join(''); } }; };
 
 // A kit root with Herdr, the tower runtime and the three Herdr plugins recorded in its receipt, a temp HOME and a
@@ -45,7 +46,7 @@ function fixture(t, { tower = true } = {}) {
     firstmate: { state: 'complete', path: firstmate } },
     setup: { answers: { harness: 'both', globalHooks: true, tower, figma: true }, paths: { root: agentic, firstmateHome: firstmate, installRoot: root }, kit: { commit: 'k', path: kit } } };
   writeFileSync(join(root, 'receipt.json'), `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const env = { HOME: home, PATH: '/usr/bin:/bin' }, configPath = join(home, '.config', 'herdr', 'config.toml'), registry = join(home, '.config', 'herdr', 'plugins.json');
+  const env = sandboxEnv(home, { PATH: '/usr/bin:/bin' }), configPath = join(home, '.config', 'herdr', 'config.toml'), registry = join(home, '.config', 'herdr', 'plugins.json');
   return { base, home, root, firstmate, receipt, env, configPath, registry };
 }
 const plugins = async (f, extra = {}) => applyPlugin(planPlugin(f.receipt, f.root, { env: f.env, home: f.home, configPath: f.configPath, isRunning: () => false, ...extra }), { env: f.env });
@@ -387,7 +388,7 @@ test('the full-access Codex launcher swaps Firstmate\'s bypass flags for full ac
   const base = realpathSync(mkdtempSync(join(tmpdir(), 'kit-codex-')));
   t.after(() => rmSync(base, { recursive: true, force: true }));
   writeFileSync(join(base, 'codex'), '#!/bin/sh\necho "$@"\n', { mode: 0o755 });
-  const run = (args, extra = {}) => spawnSync('python3', [join(kit, 'templates', 'shortcuts', 'codex_launch.py'), ...args], { env: { PATH: process.env.PATH, AGENT_KIT_REAL_CODEX: join(base, 'codex'), ...extra }, encoding: 'utf8' });
+  const run = (args, extra = {}) => spawnSync('python3', [join(kit, 'templates', 'shortcuts', 'codex_launch.py'), ...args], { env: sandboxEnv(base, { PATH: process.env.PATH, AGENT_KIT_REAL_CODEX: join(base, 'codex'), ...extra }), encoding: 'utf8' });
   assert.equal(run(['--dangerously-bypass-approvals-and-sandbox', 'exec', 'x']).stdout.trim(), '--sandbox danger-full-access --ask-for-approval never --enable hooks exec x');
   assert.equal(run(['exec', 'x'], { FM_TASK_ID: 't1' }).stdout.trim(), '--sandbox danger-full-access --ask-for-approval never --dangerously-bypass-hook-trust --enable hooks exec x');
   assert.equal(run(['resume']).stdout.trim(), 'resume', 'a launch without Firstmate\'s flags is untouched');
@@ -400,7 +401,7 @@ test('the full-access Codex launcher swaps Firstmate\'s bypass flags for full ac
 test('the gh-axi and chrome-devtools-axi hooks run through gates that keep them to the Firstmate home', posixOnly, t => {
   const f = fixture(t);
   const hookManifest = { ...manifest, release: 'r' };
-  const preview = previewHooks(hookManifest, { home: f.home, installRoot: f.root });
+  const preview = previewHooks(hookManifest, { home: f.home, installRoot: f.root, env: f.env });
   const codex = JSON.parse(preview.files.find(x => x.path.endsWith('hooks.json')).after);
   const commands = codex.hooks.SessionStart.flatMap(g => g.hooks.map(h => h.command));
   assert.ok(commands.includes(`'${join(f.root, 'releases', 'r', 'hook-gates', 'ambient-gh-axi')}' # agent-kit:gh-axi`));
@@ -410,7 +411,7 @@ test('the gh-axi and chrome-devtools-axi hooks run through gates that keep them 
   // An earlier ungated kit entry is still the kit's and is replaced, not refused.
   mkdirSync(join(f.home, '.codex'), { recursive: true });
   writeFileSync(join(f.home, '.codex', 'hooks.json'), `${JSON.stringify({ hooks: { SessionStart: [{ matcher: '', hooks: [{ type: 'command', command: `'${join(f.root, 'releases', 'old', 'npm', 'node_modules', '.bin', 'gh-axi')}' # agent-kit:gh-axi`, timeout: 10 }] }] } })}\n`);
-  const again = previewHooks(hookManifest, { home: f.home, installRoot: f.root });
+  const again = previewHooks(hookManifest, { home: f.home, installRoot: f.root, env: f.env });
   assert.ok(again.files.find(x => x.path.endsWith('hooks.json')).changes.some(c => c.op === 'replace' && c.owner === 'agent-kit:gh-axi'));
 });
 
@@ -421,7 +422,7 @@ test('the owner\'s Claude plugins are installed by pinned marketplace commit wit
   const calls = [];
   const run = args => { calls.push(args.join(' ')); return { status: 0, stdout: `${JSON.stringify({ outcome: 'ok', message: 'Successfully done' })}\n` }; };
   const table = pluginTable();
-  assert.equal(table.marketplaces.find(m => m.name === 'amelie-pierce').commit, '21e8322764b6f6e24cc33ec9ac080182e82c3a57');
+  assert.equal(table.marketplaces.find(m => m.name === 'amelie-pierce').commit, 'f816d72d55a053062536ac8a112eec0a6de549c3');
   const result = await placeClaudePlugins({ harness: 'claude', figma: false }, { claude: '/bin/claude', env: f.env, home: f.home, run });
   assert.ok(calls.includes('plugin marketplace add openai/codex-plugin-cc#db52e28f4d9ded852ab3942cea316258ae4ef346 --scope user --json'));
   assert.ok(calls.includes(`plugin marketplace add anthropics/claude-plugins-official#${table.marketplaces.find(m => m.name === 'claude-plugins-official').commit} --scope user --json`));
@@ -472,11 +473,11 @@ test('doctor reports each kit piece from the receipt and the full-access answer'
   const f = fixture(t);
   const result = await plugins(f);
   const receipt = { ...f.receipt, setup: { ...f.receipt.setup, answers: { ...f.receipt.setup.answers, codexFullAccess: true }, shortcuts: { files: {}, plugin: result.record, keys: { path: f.configPath } } } };
-  const rows = Object.fromEntries(shortcutsHealth(receipt, f.root).map(r => [r.id, r.status]));
+  const rows = Object.fromEntries(shortcutsHealth(receipt, f.root, f.env, f.home).map(r => [r.id, r.status]));
   assert.deepEqual([rows['herdr-plugin-furkankly.zoetrope'], rows['herdr-plugin-ray.plugin-manager'], rows.zoe, rows['zoetrope-keys'], rows['codex-full-access']], ['pass', 'pass', 'pass', 'pass', 'pass']);
-  assert.ok(shortcutsHealth(receipt, f.root).some(r => r.id === 'codex-full-access' && r.detail === 'codex full-access launch: on'));
+  assert.ok(shortcutsHealth(receipt, f.root, f.env, f.home).some(r => r.id === 'codex-full-access' && r.detail === 'codex full-access launch: on'));
   writeFileSync(f.registry, '[]\n');
-  assert.equal(Object.fromEntries(shortcutsHealth(receipt, f.root).map(r => [r.id, r.status]))['herdr-plugin-furkankly.zoetrope'], 'warn');
+  assert.equal(Object.fromEntries(shortcutsHealth(receipt, f.root, f.env, f.home).map(r => [r.id, r.status]))['herdr-plugin-furkankly.zoetrope'], 'warn');
 });
 
 test('regression: on a fresh install the kit keys and plugin-keys blocks are written once, keep their digests through repair and upgrade, and uninstall removes them cleanly', posixOnly, async t => {

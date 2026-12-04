@@ -1,6 +1,6 @@
 # Agent Kit: all features
 
-This page lists the functions in the `pilot-24` kit. `pilot-23` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
+This page lists the functions in the `pilot-25` kit. `pilot-24` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
 
 **How to read the support columns.** **Yes**: works today. **Partial**: works with a limit, explained in the row. **No**: not supported.
 
@@ -120,7 +120,7 @@ Every download is checked against a fixed checksum. Nothing is started and no on
 | lavish-axi 0.1.78 | Turns agent output into review pages in your browser | Used by agents | Yes | Yes | Yes |
 | quota-axi 0.1.53 | Shows agent usage quota; sign in with each provider yourself | Used by agents | Yes | Yes | Yes |
 | tasks-axi 0.2.6 | Task helper for agents | Used by agents | Yes | Yes | Yes |
-| Figma CLI 2.2.5-make.2 | Installed by the kit at a pinned version when you choose Figma, with its `atomicaui-release`, `atomicaui-upgrade-prototype`, `figma-cli`, `figma-make` and `figma-make-team` skills (skills with question 5) | Question 3; sign in to Figma Desktop yourself | Yes | Yes | Yes (Figma Desktop reach from Ubuntu not confirmed) |
+| Figma CLI 2.2.5-make.2 (`f816d72`) | Installed by the kit at a pinned version when you choose Figma, with its `atomicaui-release`, `atomicaui-upgrade-prototype`, `figma-cli`, `figma-make` and `figma-make-team` skills (skills with question 5) | Question 3; sign in to Figma Desktop yourself | Yes | Yes | Yes (Figma Desktop reach from Ubuntu not confirmed) |
 | Claude Code support | Checks that Claude Code (2.1.293 or newer) you installed is there, registers hooks and skills for it, and installs the Claude plugins (section 4c). The kit does not install Claude Code | Question 2 | Yes | Yes | Yes |
 | Zoe fleet tower | The fleet view in Herdr (see section 6) | Question 4 | Partial | Partial | Partial |
 | Zoetrope session graph | A Herdr plugin that shows your sessions as a graph, with its `zoe` program; keys `Ctrl+B Shift+C` (tab) and `Ctrl+B Shift+Z` (overlay) | With the tower and question 5 | Yes (not confirmed on a real run) | Not confirmed | Yes (not confirmed on a real run) |
@@ -244,7 +244,7 @@ With Figma (question 3) and question 5, the Figma CLI links two skills for the A
 | Function | What it does | Say | Who | macOS | Linux | Windows (WSL2) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Release a new AtomicAUI (`atomicaui-release` skill) | Brings the latest AtomicAUI from its GitHub workspace into the AtomicAUI Make kit, saves and checks it, cuts the release with `figma-cli make atomicaui release` and `verify-release`, then stops for your **Unpublish**, then **Publish** click in **Make settings → General**, and checks the published release. Guide: A7.7, B7.7 | "release a new AtomicAUI", "bring the latest AtomicAUI into the kit", "cut AtomicAUI X.Y.Z", "what changed in AtomicAUI since the last release" | Anyone with edit access to the AtomicAUI Make kit | Yes | Yes | Partial (Figma Desktop reach from Ubuntu not confirmed) |
-| Upgrade your prototype to the latest AtomicAUI (`atomicaui-upgrade-prototype` skill) | Runs `figma-cli make atomicaui upgrade --dir <folder>` (or `--to X.Y.Z`) in the prototype's local copy: its own branch, the new library, dependencies and fixes, install, save, a pull request, then stop. People review and merge; the skill never merges. Only after you say it is merged, a repository admin deploys `main` with the guarded `figma-cli make deploy`: dry run, your yes, `--apply` (in the foreground; if a write fails, the agent asks whether to `--resume` or `--abort`, never both), `--verify`. Guide: A7.8, B7.8 | "upgrade AtomicAUI in this prototype", "move this prototype to AtomicAUI X.Y.Z", "is this prototype on the latest AtomicAUI", "deploy the AtomicAUI upgrade" | Anyone on the prototype; the deploy is for repository admins | Yes | Yes | Partial (Figma Desktop reach from Ubuntu not confirmed) |
+| Upgrade your prototype to the latest AtomicAUI (`atomicaui-upgrade-prototype` skill) | Runs `figma-cli make atomicaui upgrade --dir <folder>` (or `--to X.Y.Z`) in the prototype's local copy: its own branch, the new library, dependencies and fixes, install, save, a pull request, then stop. People review and merge; the skill never merges. Only after you say it is merged, a repository admin deploys `main` with the guarded `figma-cli make deploy`: dry run, your yes, `--apply` (in the foreground; if a write fails, the agent asks whether to `--resume` or `--abort`, never both), `--verify`, which checks the saved baseline, including checkpoint metadata, sandbox head and saved contents when Make lists saved additions as pending; verification does not re-save them. Guide: A7.8, B7.8 | "upgrade AtomicAUI in this prototype", "move this prototype to AtomicAUI X.Y.Z", "is this prototype on the latest AtomicAUI", "deploy the AtomicAUI upgrade" | Anyone on the prototype; the deploy is for repository admins | Yes | Yes | Partial (Figma Desktop reach from Ubuntu not confirmed) |
 
 ## 10. Shortcuts and commands
 

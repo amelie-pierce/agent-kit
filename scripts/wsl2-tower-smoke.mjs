@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { installPlatform } from '../src/install/macos.mjs';
 import { artifactFor } from '../src/platforms/linux.mjs';
+import { sandboxEnv } from '../test/sandbox-env.mjs';
 
 // Installs the real wsl2-x64 tower and runtime assets with a WSL2 kernel identity in a disposable HOME.
 if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('run this smoke only on an Ubuntu x64 CI runner');
@@ -18,7 +19,7 @@ try {
   const subset = { ...manifest, tools: manifest.tools.filter(x => ids.includes(x.id)) };
   const glibcVersion = execFileSync('getconf', ['GNU_LIBC_VERSION'], { encoding: 'utf8' }).match(/(\d+\.\d+)/)[1];
   const options = { platform: 'linux', arch: 'x64', home, installRoot, firstmateHome, libc: 'glibc', glibcVersion,
-    procVersion: 'Linux version 6.6.87.2-microsoft-standard-WSL2 (root@build) #1 SMP', env: { HOME: home, PATH: process.env.PATH || '/usr/bin:/bin' } };
+    procVersion: 'Linux version 6.6.87.2-microsoft-standard-WSL2 (root@build) #1 SMP', env: sandboxEnv(home, { PATH: process.env.PATH || '/usr/bin:/bin' }) };
   const phases = [...ids, 'zoe-fleet-tower'];
   const first = await installPlatform(subset, options);
   assert.deepEqual(phases.map(id => first.components.find(x => x.id === id)?.status), Array(4).fill('installed'), JSON.stringify(first.components));

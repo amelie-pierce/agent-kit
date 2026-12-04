@@ -239,7 +239,7 @@ export function doctor(manifest, { installRoot, home, env = process.env, herdrPa
     const fork = origin === firstmateTool.approvedUpstream && firstmateTool.approvedUpstream === firstmateFork;
     checks.push(status('firstmate-fork', fork ? 'pass' : 'warn', fork ? `firstmate origin: ${origin} (approved fork)` : `firstmate origin: ${origin || 'unreadable'}; expected the approved fork ${firstmateFork}`));
   }
-  checks.push(...shortcutsHealth(receipt, root));
+  checks.push(...shortcutsHealth(receipt, root, env, home || env.HOME));
   checks.push(...shellHealth(receipt, root, { env, platform: platformName, installing }));
   checks.push(herdrPathHealth(foldersOf(receipt, root), { platform: platformName, ...herdrPath }));
   for (const path of receipt.phases['npm-figma']?.skills || []) {

@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -46,7 +47,7 @@ exit "\${NODE_EXIT:-0}"`);
   stub('brew', 'exit 0');
   const run = (args, env = {}, input = '') => {
     const result = spawnSync(bash, [script, ...args], { encoding: 'utf8', cwd: base, input,
-      env: { HOME: home, PATH: `${stubs}:${sys}`, TMPDIR: tmp, ...env } });
+      env: sandboxEnv(home, { PATH: `${stubs}:${sys}`, TMPDIR: tmp, ...env }) });
     const calls = existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter(Boolean) : [];
     rmSync(log, { force: true });
     return { ...result, calls, nodeArgs: calls.filter(x => x.startsWith('node-arg:')).map(x => x.slice(9)) };

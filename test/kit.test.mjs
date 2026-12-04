@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, mkdirSync, writeFileSync, readdirSync, rmSync, readFileSync, copyFileSync, existsSync, readlinkSync, realpathSync, symlinkSync } from 'node:fs';
@@ -36,7 +37,7 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-24');
+  assert.equal(manifest.release, 'pilot-25');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
   assert.equal(firstmate.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
@@ -87,7 +88,7 @@ test('macOS check uses fake HOME and PATH, detects versions and path precedence'
   writeFileSync(join(bin, 'herdr'), 'fixture', { mode: 0o755 });
   tool.artifacts['darwin-arm64'] = { url: 'https://example.test/herdr.tgz', sha256: 'a'.repeat(64), status: 'verified', reason: '' };
   const fixtureManifest = { ...manifest, tools: [tool] };
-  const context = { env: { HOME: home, PATH: `${bin}${process.platform === 'win32' ? ';' : ':'}${second}`, SHELL: join(bin, 'zsh') }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: `${bin}${process.platform === 'win32' ? ';' : ':'}${second}`, SHELL: join(bin, 'zsh') }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']),
     runCommand: (path, args) => basename(path) === 'xcode-select' ? '/fake/CommandLineTools' : 'herdr 0.9.3' };
   const result = run(['check', '--json'], fixtureManifest, context);
@@ -104,7 +105,7 @@ test('macOS check uses fake HOME and PATH, detects versions and path precedence'
 test('unknown pins remain unknown even when the command is present', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
   for (const name of prereqBins) writeFileSync(join(bin, name), 'fixture', { mode: 0o755 });
-  const context = { env: { HOME: home, PATH: bin }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']),
     runCommand: path => basename(path) === 'xcode-select' ? '/fake/CommandLineTools' : 'v24.15.0' };
   const result = run(['--check', '--json'], { ...manifest, tools: [manifest.tools[0]] }, context);
@@ -120,7 +121,7 @@ test('person-installed prerequisites pass at their floors and fail below them wi
   const tools = ['node', 'git', 'github-cli', 'claude'].map(id => manifest.tools.find(x => x.id === id));
   const outputs = { node: 'v24.15.0', git: 'git version 2.20.0 (Apple Git-154)', gh: 'gh version 2.0.0', claude: '2.1.293 (Claude Code)' };
   for (const [gitOutput, expected] of [[outputs.git, 'pass'], ['git version 2.19.9', 'fail']]) {
-    const context = { env: { HOME: home, PATH: bin, SHELL: join(bin, 'zsh') }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', applicationDirs,
+    const context = { env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'zsh') }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', applicationDirs,
       runCommand: path => ({ ...outputs, git: gitOutput })[basename(path)] ?? '/fake/CommandLineTools' };
     const result = run(['check', '--json'], { ...manifest, tools }, context).result;
     assert.equal(result.platform.prerequisites.find(x => x.id === 'git').status, expected);
@@ -129,7 +130,7 @@ test('person-installed prerequisites pass at their floors and fail below them wi
     if (expected === 'fail') assert.match(result.issues.find(x => x.id === 'git').reason, /https:\/\/git-scm.com\/downloads/);
     else assert.equal(result.summary, 'ready');
   }
-  const oldRuntime = run(['check', '--json'], { ...manifest, tools }, { env: { HOME: home, PATH: bin, SHELL: join(bin, 'zsh') },
+  const oldRuntime = run(['check', '--json'], { ...manifest, tools }, { env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'zsh') }),
     platform: 'darwin', arch: 'arm64', nodeVersion: '24.14.0', applicationDirs,
     runCommand: path => outputs[basename(path)] ?? '/fake/CommandLineTools' }).result;
   assert.match(oldRuntime.issues.find(x => x.id === 'node-runtime').reason, /https:\/\/nodejs.org\/en\/download/);
@@ -141,10 +142,10 @@ test('correct macOS, headless Linux and WSL2 prerequisite checks are ready; Figm
   const tools = manifest.tools.filter(x => x.kind === 'prerequisite');
   const outputs = { node: 'v24.15.0', git: 'git version 2.20.0', gh: 'gh version 2.0.0', claude: '2.1.293 (Claude Code)', python3: 'Python 3.12.3' };
   const base = { arch: 'arm64', nodeVersion: '24.15.0', runCommand: path => outputs[basename(path)] || '/fake/CommandLineTools' };
-  const mac = { ...base, platform: 'darwin', env: { HOME: home, PATH: bin, SHELL: join(bin, 'zsh') },
+  const mac = { ...base, platform: 'darwin', env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'zsh') }),
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   const linux = { ...base, platform: 'linux', libc: 'glibc', osRelease: 'ID=ubuntu\n', procVersion: 'Linux version 6.8',
-    env: { HOME: home, PATH: bin, SHELL: join(bin, 'bash') } };
+    env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash') }) };
   for (const context of [mac, linux, { ...linux, env: { ...linux.env, WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' } }]) {
     for (const command of ['check', 'plan']) {
       const result = run([command, '--json'], { ...manifest, tools }, context);
@@ -172,10 +173,10 @@ test('full reviewed manifest can report ready on macOS, Linux and WSL2 fixture m
     return `${basename(path)} ${versions[basename(path)]}`;
   };
   const base = { arch: 'arm64', nodeVersion: '24.15.0', runCommand };
-  const mac = { ...base, platform: 'darwin', env: { HOME: home, PATH: bin, SHELL: join(bin, 'zsh') },
+  const mac = { ...base, platform: 'darwin', env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'zsh') }),
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   const linux = { ...base, platform: 'linux', libc: 'glibc', osRelease: 'ID=ubuntu\n', procVersion: 'Linux version 6.8',
-    env: { HOME: home, PATH: bin, SHELL: join(bin, 'bash') } };
+    env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash') }) };
   const wslEnv = { ...linux.env, WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' };
   const wsl2 = { ...linux, glibcVersion: '2.35', procVersion: wsl2Kernel, env: wslEnv };
   for (const context of [mac, linux, wsl2]) {
@@ -217,7 +218,7 @@ test('full reviewed manifest can report ready on macOS, Linux and WSL2 fixture m
 test('missing required prerequisite fails with its vendor install link', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
   for (const name of prereqBins.filter(x => x !== 'gh')) writeFileSync(join(bin, name), 'fixture', { mode: 0o755 });
-  const context = { env: { HOME: home, PATH: bin, SHELL: join(bin, 'zsh') }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'zsh') }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']), runCommand: path => basename(path) === 'xcode-select' ? '/fake/CommandLineTools' : '2.20.0' };
   const result = run(['check', '--json'], { ...manifest, tools: [manifest.tools.find(x => x.id === 'github-cli')] }, context);
   assert.equal(result.exitCode, 1);
@@ -231,7 +232,7 @@ test('source commit detection does not walk up into an enclosing HOME repository
   const tool = structuredClone(manifest.tools.find(x => x.id === 'firstmate'));
   tool.version = { kind: 'git-commit', value: 'b'.repeat(40), status: 'verified', reason: '' };
   const result = run(['check', '--json'], { ...manifest, tools: [tool] }, {
-    env: { HOME: home, PATH: process.env.PATH }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+    env: sandboxEnv(home, { PATH: process.env.PATH }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']),
   }).result.platform.tools[0];
   assert.equal(result.status, 'unknown');
@@ -246,7 +247,7 @@ test('Linux and WSL2 inspect distro, libc, tools, paths and select Linux artifac
   const fixtureManifest = { ...manifest, tools: [tool] };
   const base = { platform: 'linux', arch: 'x64', libc: 'glibc', osRelease: 'ID=ubuntu\nPRETTY_NAME="Ubuntu 24.04 LTS"\n', procVersion: 'Linux version 6.8', nodeVersion: '24.21.0',
     runCommand: () => 'herdr 0.9.3' };
-  for (const env of [{ HOME: home, PATH: bin, SHELL: join(bin, 'bash') }, { HOME: home, PATH: bin, SHELL: join(bin, 'bash'), WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' }]) {
+  for (const env of [sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash') }), sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash'), WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' })]) {
     const result = run(['plan', '--json', '--install-root', join(root, 'kit')], fixtureManifest, { ...base, env });
     assert.equal(result.result.platform.supported, true);
     assert.equal(result.result.platform.distro, 'Ubuntu 24.04 LTS');
@@ -267,10 +268,10 @@ test('Linux preflight reports browser and terminal without failing; WSL2 marks t
   const fixtureManifest = { ...manifest, tools: [structuredClone(manifest.tools.find(x => x.id === 'herdr'))] };
   const base = { platform: 'linux', arch: 'x64', libc: 'glibc', osRelease: 'ID=ubuntu\n', procVersion: 'Linux version 6.8', nodeVersion: '24.21.0', runCommand: path => basename(path) === 'python3' ? 'Python 3.12.3' : 'herdr 0.9.3' };
   const check = env => {
-    const result = run(['check', '--json', '--install-root', join(root, 'kit')], fixtureManifest, { ...base, env: { HOME: home, PATH: bin, SHELL: join(bin, 'bash'), ...env } });
+    const result = run(['check', '--json', '--install-root', join(root, 'kit')], fixtureManifest, { ...base, env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash'), ...env }) });
     const prereq = id => result.result.platform.prerequisites.find(x => x.id === id);
     return { browser: prereq('browser'), terminal: prereq('terminal'), issues: result.result.issues, advisories: result.result.advisories,
-      summary: result.result.summary, exitCode: result.exitCode, output: run(['check', '--install-root', join(root, 'kit')], fixtureManifest, { ...base, env: { HOME: home, PATH: bin, SHELL: join(bin, 'bash'), ...env } }).output };
+      summary: result.result.summary, exitCode: result.exitCode, output: run(['check', '--install-root', join(root, 'kit')], fixtureManifest, { ...base, env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash'), ...env }) }).output };
   };
   const headless = check({});
   assert.equal(headless.browser.status, 'warn');
@@ -311,16 +312,16 @@ test('manifest accepts wsl2 artifact targets and refuses other operating systems
 test('Linux unsupported architecture, libc and WSL1 refuse before inspection or writes', async t => {
   const f = installFixture(t);
   for (const override of [{ arch: 'mips', libc: 'glibc' }, { arch: 'x64', libc: 'musl' }, { arch: 'x64', libc: 'glibc', env: { WSL_DISTRO_NAME: 'Ubuntu' }, procVersion: 'Microsoft WSL1' }]) {
-    const options = { ...f.options, platform: 'linux', ...override };
+    const options = { ...f.options, platform: 'linux', ...override, env: sandboxEnv(f.home, override.env) };
     const result = await installPlatform(f.fixtureManifest, options);
     assert.equal(result.status, 'unsupported');
     assert.equal(existsSync(f.installRoot), false);
-    const planned = run(['check', '--json'], f.fixtureManifest, { ...options, env: { HOME: f.home, PATH: f.bin, ...override.env } });
+    const planned = run(['check', '--json'], f.fixtureManifest, { ...options, env: sandboxEnv(f.home, { PATH: f.bin, ...override.env }) });
     assert.equal(planned.result.platform.supported, false);
     assert.deepEqual(planned.result.platform.tools, []);
     if (override.procVersion) {
       assert.equal(planned.result.platform.platform, 'wsl1');
-      const plan = run(['plan', '--json'], f.fixtureManifest, { ...options, env: { HOME: f.home, PATH: f.bin, ...override.env } });
+      const plan = run(['plan', '--json'], f.fixtureManifest, { ...options, env: sandboxEnv(f.home, { PATH: f.bin, ...override.env }) });
       assert.deepEqual(plan.result.plan.globalHookChanges, []);
     }
   }
@@ -332,7 +333,7 @@ test('macOS preflight reports shell, install root, unzip, terminal and browser r
   const base = { platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0', runCommand: () => '/fake/CommandLineTools', applicationDirs: [join(root, 'none')] };
   const status = (result, id) => result.result.platform.prerequisites.find(x => x.id === id);
 
-  const bare = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: { HOME: home, PATH: bin } });
+  const bare = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: sandboxEnv(home, { PATH: bin }) });
   assert.equal(status(bare, 'shell').status, 'unknown');
   assert.equal(status(bare, 'unzip').status, 'fail');
   assert.equal(status(bare, 'zsh').status, 'pass');
@@ -348,27 +349,27 @@ test('macOS preflight reports shell, install root, unzip, terminal and browser r
   const apps = fakeApps(root, ['iTerm.app', 'Safari.app']);
   const fish = join(bin, 'fish');
   writeFileSync(fish, 'fixture', { mode: 0o755 });
-  const partial = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: { HOME: home, PATH: bin, SHELL: fish }, applicationDirs: apps });
+  const partial = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: sandboxEnv(home, { PATH: bin, SHELL: fish }), applicationDirs: apps });
   assert.equal(status(partial, 'shell').status, 'unknown');
   assert.equal(status(partial, 'terminal').status, 'pass');
   assert.equal(status(partial, 'browser').status, 'unknown');
   assert.match(status(partial, 'browser').detail, /Google Chrome absent; found .*Safari\.app/);
 
-  const ok = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: { HOME: home, PATH: bin, SHELL: join(bin, 'bash') }, applicationDirs: fakeApps(root, ['Google Chrome.app']) });
+  const ok = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: sandboxEnv(home, { PATH: bin, SHELL: join(bin, 'bash') }), applicationDirs: fakeApps(root, ['Google Chrome.app']) });
   assert.equal(status(ok, 'shell').status, 'pass');
   assert.equal(status(ok, 'browser').status, 'pass');
-  assert.equal(status(run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: { HOME: home, PATH: bin, SHELL: join(home, 'missing') } }), 'shell').status, 'fail');
+  assert.equal(status(run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: sandboxEnv(home, { PATH: bin, SHELL: join(home, 'missing') }) }), 'shell').status, 'fail');
   assert.deepEqual(readdirSync(home), []);
 
   mkdirSync(join(home, '.agent-kit'), { mode: 0o555 });
-  const locked = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: { HOME: home, PATH: bin } });
+  const locked = run(['check', '--json'], { ...manifest, tools: [] }, { ...base, env: sandboxEnv(home, { PATH: bin }) });
   if (process.getuid?.() !== 0) assert.equal(status(locked, 'install-root').status, 'fail');
   assert.deepEqual(readdirSync(join(home, '.agent-kit')), []);
 });
 
 test('plan lists the unselected harness and Figma as optional kit components', t => {
   const { home, bin } = tempFixture(t);
-  const context = { platform: 'linux', arch: 'x64', env: { HOME: home, PATH: bin }, nodeVersion: '24.15.0', libc: 'glibc', procVersion: '', osRelease: '' };
+  const context = { platform: 'linux', arch: 'x64', env: sandboxEnv(home, { PATH: bin }), nodeVersion: '24.15.0', libc: 'glibc', procVersion: '', osRelease: '' };
   const claude = run(['plan', '--json'], manifest, context);
   const optional = claude.result.plan.optionalComponents;
   assert.deepEqual(optional.map(x => x.id).sort(), ['codex', 'figma-cli', 'opencode']);
@@ -382,7 +383,7 @@ test('plan lists the unselected harness and Figma as optional kit components', t
   const selected = run(['plan', '--json', '--harness', 'codex', '--with-figma'], manifest, context);
   assert.deepEqual(selected.result.plan.optionalComponents.map(x => x.id), ['opencode']);
   const figma = selected.result.plan.tools.find(x => x.id === 'figma-cli');
-  assert.deepEqual([figma.version, figma.lockGroup], ['21e8322764b6f6e24cc33ec9ac080182e82c3a57', 'npm-figma']);
+  assert.deepEqual([figma.version, figma.lockGroup], ['f816d72d55a053062536ac8a112eec0a6de549c3', 'npm-figma']);
   const text = run(['plan'], manifest, context).output;
   assert.match(text, new RegExp(`- ${lock.name}: optional, not selected; ${lock.version.value.replace(/\./g, '\\.')} from ${lock.approvedUpstream}`));
   assert.deepEqual(readdirSync(home), []);
@@ -390,7 +391,7 @@ test('plan lists the unselected harness and Figma as optional kit components', t
 
 test('OpenCode captain stays separate from worker selection and rejects a non-2 pin before install writes', async t => {
   const { home, bin, root } = tempFixture(t);
-  const context = { platform: 'darwin', arch: 'arm64', env: { HOME: home, PATH: bin }, nodeVersion: '24.15.0', applicationDirs: [] };
+  const context = { platform: 'darwin', arch: 'arm64', env: sandboxEnv(home, { PATH: bin }), nodeVersion: '24.15.0', applicationDirs: [] };
   const result = run(['plan', '--json', '--harness', 'codex', '--captain', 'opencode'], manifest, context).result;
   const plan = result.plan;
   assert.equal(result.captain, 'opencode');
@@ -407,7 +408,7 @@ test('OpenCode captain stays separate from worker selection and rejects a non-2 
 
 test('OpenCode worker plans reuse the captain pin and helper while legacy worker plans stay unchanged', t => {
   const { home, bin } = tempFixture(t);
-  const context = { platform: 'linux', arch: 'x64', env: { HOME: home, PATH: bin }, nodeVersion: '24.15.0', libc: 'glibc', procVersion: '', osRelease: '' };
+  const context = { platform: 'linux', arch: 'x64', env: sandboxEnv(home, { PATH: bin }), nodeVersion: '24.15.0', libc: 'glibc', procVersion: '', osRelease: '' };
   for (const [harness, captain, optional] of [
     ['claude', 'claude', ['codex', 'opencode', 'figma-cli']],
     ['codex', 'codex', ['opencode', 'figma-cli']],
@@ -429,7 +430,7 @@ test('OpenCode worker plans reuse the captain pin and helper while legacy worker
 
 test('a Claude or Codex captain is only the default for the chosen agent CLIs; crossing them is refused', t => {
   const { home, bin } = tempFixture(t);
-  const context = { platform: 'darwin', arch: 'arm64', env: { HOME: home, PATH: bin }, nodeVersion: '24.15.0', applicationDirs: [] };
+  const context = { platform: 'darwin', arch: 'arm64', env: sandboxEnv(home, { PATH: bin }), nodeVersion: '24.15.0', applicationDirs: [] };
   for (const [harness, captain] of [['claude', 'codex'], ['codex', 'claude'], ['claude,codex', 'codex']])
     assert.throws(() => run(['plan', '--json', '--harness', harness, '--captain', captain], manifest, context), /--captain must be (claude|codex) or opencode/);
   assert.equal(run(['plan', '--json', '--harness', 'claude', '--captain', 'claude'], manifest, context).result.captain, 'claude');
@@ -446,7 +447,7 @@ test('agent-kit install passes --captain opencode to the installer', { skip: pro
   writeFileSync(join(kit, 'manifests', 'pilot-skeleton.json'), `${JSON.stringify(copied)}\n`);
   const installRoot = join(root, 'install');
   const result = spawnSync(process.execPath, [join(kit, 'bin', 'agent-kit.mjs'), 'install', '--install-root', installRoot, '--firstmate-home', join(installRoot, 'firstmate'), '--harness', 'codex', '--captain', 'opencode'],
-    { encoding: 'utf8', env: { HOME: home, PATH: process.env.PATH } });
+    { encoding: 'utf8', env: sandboxEnv(home, { PATH: process.env.PATH }) });
   assert.equal(result.status, 2, result.stdout);
   assert.match(result.stderr, /OpenCode captain requires a reviewed OpenCode 2 pin/);
   assert.equal(existsSync(installRoot), false);
@@ -477,7 +478,7 @@ test('the OpenCode ambient plugin runs its helpers without blocking OpenCode and
 test('install dry-run plans the selected root and stays read-only', t => {
   const { home, root } = tempFixture(t);
   const installRoot = join(root, 'new-kit'), firstmateHome = join(root, 'fresh-firstmate');
-  const context = { platform: 'darwin', arch: 'arm64', env: { HOME: home, PATH: '' }, nodeVersion: '24.15.0', applicationDirs: [] };
+  const context = { platform: 'darwin', arch: 'arm64', env: sandboxEnv(home, { PATH: '' }), nodeVersion: '24.15.0', applicationDirs: [] };
   const result = run(['install', '--dry-run', '--json', '--install-root', installRoot, '--firstmate-home', firstmateHome], manifest, context);
   assert.equal(result.result.command, 'plan');
   assert.equal(result.result.readOnly, true);
@@ -518,7 +519,7 @@ test('CLI writes no files under a temporary HOME in check or plan', t => {
   const cli = join(root, 'bin', 'agent-kit.mjs');
   for (const args of [['check'], ['plan'], ['install', '--dry-run']]) {
     const result = spawnSync(process.execPath, [cli, ...args, '--json'], {
-      env: { HOME: home, PATH: bin }, encoding: 'utf8', timeout: 5000,
+      env: sandboxEnv(home, { PATH: bin }), encoding: 'utf8', timeout: 5000,
     });
     assert.equal(result.status, 1, result.stderr);
     assert.equal(JSON.parse(result.stdout).readOnly, true);
@@ -529,7 +530,7 @@ test('CLI writes no files under a temporary HOME in check or plan', t => {
 test('the figma-cli version probe runs with disposable HOME and never writes the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
   writeFileSync(join(bin, 'figma-cli'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.figma-cli/plugins"\necho 2.2.5-make.2\n', { mode: 0o755 });
-  const context = { env: { HOME: home, PATH: bin }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   for (const command of ['check', 'plan']) {
     const result = run([command, '--json', '--with-figma'], manifest, context);
@@ -544,7 +545,7 @@ test('the figma-cli version probe runs with disposable HOME and never writes the
 test('codex version probe runs with disposable HOME and never writes the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
   writeFileSync(join(bin, 'codex'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.codex/tmp/arg0"\necho codex-cli 0.167.0\n', { mode: 0o755 });
-  const context = { env: { HOME: home, PATH: bin }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   const result = run(['check', '--json', '--harness', 'codex'], manifest, context);
   assert.equal(result.result.platform.tools.find(x => x.id === 'codex').status, 'pass');
@@ -554,7 +555,7 @@ test('codex version probe runs with disposable HOME and never writes the teammat
 test('prerequisite version probes such as gh run with disposable HOME and never write the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
   writeFileSync(join(bin, 'gh'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.local/state/gh"\necho > "$HOME/.local/state/gh/device-id"\necho gh version 2.102.0\n', { mode: 0o755 });
-  const context = { env: { HOME: home, PATH: bin }, platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
+  const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   for (const command of ['check', 'plan']) {
     const result = run([command, '--json'], manifest, context);
@@ -574,7 +575,7 @@ function installFixture(t) {
   herdr.artifacts['darwin-arm64'] = { url: 'https://fixture.test/herdr', sha256: digest, status: 'verified', reason: '' };
   const fixtureManifest = { ...manifest, release: 'fixture-1', tools: [herdr] };
   const downloads = [];
-  const options = { platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', home, installRoot, firstmateHome,
+  const options = { platform: 'darwin', arch: 'arm64', nodeVersion: '24.21.0', home, installRoot, firstmateHome, env: sandboxEnv(home),
     fetchArtifact: async (url, target) => { downloads.push(url); copyFileSync(artifact, target); } };
   return { root, home, bin, installRoot, firstmateHome, artifact, fixtureManifest, options, downloads };
 }
@@ -654,7 +655,7 @@ test('Linux fixture install reuses receipts, checksum verification and global ho
 test('WSL2 install selects Linux artifact and prints Windows-side notes', async t => {
   const f = installFixture(t);
   f.fixtureManifest.tools[0].artifacts['linux-arm64'] = { ...f.fixtureManifest.tools[0].artifacts['darwin-arm64'] };
-  const result = await installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: { WSL_INTEROP: '/run/WSL/1_interop' } });
+  const result = await installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: sandboxEnv(f.home, { WSL_INTEROP: '/run/WSL/1_interop' }) });
   assert.equal(result.components[0].status, 'installed');
   assert.match(formatInstall(result), /Windows Terminal and a browser on the Windows side/);
 });
@@ -701,14 +702,14 @@ function hookFixture(t) {
   packageSkills();
   const receipt = { schemaVersion: 1, release: fixtureManifest.release, phases: {} };
   const save = async () => {};
-  return { ...f, installRoot, fixtureManifest, receipt, save, packageSkills };
+  return { ...f, installRoot, fixtureManifest, receipt, save, packageSkills, env: sandboxEnv(f.home) };
 }
 
 test('OpenCode ambient plugin is receipt owned, keeps foreign files, and uninstalls only unchanged content', { skip: process.platform === 'win32' }, async t => {
   const f = hookFixture(t);
   f.fixtureManifest.tools.push(structuredClone(manifest.tools.find(t => t.id === 'opencode')));
   const plugin = join(f.home, '.config', 'opencode', 'plugins', 'agent-kit-ambient.js');
-  const opts = { ...f, captain: 'opencode', env: { HOME: f.home } };
+  const opts = { ...f, captain: 'opencode' };
   mkdirSync(dirname(plugin), { recursive: true });
   writeFileSync(plugin, '// personal\n');
   assert.throws(() => previewHooks(f.fixtureManifest, opts), /unowned or changed OpenCode plugin/);
@@ -745,7 +746,7 @@ test('global registration previews exact owned changes, preserves unknown settin
   assert.equal(preview.files.filter(x => x.changes.length).length, 3);
   assert.equal(preview.skills.length, 10);
   const plan = run(['install', '--dry-run', '--json', '--install-root', f.installRoot], f.fixtureManifest,
-    { platform: 'darwin', arch: 'arm64', env: { HOME: f.home, PATH: '' }, nodeVersion: '24.15.0', applicationDirs: [] });
+    { platform: 'darwin', arch: 'arm64', env: sandboxEnv(f.home, { PATH: '' }), nodeVersion: '24.15.0', applicationDirs: [] });
   assert.deepEqual(plan.result.plan.globalHookChanges, publicHookChanges(preview));
   assert.deepEqual([readFileSync(claude, 'utf8'), readFileSync(codex, 'utf8'), readFileSync(toml, 'utf8')], before);
   assert.ok(publicHookChanges(preview).some(x => x.changes.some(c => c.after?.[0]?.hooks?.[0]?.command?.endsWith(' # agent-kit:gh-axi'))));
@@ -757,7 +758,7 @@ test('global registration previews exact owned changes, preserves unknown settin
     for (const key of ['permissions', 'enabledPlugins', 'mcpServers', 'trust']) assert.deepEqual(actual[key], original[key]);
     assert.equal(actual.hooks.SessionStart.length, 5);
     const managed = actual.hooks.SessionStart.find(group => group.hooks.some(hook => hook.command?.endsWith(' # agent-kit:gh-axi'))).hooks[0];
-    const execution = spawnSync('/bin/sh', ['-c', managed.command], { encoding: 'utf8', env: { HOME: f.home, PATH: '/usr/bin:/bin' } });
+    const execution = spawnSync('/bin/sh', ['-c', managed.command], { encoding: 'utf8', env: sandboxEnv(f.home, { PATH: '/usr/bin:/bin' }) });
     assert.equal(execution.status, 0, execution.stderr);
     assert.equal(execution.stdout, 'gh-axi\n');
   }
@@ -818,7 +819,7 @@ test('malformed global files and unowned skill conflicts refuse the hooks phase'
   writeFileSync(claude, '{bad');
   assert.throws(() => previewHooks(f.fixtureManifest, f), /malformed JSON/);
   assert.equal(readFileSync(claude, 'utf8'), '{bad');
-  const context = { platform: 'darwin', arch: 'arm64', env: { HOME: f.home, PATH: '' }, nodeVersion: '24.15.0', applicationDirs: [] };
+  const context = { platform: 'darwin', arch: 'arm64', env: sandboxEnv(f.home, { PATH: '' }), nodeVersion: '24.15.0', applicationDirs: [] };
   const refused = run(['plan', '--json', '--install-root', f.installRoot], f.fixtureManifest, context);
   assert.deepEqual(refused.result.plan.globalHookChanges, []);
   assert.ok(refused.result.issues.some(x => x.id === 'hooks' && x.status === 'conflict' && /malformed JSON/.test(x.reason)));
@@ -876,7 +877,7 @@ function firstmateFixture(t) {
   mkdirSync(join(repo, 'bin'));
   writeFileSync(join(repo, 'bin', 'fm-fleet-snapshot.sh'), '#!/bin/sh\n', { mode: 0o755 });
   const git = (...args) => {
-    const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' } });
+    const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8', env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };
@@ -1043,8 +1044,8 @@ test('existing launcher config or used fleet state is left untouched', { skip: p
   assert.equal(owned.towerParity, 'release binary installed; fleet runtime or launcher configuration incomplete');
   assert.equal(readFileSync(configPath, 'utf8'), 'FM_HOME=/someone/else\n');
 
-  const xdgConfig = join(f.root, 'xdg-config'), xdgState = join(f.root, 'xdg-state');
-  const options = { ...f.options, env: { XDG_CONFIG_HOME: xdgConfig, XDG_STATE_HOME: xdgState } };
+  const xdgConfig = join(f.home, 'xdg-config'), xdgState = join(f.home, 'xdg-state');
+  const options = { ...f.options, env: sandboxEnv(f.home, { XDG_CONFIG_HOME: xdgConfig, XDG_STATE_HOME: xdgState }) };
   mkdirSync(join(xdgState, 'zoe-fleet', f.digest), { recursive: true });
   writeFileSync(join(xdgState, 'zoe-fleet', f.digest, 'fleet.json'), '{}');
   const used = await installPlatform(f.fixtureManifest, options);
@@ -1054,7 +1055,7 @@ test('existing launcher config or used fleet state is left untouched', { skip: p
   const fresh = await installPlatform(f.fixtureManifest, options);
   assert.equal(fresh.components.find(x => x.id === 'zoe-fleet-tower').status, 'installed');
   assert.match(readFileSync(join(xdgConfig, 'zoe-fleet', 'config'), 'utf8'), new RegExp(`ZOE_FLEET_STATE_DIR=${join(xdgState, 'zoe-fleet', f.digest)}\n`));
-  const relative = await installPlatform(f.fixtureManifest, { ...options, env: { XDG_CONFIG_HOME: 'relative' } });
+  const relative = await installPlatform(f.fixtureManifest, { ...options, env: { ...options.env, XDG_CONFIG_HOME: 'relative' } });
   assert.match(relative.components.find(x => x.id === 'zoe-fleet-tower').reason, /XDG_CONFIG_HOME must be an absolute path/);
 });
 
@@ -1072,10 +1073,10 @@ test('failed launcher setup removes only the fleet state it created so a rerun s
   assert.equal(rerun.components.find(x => x.id === 'zoe-fleet-tower').status, 'installed');
   assert.deepEqual(readdirSync(state), ['telemetry']);
 
-  const xdgState = join(f.root, 'xdg-state'), kept = join(xdgState, 'zoe-fleet', f.digest);
+  const xdgState = join(f.home, 'xdg-state'), kept = join(xdgState, 'zoe-fleet', f.digest);
   mkdirSync(kept, { recursive: true });
   writeFileSync(`${f.firstmateHome}.fail`, '');
-  const preexisting = await installPlatform(f.fixtureManifest, { ...f.options, env: { XDG_CONFIG_HOME: join(f.root, 'xdg-config'), XDG_STATE_HOME: xdgState } });
+  const preexisting = await installPlatform(f.fixtureManifest, { ...f.options, env: sandboxEnv(f.home, { XDG_CONFIG_HOME: join(f.home, 'xdg-config'), XDG_STATE_HOME: xdgState }) });
   assert.equal(preexisting.components.find(x => x.id === 'zoe-fleet-tower').status, 'conflict');
   assert.deepEqual(readdirSync(kept), ['telemetry']);
 });
@@ -1084,7 +1085,7 @@ test('plan canonicalizes a Firstmate home under a symlinked parent like install 
   const { home, root } = tempFixture(t);
   mkdirSync(join(root, 'real'));
   symlinkSync(join(root, 'real'), join(root, 'link'));
-  const context = { platform: 'darwin', arch: 'arm64', env: { HOME: home, PATH: '' }, nodeVersion: '24.15.0', applicationDirs: [] };
+  const context = { platform: 'darwin', arch: 'arm64', env: sandboxEnv(home, { PATH: '' }), nodeVersion: '24.15.0', applicationDirs: [] };
   const result = run(['plan', '--json', '--install-root', join(root, 'kit'), '--firstmate-home', join(root, 'link', 'fm')], manifest, context);
   const firstmateHome = join(root, 'real', 'fm');
   const digest = createHash('sha256').update(firstmateHome).digest('hex').slice(0, 12);
@@ -1116,7 +1117,7 @@ function wsl2TowerFixture(t, towerBinary = elf(0xb7)) {
     else tool.artifacts['wsl2-arm64'] = tool.artifacts['darwin-arm64'];
     delete tool.artifacts['darwin-arm64'];
   }
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', glibcVersion: '2.35', procVersion: wsl2Kernel, env: { WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' } };
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', glibcVersion: '2.35', procVersion: wsl2Kernel, env: sandboxEnv(f.home, { WSL_DISTRO_NAME: 'Ubuntu', WSL_INTEROP: '/run/WSL/1_interop' }) };
   return { ...f, towerBinary };
 }
 
@@ -1171,7 +1172,7 @@ test('Linux keeps the source-built tower and has no fleet runtime pin', { skip: 
   tower.artifacts['linux-arm64'] = { ...tower.artifacts['darwin-arm64'], kind: 'source-archive' };
   f.fixtureManifest.tools.push(tower, structuredClone(manifest.tools.find(x => x.id === 'zoe-fleet-runtime')));
   let builds = 0;
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', env: {}, runCargo: async (_stage, target) => {
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', runCargo: async (_stage, target) => {
     builds++;
     mkdirSync(join(target, 'release'), { recursive: true });
     writeFileSync(join(target, 'release', 'zoe'), 'fixture tower', { mode: 0o755 });
@@ -1194,7 +1195,7 @@ test('Linux rerun over an older source-built tower reports a tower conflict and 
   const axi = ['gh-axi', 'chrome-devtools-axi', 'lavish-axi', 'quota-axi', 'tasks-axi'];
   f.fixtureManifest.tools.push(tower, ...axi.map(id => structuredClone(manifest.tools.find(x => x.id === id))));
   let builds = 0;
-  f.options = { ...f.options, platform: 'linux', libc: 'glibc', env: {}, runCargo: async (_stage, target) => {
+  f.options = { ...f.options, platform: 'linux', libc: 'glibc', runCargo: async (_stage, target) => {
     builds++;
     mkdirSync(join(target, 'release'), { recursive: true });
     writeFileSync(join(target, 'release', 'zoe'), 'fixture tower', { mode: 0o755 });
@@ -1282,11 +1283,11 @@ test('Firstmate home outside the install root is refused when unsafe', async t =
   // System locations are POSIX paths; on Windows they resolve under the current drive.
   if (process.platform !== 'win32') for (const path of ['/usr/local/agent-kit-firstmate', '/Library/agent-kit-firstmate', join(f.home, 'Library', 'firstmate')]) await refuse(path, /system location/);
   if (process.platform !== 'win32') for (const path of ['/var/lib/firstmate', '/srv/firstmate', '/run/firstmate']) {
-    await assert.rejects(installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', env: {}, firstmateHome: path }), /system location/);
+    await assert.rejects(installPlatform(f.fixtureManifest, { ...f.options, platform: 'linux', libc: 'glibc', firstmateHome: path }), /system location/);
     assert.equal(existsSync(f.installRoot), false);
   }
   if (process.platform !== 'win32') {
-    await assert.rejects(installPlatform({ ...f.fixtureManifest, release: '../stop-before-writes' }, { ...f.options, platform: 'linux', libc: 'glibc', env: {}, home: '/var/home/u', firstmateHome: '/var/home/u/firstmate' }), /unsafe release name/);
+    await assert.rejects(installPlatform({ ...f.fixtureManifest, release: '../stop-before-writes' }, { ...f.options, platform: 'linux', libc: 'glibc', home: '/var/home/u', firstmateHome: '/var/home/u/firstmate' }), /unsafe release name/);
     assert.equal(existsSync(f.installRoot), false);
   }
   await refuse(join(f.installRoot, 'firstmate'), /outside --install-root/);
@@ -1366,8 +1367,8 @@ test('with Figma, the npm-figma lock installs figma-cli from its pinned codeload
   const f = installFixture(t);
   f.fixtureManifest.tools = [structuredClone(manifest.tools.find(x => x.id === 'figma-cli'))];
   const lock = JSON.parse(readFileSync(new URL('../manifests/npm-figma/package-lock.json', import.meta.url)));
-  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].resolved, 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/21e8322764b6f6e24cc33ec9ac080182e82c3a57');
-  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].integrity, 'sha512-yYoc65ogJEa5RFbyYAhe0qLtcdn5pqqb978/MWxuaUcOGNEnOzywM5966q3YYbRYNfkladMDLt562ldeUdK41A==');
+  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].resolved, 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/f816d72d55a053062536ac8a112eec0a6de549c3');
+  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].integrity, 'sha512-u31H3zLmA/lOtc9jKkn6GC55eRZpLAZwAXBsjCcLeItjpGvoPyanKvUDONnvD3PnUHckjLAIjXQJq8gBu/fptA==');
   assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].version, '2.2.5-make.2');
   assert.ok(Object.entries(lock.packages).filter(([name]) => name && name !== 'node_modules/@amelie-pierce/figma-cli').every(([, item]) => item.resolved.startsWith('https://registry.npmjs.org/') && item.integrity));
   f.options.runNpm = async stage => { mkdirSync(join(stage, 'node_modules', '.bin'), { recursive: true }); writeFileSync(join(stage, 'node_modules', '.bin', 'figma-cli'), 'fixture', { mode: 0o755 }); };

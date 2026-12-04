@@ -1,3 +1,4 @@
+import { sandboxEnv } from './sandbox-env.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -35,7 +36,7 @@ function fixture(t, { harness = 'both', captain = null, opencodePhase = captain 
     firstmate: { state: 'complete', path: firstmate } },
   setup: { answers: { harness, ...(captain ? { captain } : {}), globalHooks: true, tower, ...answers }, paths: { firstmateHome: firstmate, installRoot: root }, kit: { commit: 'fixture', path: kit } } };
   writeFileSync(join(root, 'receipt.json'), `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin` };
+  const env = sandboxEnv(home, { PATH: `${bin}:/usr/bin:/bin` });
   const readReceipt = () => JSON.parse(readFileSync(join(root, 'receipt.json'), 'utf8'));
   const run = async (options = {}) => {
     const r = readReceipt();
@@ -147,7 +148,7 @@ for (const [opencodeAuto, flags, shown] of [[true, '--standalone --auto', 'on'],
     const run = spawnSync(launcher, ['opencode'], { encoding: 'utf8', env: { ...f.env, HERDR_ENV: '1', CLAUDECODE: 'inherited', CODEX_THREAD_ID: 'inherited' } });
     assert.equal(run.status, 0, run.stderr);
     assert.equal(run.stdout.trim(), `${f.firstmate}|${flags}||`);
-    assert.deepEqual(shortcutsHealth(f.readReceipt(), f.root).find(x => x.id === 'opencode-auto'), { id: 'opencode-auto', status: 'pass', detail: `opencode auto-approve launch: ${shown}` });
+    assert.deepEqual(shortcutsHealth(f.readReceipt(), f.root, f.env, f.home).find(x => x.id === 'opencode-auto'), { id: 'opencode-auto', status: 'pass', detail: `opencode auto-approve launch: ${shown}` });
   });
 }
 
@@ -246,7 +247,7 @@ test('the launcher wrapper carries receipt paths only and needs python3, the pin
   for (const [file, digest] of Object.entries(files)) assert.equal(sha(readFileSync(join(f.root, file))), digest, file);
   const none = fixture(t);
   const r = none.readReceipt(); delete r.phases.herdr;
-  assert.match(planShortcuts(r, none.root, { env: { HOME: none.home, PATH: '/nonexistent' }, home: none.home }).detail, /^needs the pinned Herdr, python3 on PATH$/);
+  assert.match(planShortcuts(r, none.root, { env: sandboxEnv(none.home, { PATH: '/nonexistent' }), home: none.home }).detail, /^needs the pinned Herdr, python3 on PATH$/);
   assert.equal(herdrConfigPath({ XDG_CONFIG_HOME: '/x' }, '/h'), '/x/herdr/config.toml');
   assert.equal(herdrConfigPath({ HERDR_CONFIG_PATH: '/y/c.toml' }, '/h'), '/y/c.toml');
 });
