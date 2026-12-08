@@ -1,0 +1,19 @@
+docs/user-guide.md
+  s_2b93670eadc22a::t_9f2228dce3860b 675,677,679,681,683,685,687,689,2127,2129,2131,2133,2135,2137,2139,2141,2143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b2a8e040cda97798b9975a8f221738e8ce644470",
+  "prompts": {},
+  "sessions": {
+    "s_2b93670eadc22a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eeb061b8-0e31-4ca1-aa34-a38b402a8959",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
