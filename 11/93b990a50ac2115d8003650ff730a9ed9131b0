@@ -1,0 +1,61 @@
+README.md
+  s_96cd1fe1c65e84::t_df6f81ab550aeb 651-652
+scripts/installer-dry-run-smoke.mjs
+  s_96cd1fe1c65e84::t_d204c429787658 7,48
+scripts/jev-resolve-smoke.mjs
+  s_96cd1fe1c65e84::t_b8642b6bec1554 9,45,123,131
+scripts/lifecycle-dry-run-smoke.mjs
+  s_96cd1fe1c65e84::t_e85c49dc7d8bac 9,36
+scripts/linux-install-smoke.mjs
+  s_96cd1fe1c65e84::t_305068f51861a3 7,17
+scripts/sandbox-run.mjs
+  s_96cd1fe1c65e84::t_e99a452c87738c 1-14
+scripts/wsl2-tower-smoke.mjs
+  s_96cd1fe1c65e84::t_2648f480d2ed4d 9,22
+src/doctor.mjs
+  s_96cd1fe1c65e84::t_fb2cce30444473 242
+src/shortcuts.mjs
+  s_96cd1fe1c65e84::t_16948a1c288539 605,642
+test/doctor-update.test.mjs
+  s_96cd1fe1c65e84::t_dac6310246df1b 202
+test/extras.test.mjs
+  s_96cd1fe1c65e84::t_7c9e548754eafc 391,404,414,476,478,480
+test/keys.test.mjs
+  s_96cd1fe1c65e84::t_3e887c7fe32945 139
+test/kit.test.mjs
+  s_96cd1fe1c65e84::t_e6fe1e817ca734 315,578,658,705,712,1047-1048,1058,1076,1079,1120,1175,1198,1286,1290
+test/lifecycle.test.mjs
+  s_96cd1fe1c65e84::t_f89ca0a32833d5 31,962,967
+test/sandbox-env.mjs
+  s_d57778cd421df2::t_b87370af788eb4 15,21
+test/sandbox-env.test.mjs
+  s_96cd1fe1c65e84::t_0324d491d19dbe 3-4,6,10-14,16-35
+test/setup.test.mjs
+  s_96cd1fe1c65e84::t_5ac873fff92ba7 762
+test/shortcuts.test.mjs
+  s_96cd1fe1c65e84::t_e08105516f9acb 151,250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1193b990a50ac2115d8003650ff730a9ed9131b0",
+  "prompts": {},
+  "sessions": {
+    "s_96cd1fe1c65e84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f5d-79dc-7720-8706-cace80512e47",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    },
+    "s_d57778cd421df2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "88eec169-4f9f-42ec-8b50-57ef2aae68d9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
