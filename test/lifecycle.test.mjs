@@ -761,7 +761,6 @@ test('pilot-25 to pilot-26 upgrade plans the Figma CLI pin without changing the 
   const plan = await planUpgrade({ ...f.options, resolveCommit: () => '8'.repeat(40), fetchKit });
   t.after(() => rmSync(plan.stage, { recursive: true, force: true }));
   const text = formatLifecycle(plan);
-  t.diagnostic(text.split('\n').filter(line => line.startsWith('Release:') || line.startsWith('- figma-cli:')).join('\n'));
   assert.match(text, /\nRelease: pilot-25 -> pilot-26\n/);
   // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
   assert.match(text, /\n- figma-cli: f816d72d55a053062536ac8a112eec0a6de549c3 -> 6f5e7eaa3f8dba9f167a6bd780d600b7832e24c1; stage and verify\n/);
