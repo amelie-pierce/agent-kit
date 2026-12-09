@@ -1,0 +1,40 @@
+manifests/claude-plugins.json
+  s_3086bdf7e4d161::t_09189adf49b816 32
+test/kit.test.mjs
+  s_3086bdf7e4d161::t_09189adf49b816 40,386,532,1370-1372
+test/lifecycle.test.mjs
+  s_3086bdf7e4d161::t_09189adf49b816 757-760,774-798
+  s_3086bdf7e4d161::t_e95f332febb0e1 799-803
+README.md
+  s_3086bdf7e4d161::t_09189adf49b816 224,470-473
+  s_3086bdf7e4d161::t_3e31a188cc7b42 474
+manifests/npm-figma/package.json
+  s_3086bdf7e4d161::t_09189adf49b816 6
+docs/features.md
+  s_3086bdf7e4d161::t_09189adf49b816 3,123
+manifests/pilot-skeleton.json
+  s_3086bdf7e4d161::t_09189adf49b816 3,1287,1289
+test/extras.test.mjs
+  s_3086bdf7e4d161::t_09189adf49b816 425
+docs/user-guide.md
+  s_3086bdf7e4d161::t_09189adf49b816 5,27,408,674,676,678,680,682,684,686,688,690-692,1161,1857,2130-2132,2134,2136,2138,2140,2142,2144,2146,2148
+  s_3086bdf7e4d161::t_e31197ad41152f 2619
+manifests/npm-figma/package-lock.json
+  s_3086bdf7e4d161::t_1585de69b7f28d 11,15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b9e7c5b658b5adb97ad369ed05472d6af4590289",
+  "prompts": {},
+  "sessions": {
+    "s_3086bdf7e4d161": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a88-422c-7753-bba6-333177e1af63",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
