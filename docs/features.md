@@ -1,6 +1,6 @@
 # Agent Kit: all features
 
-This page lists the functions in the `pilot-26` kit. `pilot-25` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
+This page lists the functions in the `pilot-27` kit. `pilot-26` is the previous version. Release names have the form `pilot-N`; older releases were named `macos-pilot-N`.
 
 **How to read the support columns.** **Yes**: works today. **Partial**: works with a limit, explained in the row. **No**: not supported.
 
@@ -120,7 +120,7 @@ Every download is checked against a fixed checksum. Nothing is started and no on
 | lavish-axi 0.1.78 | Turns agent output into review pages in your browser | Used by agents | Yes | Yes | Yes |
 | quota-axi 0.1.53 | Shows agent usage quota; sign in with each provider yourself | Used by agents | Yes | Yes | Yes |
 | tasks-axi 0.2.6 | Task helper for agents | Used by agents | Yes | Yes | Yes |
-| Figma CLI 2.2.5-make.2 (`6f5e7ea`) | Installed by the kit at a pinned version when you choose Figma, with its `atomicaui-release`, `atomicaui-upgrade-prototype`, `figma-cli`, `figma-make` and `figma-make-team` skills (skills with question 5) | Question 3; sign in to Figma Desktop yourself | Yes | Yes | Yes (Figma Desktop reach from Ubuntu not confirmed) |
+| Figma CLI 2.2.5-make.3 (`c02ae6d`) | Installed by the kit at a pinned version when you choose Figma, with its `atomicaui-release`, `atomicaui-upgrade-prototype`, `figma-cli`, `figma-make` and `figma-make-team` skills (skills with question 5) | Question 3; sign in to Figma Desktop yourself | Yes | Yes | Yes (Figma Desktop reach from Ubuntu not confirmed) |
 | Claude Code support | Checks that Claude Code (2.1.293 or newer) you installed is there, registers hooks and skills for it, and installs the Claude plugins (section 4c). The kit does not install Claude Code | Question 2 | Yes | Yes | Yes |
 | Zoe fleet tower | The fleet view in Herdr (see section 6) | Question 4 | Partial | Partial | Partial |
 | Zoetrope session graph | A Herdr plugin that shows your sessions as a graph, with its `zoe` program; keys `Ctrl+B Shift+C` (tab) and `Ctrl+B Shift+Z` (overlay) | With the tower and question 5 | Yes (not confirmed on a real run) | Not confirmed | Yes (not confirmed on a real run) |
