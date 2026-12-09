@@ -469,8 +469,8 @@ In the manifest, `verified` means the artifact's identity and integrity were che
 
 ### Release changes (`pilot-26` -> `pilot-27`)
 
-- **Figma CLI.** The CLI and Claude marketplace move from `6f5e7ea` to `c02ae6d` (2.2.5-make.3). Make deploy checks the project marker across the tab, sandbox and saved version, and explains dependency drift; the npm archive integrity is updated.
-- **Upgrade.** Review the plan showing `Release: pilot-26 -> pilot-27` and, when Figma was selected, the figma-cli pin change. Firstmate and all other pins stay the same; no `/updatefirstmate` is needed.
+- **Figma CLI.** The CLI and Claude marketplace move from `6f5e7ea` to `c02ae6d` (2.2.5-make.3). Make deploy's marker and dependency refusals now say what differs and what to do next (the checks and error codes are unchanged), and `make deploy status` and the writer-lock refusals explain an interrupted deploy; the npm archive integrity is updated.
+- **Upgrade.** Review the plan showing `Release: pilot-26 -> pilot-27` and, when Figma was selected, the figma-cli pin change. Firstmate and all other pins stay the same; no `/updatefirstmate` is needed for this move. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
 ### Release changes (`pilot-25` -> `pilot-26`)
 

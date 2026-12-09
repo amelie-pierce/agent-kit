@@ -671,9 +671,9 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - If you skipped question 5b, change `<release>` in your PATH line (A2.7) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (A6.1).
 
-**Moving from `pilot-26` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-26 -> pilot-27` and, if Figma was selected, a figma-cli line (`6f5e7ea` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
+**Moving from `pilot-26` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-26 -> pilot-27` and, if Figma was selected, a figma-cli line (`6f5e7ea` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
 
-**Moving from `pilot-25` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-25 -> pilot-27` and, if Figma was selected, a figma-cli line (`f816d72` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
+**Moving from `pilot-25` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-25 -> pilot-27` and, if Figma was selected, a figma-cli line (`f816d72` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
 
 **Moving from `pilot-24` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-24 -> pilot-27` and, if Figma was selected, a figma-cli line (`21e8322` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
 
@@ -2127,9 +2127,9 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - If you skipped question 5b, change `<release>` in your Ubuntu PATH line (B2.11) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (B6.1).
 
-**Moving from `pilot-26` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-26 -> pilot-27` and, if Figma was selected, a figma-cli line (`6f5e7ea` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
+**Moving from `pilot-26` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-26 -> pilot-27` and, if Figma was selected, a figma-cli line (`6f5e7ea` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
 
-**Moving from `pilot-25` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-25 -> pilot-27` and, if Figma was selected, a figma-cli line (`f816d72` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
+**Moving from `pilot-25` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-25 -> pilot-27` and, if Figma was selected, a figma-cli line (`f816d72` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
 
 **Moving from `pilot-24` to `pilot-27`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-24 -> pilot-27` and, if Figma was selected, a figma-cli line (`21e8322` -> `c02ae6d`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`.
 
