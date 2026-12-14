@@ -1,0 +1,31 @@
+README.md
+  s_59b1050da489e6::t_e00834ea8d7ec5 416,473-475,653
+docs/features.md
+  s_59b1050da489e6::t_a07f2a43a77949 112
+manifests/pilot-skeleton.json
+  s_0e904ffb9ac12f::t_bc68447b53bf5a 539,551-552,557-558,563-564,569-570
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec5382c2a6700d21676a588dec4b55c74e073fbc",
+  "prompts": {},
+  "sessions": {
+    "s_0e904ffb9ac12f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27268-eeaa-7463-b9f2-c61974415bd9",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    },
+    "s_59b1050da489e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26d17-75cd-7621-ab00-9a08274581c7",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
