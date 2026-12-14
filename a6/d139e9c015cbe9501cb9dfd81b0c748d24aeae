@@ -1,0 +1,21 @@
+_vaults/agent-kit/wiki/architecture/firstmate-sync-audit.md
+  s_0e904ffb9ac12f::t_d1cf1d472fc038 43
+_vaults/agent-kit/wiki/architecture/index.md
+  s_0e904ffb9ac12f::t_c3cb1435ebd6ca 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a6d139e9c015cbe9501cb9dfd81b0c748d24aeae",
+  "prompts": {},
+  "sessions": {
+    "s_0e904ffb9ac12f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27268-eeaa-7463-b9f2-c61974415bd9",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
