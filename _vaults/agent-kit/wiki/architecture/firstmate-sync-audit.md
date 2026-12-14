@@ -40,5 +40,4 @@ Use this when a release moves the Firstmate pin by many commits (`pilot-24` move
 
 ## pilot-28 findings (2026-12-14)
 
-- `40c51c9f` -> `d1212d47` is two `bin/` fixes (second-mate home export in `bin/fm-spawn.sh`, watcher bound in `bin/fm-watch.sh` and orphan-lock reaping in `bin/fm-wake-lib.sh`). `bin/fm-bootstrap.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor moved and only the Firstmate pin changed.
-
+- `40c51c9f` -> `d1212d47` is two `bin/` fixes (second-mate home export in `bin/fm-spawn.sh`, watcher bound in `bin/fm-watch.sh` and orphan-lock reaping in `bin/fm-wake-lib.sh`). `bin/fm-bootstrap.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor moved. The Treehouse pin still moved from 3.0.1 to 3.1.8 to match `bin/fm-install-treehouse.sh` at `d1212d47`; the 3.0.1 floor in `bin/fm-bootstrap.sh` is unchanged.
