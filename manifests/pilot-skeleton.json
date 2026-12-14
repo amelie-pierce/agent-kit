@@ -536,7 +536,7 @@
       "classification": "shareable",
       "version": {
         "kind": "release",
-        "value": "3.0.1",
+        "value": "3.1.8",
         "status": "verified",
         "reason": "Verified against the upstream release or commit."
       },
@@ -548,26 +548,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-darwin-arm64.tar.gz",
-          "sha256": "6134acb449e85013036df2c2089927cd910765c6f7a72e59049b687dfe5c1b4f",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-darwin-arm64.tar.gz",
+          "sha256": "007c55c26e0bd8b672b1a917465f06c3f89d93a66cd171364ffb65743d268601",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "darwin-x64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-darwin-amd64.tar.gz",
-          "sha256": "700b8b35ef68b68d2e0158035c30b9e58293ef92a2ad9501f7c39f582b32bf45",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-darwin-amd64.tar.gz",
+          "sha256": "6be7f71cc8c6a1fbf40311af8ee3c45459c72afbab2c93dc2f80a183427bcbeb",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-arm64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-linux-arm64.tar.gz",
-          "sha256": "069a6912b9ecc95a4cc538bf47db88cbdb8340afb06c2088fcd47d31e05a2e8d",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-linux-arm64.tar.gz",
+          "sha256": "3d1c02c8ab13049709ace66be51d99b72fe7b6d0b73d0d0efd90f226e1aa87d1",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
         "linux-x64": {
-          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.0.1/treehouse-v3.0.1-linux-amd64.tar.gz",
-          "sha256": "89c97dccbc677441923b45686a6c066d1f479a0e61ca2835d0896ebff51a1cd7",
+          "url": "https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-linux-amd64.tar.gz",
+          "sha256": "bd6227d909ba8046263ae5d4e072ccbcf43010cac9d7289b1262126510edfeed",
           "status": "verified",
           "reason": "GitHub release asset SHA-256 digest."
         },
