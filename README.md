@@ -6,7 +6,7 @@ Agent Kit is a per-person setup for Firstmate, Herdr, the custom Zoe fleet tower
 
 ## Install
 
-Each person signs in to GitHub with their own account first. The kit repository is public, and the commands below fetch the installer through your own `gh` login.
+Each person signs in to GitHub with their own account first. The kit repository is private, so the installer is fetched through your own `gh` login, never with an anonymous download.
 
 macOS and Linux (and Linux inside WSL2):
 
