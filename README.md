@@ -6,7 +6,7 @@ Agent Kit is a per-person setup for Firstmate, Herdr, the custom Zoe fleet tower
 
 ## Install
 
-Each person signs in to GitHub with their own account first. The kit repository is private, so the installer is fetched through your own `gh` login, never with an anonymous download.
+Each person signs in to GitHub with their own account first. The kit repository is public, and the commands below fetch the installer through your own `gh` login.
 
 macOS and Linux (and Linux inside WSL2):
 
@@ -466,6 +466,12 @@ Afterwards, open Windows Terminal with your distribution's profile and run Herdr
 ## Pins and approval
 
 In the manifest, `verified` means the artifact's identity and integrity were checked against the approved upstream: a source commit, a published SHA-256 digest, or registry integrity in a committed npm lock. It does not mean owner approval, and no pin field claims it. The owner approves a release by merging the PR that changes the manifest. `install` installs only `verified` pins. Unverified pins are reported and skipped. Person-installed `kind: "prerequisite"` entries have a minimum version and vendor install link instead of a kit pin or artifact; `install` and `update` never stage them. `check`, `plan` and `doctor` test their `--version` on PATH. Version probes use disposable HOME state, because figma-cli can initialize its own settings even for `--version` and Codex can leave `~/.codex/tmp` behind when the probe times out; figma-cli is now detected by presence only.
+
+### Release changes (`pilot-27` -> `pilot-28`)
+
+- **Firstmate.** The pin advances from `40c51c9f` to `d1212d47`, the head of Firstmate `main` with two fixes: [PR 56](https://github.com/pikenguyen227/firstmate/pull/56) exports a second mate's own `FM_HOME` into its pane shell, so an agent restarted in that pane keeps it, and [PR 57](https://github.com/pikenguyen227/firstmate/pull/57) keeps the watcher beating and delivering when a shared process-event lock wedges. The new source archive digest is in `manifests/pilot-skeleton.json`.
+- **Unchanged.** Every other pin stays: the two fixes add no tool requirement.
+- **Upgrade.** The Firstmate pin changes, so run `/updatefirstmate` in your Firstmate home first, then rerun upgrade. The plan shows `Release: pilot-27 -> pilot-28` and a Firstmate pin line asking for it. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
 ### Release changes (`pilot-26` -> `pilot-27`)
 

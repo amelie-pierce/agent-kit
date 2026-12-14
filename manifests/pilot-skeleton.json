@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "pilot-27",
+  "release": "pilot-28",
   "nodeMinimum": "24.15.0",
   "tools": [
     {
@@ -76,7 +76,7 @@
       "classification": "shareable",
       "version": {
         "kind": "git-commit",
-        "value": "40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
+        "value": "d1212d4764ccf41ca17b5f650c1ff1c810260340",
         "status": "verified",
         "reason": "Commit verified on approved upstream."
       },
@@ -88,26 +88,26 @@
       "runtimeMinimum": null,
       "artifacts": {
         "darwin-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
-          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/d1212d4764ccf41ca17b5f650c1ff1c810260340",
+          "sha256": "b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "darwin-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
-          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/d1212d4764ccf41ca17b5f650c1ff1c810260340",
+          "sha256": "b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5",
           "status": "verified",
           "reason": "SHA-256 computed from the pinned GitHub source archive."
         },
         "linux-arm64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
-          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/d1212d4764ccf41ca17b5f650c1ff1c810260340",
+          "sha256": "b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },
         "linux-x64": {
-          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/40c51c9fa0fa367c7df102ec4fb435be53d1acdc",
-          "sha256": "66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e",
+          "url": "https://codeload.github.com/pikenguyen227/firstmate/tar.gz/d1212d4764ccf41ca17b5f650c1ff1c810260340",
+          "sha256": "b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5",
           "status": "verified",
           "reason": "SHA-256 of pinned source archive, shared across supported hosts."
         },

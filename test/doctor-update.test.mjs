@@ -310,8 +310,8 @@ test('pilot-23 to pilot-24 plan shows the Firstmate and Treehouse pins and is re
   writeFileSync(join(f.root, 'releases', 'old-release', 'bin', 'treehouse'), 'old-treehouse-binary', { mode: 0o755 });
   const tool = id => structuredClone(bundled.tools.find(x => x.id === id));
   const next = tool('firstmate');
+  next.version.value = '40c51c9fa0fa367c7df102ec4fb435be53d1acdc';
   const manifest = { ...f.manifest, release: 'pilot-24', tools: [next, tool('treehouse'), ...f.manifest.tools.filter(x => x.id === 'herdr')] };
-  assert.equal(next.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
   assert.equal(tool('treehouse').version.value, '3.0.1');
   const before = readFileSync(f.receiptPath, 'utf8');
   const plan = planUpdate(manifest, f.options);
@@ -329,6 +329,34 @@ test('pilot-23 to pilot-24 plan shows the Firstmate and Treehouse pins and is re
   assert.equal(firstmate.status, 'conflict');
   assert.match(firstmate.reason, /\/updatefirstmate/);
   assert.equal(JSON.parse(readFileSync(f.receiptPath)).release, 'pilot-23', 'refused until /updatefirstmate');
+  assert.equal(git('rev-parse', 'HEAD'), oldPin);
+});
+
+test('pilot-27 to pilot-28 plan shows the Firstmate pin and is refused until /updatefirstmate', { skip: process.platform === 'win32' }, async t => {
+  const f = fixture(t);
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: f.firstmate, encoding: 'utf8', env: sandboxEnv(f.home, { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' }) });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const oldPin = git('rev-parse', 'HEAD');
+  const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
+  receipt.release = 'pilot-27';
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  const next = structuredClone(bundled.tools.find(x => x.id === 'firstmate'));
+  const manifest = { ...f.manifest, release: 'pilot-28', tools: [next, ...f.manifest.tools.filter(x => x.id === 'herdr')] };
+  assert.equal(next.version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
+  const before = readFileSync(f.receiptPath, 'utf8');
+  const plan = planUpdate(manifest, f.options);
+  assert.equal(plan.fromRelease, 'pilot-27');
+  assert.equal(plan.toRelease, 'pilot-28');
+  assert.equal(plan.changes.find(x => x.id === 'firstmate').to.version, next.version.value);
+  assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
+  const result = await applyUpdate(manifest, f.options);
+  const firstmate = result.components.find(x => x.id === 'firstmate');
+  assert.equal(firstmate.status, 'conflict');
+  assert.match(firstmate.reason, /\/updatefirstmate/);
+  assert.equal(JSON.parse(readFileSync(f.receiptPath)).release, 'pilot-27', 'refused until /updatefirstmate');
   assert.equal(git('rev-parse', 'HEAD'), oldPin);
 });
 

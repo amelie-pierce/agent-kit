@@ -37,11 +37,11 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-27');
+  assert.equal(manifest.release, 'pilot-28');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
+  assert.equal(firstmate.version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
-  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e');
+  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, 'b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5');
   const treehouse = manifest.tools.find(x => x.id === 'treehouse');
   assert.equal(treehouse.version.value, '3.0.1');
   assert.deepEqual(Object.fromEntries(['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64'].map(target => [target, treehouse.artifacts[target].sha256])), {
