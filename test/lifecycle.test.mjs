@@ -786,7 +786,7 @@ test('pilot-26 to pilot-27 upgrade plans the Figma CLI pin without changing the 
   const fetchKit = async (commit, env, destination) => {
     await stagedKit(commit, env, destination);
     const target = structuredClone(f.manifest);
-    target.release = bundled.release;
+    target.release = 'pilot-27';
     target.tools.push(structuredClone(bundled.tools.find(x => x.id === 'figma-cli')));
     writeFileSync(join(destination, 'manifests', 'pilot-skeleton.json'), `${JSON.stringify(target)}\n`);
   };

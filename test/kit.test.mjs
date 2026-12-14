@@ -37,17 +37,17 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-27');
+  assert.equal(manifest.release, 'pilot-28');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.version.value, '40c51c9fa0fa367c7df102ec4fb435be53d1acdc');
+  assert.equal(firstmate.version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
-  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '66f6a10d9cc682731c261b7905239c0578a615f33d3a01f4878f36798ac0e25e');
+  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, 'b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5');
   const treehouse = manifest.tools.find(x => x.id === 'treehouse');
-  assert.equal(treehouse.version.value, '3.0.1');
+  assert.equal(treehouse.version.value, '3.1.8');
   assert.deepEqual(Object.fromEntries(['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64'].map(target => [target, treehouse.artifacts[target].sha256])), {
-    'darwin-arm64': '6134acb449e85013036df2c2089927cd910765c6f7a72e59049b687dfe5c1b4f', 'darwin-x64': '700b8b35ef68b68d2e0158035c30b9e58293ef92a2ad9501f7c39f582b32bf45',
-    'linux-arm64': '069a6912b9ecc95a4cc538bf47db88cbdb8340afb06c2088fcd47d31e05a2e8d', 'linux-x64': '89c97dccbc677441923b45686a6c066d1f479a0e61ca2835d0896ebff51a1cd7' });
-  for (const target of ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64']) assert.match(treehouse.artifacts[target].url, /^https:\/\/github\.com\/kunchenguid\/treehouse\/releases\/download\/v3\.0\.1\/treehouse-v3\.0\.1-/);
+    'darwin-arm64': '007c55c26e0bd8b672b1a917465f06c3f89d93a66cd171364ffb65743d268601', 'darwin-x64': '6be7f71cc8c6a1fbf40311af8ee3c45459c72afbab2c93dc2f80a183427bcbeb',
+    'linux-arm64': '3d1c02c8ab13049709ace66be51d99b72fe7b6d0b73d0d0efd90f226e1aa87d1', 'linux-x64': 'bd6227d909ba8046263ae5d4e072ccbcf43010cac9d7289b1262126510edfeed' });
+  for (const target of ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64']) assert.match(treehouse.artifacts[target].url, /^https:\/\/github\.com\/kunchenguid\/treehouse\/releases\/download\/v3\.1\.8\/treehouse-v3\.1\.8-/);
   const zoetropePlugin = manifest.tools.find(x => x.id === 'zoetrope-herdr-plugin');
   assert.equal(zoetropePlugin.version.value, 'b1736f30d34e0ace87eb871b3d6fd1cc79f17c84');
   assert.equal(zoetropePlugin.artifacts['darwin-arm64'].sha256, '5843ffdb9b258b31ec26b5b74233b983aacfd9e65aaf35bafbff697fac1bad22');

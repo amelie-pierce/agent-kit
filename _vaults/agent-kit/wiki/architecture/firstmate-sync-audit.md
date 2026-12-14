@@ -37,3 +37,7 @@ Use this when a release moves the Firstmate pin by many commits (`pilot-24` move
 - New Firstmate config is all opt-in and absent by default: `firstmate-role`, `self-update-source`, `treehouse-pool-report`, `herdr-project-groups`, `codex-stop-park`, `wait-no-turns`, `dispatch-credential-sources.json`.
 - Codex needs 0.163.0 for the opt-in stop park (bin/fm-codex-stop-park.sh:2); the kit pins 0.167.0. Firstmate's changed `.codex/hooks.json` means a Codex coordinator may be asked to re-review hooks.
 - The kit installs and pins no Pi; Firstmate has no numeric Pi floor in `bin/` or its docs.
+
+## pilot-28 findings (2026-12-14)
+
+- `40c51c9f` -> `d1212d47` is two `bin/` fixes (second-mate home export in `bin/fm-spawn.sh`, watcher bound in `bin/fm-watch.sh` and orphan-lock reaping in `bin/fm-wake-lib.sh`). `bin/fm-bootstrap.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor moved. The Treehouse pin still moved from 3.0.1 to 3.1.8 to match `bin/fm-install-treehouse.sh` at `d1212d47`; the 3.0.1 floor in `bin/fm-bootstrap.sh` is unchanged.
