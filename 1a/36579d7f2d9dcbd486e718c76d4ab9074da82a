@@ -1,0 +1,14 @@
+README.md
+  h_eb882fdf9e0ce8 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1a36579d7f2d9dcbd486e718c76d4ab9074da82a",
+  "prompts": {},
+  "humans": {
+    "h_eb882fdf9e0ce8": {
+      "author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
