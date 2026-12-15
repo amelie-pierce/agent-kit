@@ -1,0 +1,29 @@
+README.md
+  s_e21012361884a1::t_bc06d558354184 470-476,664-667,669
+test/kit.test.mjs
+  s_053c549acf68a4::t_89bd27e8495dc7 40-49,556,1351-1352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "afe44790d99c3f2ba873a2b7cfcc2ff85435eac0",
+  "prompts": {},
+  "sessions": {
+    "s_053c549acf68a4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e9ebac6-f3fb-4a88-9a32-53f7cb66e4ae",
+        "model": "unknown"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    },
+    "s_e21012361884a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "120070cb-404e-430d-8428-811509951db9",
+        "model": "unknown"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
