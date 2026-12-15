@@ -1172,7 +1172,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## A8. Shortcuts and commands
 
-Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, the pinned Firstmate and tower, and for the Codex rows Codex CLI 0.164.0, not re-checked against 0.177.4), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
+The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. Anything that could not be checked that way says **not verified**.
 
 ### A8.1 Herdr (the terminal workspace)
 
@@ -2634,7 +2634,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## B8. Shortcuts and commands
 
-Every shortcut here comes from the help or documentation of the exact versions the kit installs (Herdr 0.9.3, the pinned Firstmate and tower, and for the Codex rows Codex CLI 0.164.0, not re-checked against 0.177.4), from the kit's own code for the kit-managed keys, or from the official Claude Code and Microsoft documentation. Anything that could not be checked that way says **not verified**.
+The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. Anything that could not be checked that way says **not verified**.
 
 ### B8.1 Herdr (the terminal workspace)
 

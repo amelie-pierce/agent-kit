@@ -248,7 +248,7 @@ With Figma (question 3) and question 5, the Figma CLI links two skills for the A
 
 ## 10. Shortcuts and commands
 
-Taken from the help or docs of the pinned versions (Herdr 0.9.3, the pinned Firstmate and tower, and for the Codex rows Codex CLI 0.164.0, not re-checked against 0.177.4), the kit's own code for the kit-managed keys, and the official Claude Code and Microsoft docs. The user guide (A8 and B8) has the full tables.
+Taken from the help or docs of the pinned Herdr, Firstmate and tower versions, the kit's own code for the kit-managed keys, and the official Claude Code and Microsoft docs. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. The user guide (A8 and B8) has the full tables.
 
 | Tool | Function | Keys or command | macOS | Linux | Windows (WSL2) |
 | --- | --- | --- | --- | --- | --- |
