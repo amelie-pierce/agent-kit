@@ -33,11 +33,16 @@ Use this when a release moves the Firstmate pin by many commits (`pilot-24` move
 ## pilot-24 findings
 
 - Treehouse is the only required floor that moved: 3.0.1, with `get --lease` and `--root` (bin/fm-bootstrap.sh:931, 944-952). Treehouse 3.0.1 adopts a 2.3.0 pool and 2.3.0 still reads the 3.0.1 state, checked in a disposable root, so there is no migration and rollback is safe. Firstmate's remedy line for an old Treehouse is `treehouse update`, which installs the newest release over the kit-owned binary, so the docs tell people to rerun the kit upgrade instead.
-- Optional newer floors the kit's pins do not meet and the kit leaves alone: lavish-axi 0.1.80 (the kit's 0.1.78 only gets an informational line), Herdr 0.9.5 for the opt-in `config/herdr-project-groups` feature (protocol 22), Claude Code 2.1.317 where Firstmate's `StopFailure` hook was measured.
+- Optional newer floors the pilot-24 pins did not meet and the kit left alone: lavish-axi 0.1.80 (pilot-24's 0.1.78 only got an informational line), Herdr 0.9.5 for the opt-in `config/herdr-project-groups` feature (protocol 22), Claude Code 2.1.317 where Firstmate's `StopFailure` hook was measured.
 - New Firstmate config is all opt-in and absent by default: `firstmate-role`, `self-update-source`, `treehouse-pool-report`, `herdr-project-groups`, `codex-stop-park`, `wait-no-turns`, `dispatch-credential-sources.json`.
-- Codex needs 0.163.0 for the opt-in stop park (bin/fm-codex-stop-park.sh:2); the kit pins 0.167.0. Firstmate's changed `.codex/hooks.json` means a Codex coordinator may be asked to re-review hooks.
+- Codex needs 0.163.0 for the opt-in stop park (bin/fm-codex-stop-park.sh:2); pilot-24 pinned 0.167.0. Firstmate's changed `.codex/hooks.json` means a Codex coordinator may be asked to re-review hooks.
 - The kit installs and pins no Pi; Firstmate has no numeric Pi floor in `bin/` or its docs.
 
 ## pilot-28 findings (2026-12-14)
 
 - `40c51c9f` -> `d1212d47` is two `bin/` fixes (second-mate home export in `bin/fm-spawn.sh`, watcher bound in `bin/fm-watch.sh` and orphan-lock reaping in `bin/fm-wake-lib.sh`). `bin/fm-bootstrap.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor moved. The Treehouse pin still moved from 3.0.1 to 3.1.8 to match `bin/fm-install-treehouse.sh` at `d1212d47`; the 3.0.1 floor in `bin/fm-bootstrap.sh` is unchanged.
+
+## pilot-29 findings (2026-12-15)
+
+- `pilot-29` moves only the npm pins (gh-axi 0.1.53, chrome-devtools-axi 0.1.46, lavish-axi 0.1.100, quota-axi 0.1.74, Codex 0.177.4); Firstmate stays `d1212d47`. lavish-axi 0.1.100 now meets the optional 0.1.80 floor noted above, and the Codex pin is well above the 0.163.0 stop-park floor.
+- What the kit relies on in these packages: the `.bin` names, the published `skills/<name>` folders listed in `src/install/hooks.mjs`, the node engines against `nodeMinimum`, and for Codex the launch flags in `templates/shortcuts/codex_launch.py`. None changed across the ranges; Codex 0.175.0 removed `codex cloud`/`codex apply` and deprecated `-c`/`--config`, neither used by the kit.
