@@ -399,10 +399,10 @@ test('pilot-28 to pilot-29 plan shows the axi and Codex pins and needs no /updat
   for (const [id, versions] of Object.entries(pins)) {
     const change = plan.changes.find(x => x.id === id);
     assert.deepEqual({ from: change.from.version, to: change.to.version }, versions);
+    assert.equal(change.action, 'stage and verify');
   }
   const firstmate = plan.changes.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.from.version, receipt.phases.firstmate.version);
-  assert.equal(firstmate.to.version, receipt.phases.firstmate.version, 'the Firstmate pin does not move, so no /updatefirstmate');
+  assert.equal(firstmate.action, 'retain or stage in new release', 'the Firstmate pin does not move, so no /updatefirstmate');
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
 });
 
