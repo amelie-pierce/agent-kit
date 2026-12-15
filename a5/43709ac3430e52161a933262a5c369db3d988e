@@ -1,0 +1,32 @@
+README.md
+  h_eb882fdf9e0ce8 224,470-475
+docs/features.md
+  h_eb882fdf9e0ce8 3,123
+docs/user-guide.md
+  h_eb882fdf9e0ce8 5,30,411,677,679,681,683,685,687,689,691,693,695,697,699-703,1868,2141-2145,2147,2149,2151,2153,2155,2157,2159,2161,2163,2165,2167
+manifests/claude-plugins.json
+  h_eb882fdf9e0ce8 32
+manifests/npm-figma/package-lock.json
+  h_eb882fdf9e0ce8 11,15-17
+manifests/npm-figma/package.json
+  h_eb882fdf9e0ce8 6
+manifests/pilot-skeleton.json
+  h_eb882fdf9e0ce8 3,1287,1289
+test/extras.test.mjs
+  h_eb882fdf9e0ce8 425
+test/kit.test.mjs
+  h_eb882fdf9e0ce8 40,395,541,1379-1381
+test/lifecycle.test.mjs
+  h_eb882fdf9e0ce8 774,777,783,789,796,798
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a543709ac3430e52161a933262a5c369db3d988e",
+  "prompts": {},
+  "humans": {
+    "h_eb882fdf9e0ce8": {
+      "author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
