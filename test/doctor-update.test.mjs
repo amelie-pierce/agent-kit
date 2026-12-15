@@ -373,18 +373,36 @@ test('pilot-28 to pilot-29 plan shows the axi and Codex pins and needs no /updat
   const f = fixture(t);
   const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
   receipt.release = 'pilot-28';
+  receipt.setup = { answers: { harness: 'codex' } };
+  const pins = {
+    'gh-axi': { from: '0.1.35', to: '0.1.53' },
+    'chrome-devtools-axi': { from: '0.1.35', to: '0.1.46' },
+    'lavish-axi': { from: '0.1.78', to: '0.1.100' },
+    'quota-axi': { from: '0.1.53', to: '0.1.74' },
+    codex: { from: '0.167.0', to: '0.177.4' },
+  };
+  for (const group of ['npm', 'npm-codex']) {
+    const path = `releases/old-release/${group}`;
+    mkdirSync(join(f.root, path), { recursive: true });
+    receipt.phases[group] = { state: 'complete', path, ownedSha256: sha(''), packages: {} };
+  }
+  for (const [id, { from }] of Object.entries(pins)) receipt.phases[id === 'codex' ? 'npm-codex' : 'npm'].packages[id === 'codex' ? '@openai/codex' : id] = from;
   writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
-  const want = { 'gh-axi': '0.1.53', 'chrome-devtools-axi': '0.1.46', 'lavish-axi': '0.1.100', 'quota-axi': '0.1.74' };
-  const tools = Object.keys(want).map(id => structuredClone(bundled.tools.find(x => x.id === id)));
-  for (const tool of tools) assert.equal(tool.version.value, want[tool.id]);
-  assert.equal(bundled.tools.find(x => x.id === 'codex').version.value, '0.177.4');
+  const tools = Object.keys(pins).map(id => structuredClone(bundled.tools.find(x => x.id === id)));
+  for (const tool of tools) assert.equal(tool.version.value, pins[tool.id].to);
+  assert.equal(bundled.tools.find(x => x.id === 'firstmate').version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
   const manifest = { ...f.manifest, release: 'pilot-29', tools: [...f.manifest.tools, ...tools] };
   const before = readFileSync(f.receiptPath, 'utf8');
   const plan = planUpdate(manifest, f.options);
   assert.equal(plan.fromRelease, 'pilot-28');
   assert.equal(plan.toRelease, 'pilot-29');
-  for (const [id, version] of Object.entries(want)) assert.equal(plan.changes.find(x => x.id === id).to.version, version);
-  assert.equal(plan.changes.find(x => x.id === 'firstmate').from.version, plan.changes.find(x => x.id === 'firstmate').to.version, 'the Firstmate pin does not move, so no /updatefirstmate');
+  for (const [id, versions] of Object.entries(pins)) {
+    const change = plan.changes.find(x => x.id === id);
+    assert.deepEqual({ from: change.from.version, to: change.to.version }, versions);
+  }
+  const firstmate = plan.changes.find(x => x.id === 'firstmate');
+  assert.equal(firstmate.from.version, receipt.phases.firstmate.version);
+  assert.equal(firstmate.to.version, receipt.phases.firstmate.version, 'the Firstmate pin does not move, so no /updatefirstmate');
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
 });
 
