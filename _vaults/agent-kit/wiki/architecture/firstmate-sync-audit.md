@@ -41,3 +41,8 @@ Use this when a release moves the Firstmate pin by many commits (`pilot-24` move
 ## pilot-28 findings (2026-12-14)
 
 - `40c51c9f` -> `d1212d47` is two `bin/` fixes (second-mate home export in `bin/fm-spawn.sh`, watcher bound in `bin/fm-watch.sh` and orphan-lock reaping in `bin/fm-wake-lib.sh`). `bin/fm-bootstrap.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor moved. The Treehouse pin still moved from 3.0.1 to 3.1.8 to match `bin/fm-install-treehouse.sh` at `d1212d47`; the 3.0.1 floor in `bin/fm-bootstrap.sh` is unchanged.
+
+## pilot-29 findings (2026-12-15)
+
+- `pilot-29` moves only the npm pins (gh-axi 0.1.53, chrome-devtools-axi 0.1.46, lavish-axi 0.1.100, quota-axi 0.1.74, Codex 0.177.4); Firstmate stays `d1212d47`. lavish-axi 0.1.100 now meets the optional 0.1.80 floor noted above, and the Codex pin is well above the 0.163.0 stop-park floor.
+- What the kit relies on in these packages: the `.bin` names, the published `skills/<name>` folders listed in `src/install/hooks.mjs`, the node engines against `nodeMinimum`, and for Codex the launch flags in `templates/shortcuts/codex_launch.py`. None changed across the ranges; Codex 0.175.0 removed `codex cloud`/`codex apply` and deprecated `-c`/`--config`, neither used by the kit.

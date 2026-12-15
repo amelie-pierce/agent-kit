@@ -369,6 +369,25 @@ test('pilot-27 to pilot-28 plan shows the Firstmate and Treehouse pins and is re
   assert.equal(git('rev-parse', 'HEAD'), oldPin);
 });
 
+test('pilot-28 to pilot-29 plan shows the axi and Codex pins and needs no /updatefirstmate', { skip: process.platform === 'win32' }, t => {
+  const f = fixture(t);
+  const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
+  receipt.release = 'pilot-28';
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  const want = { 'gh-axi': '0.1.53', 'chrome-devtools-axi': '0.1.46', 'lavish-axi': '0.1.100', 'quota-axi': '0.1.74' };
+  const tools = Object.keys(want).map(id => structuredClone(bundled.tools.find(x => x.id === id)));
+  for (const tool of tools) assert.equal(tool.version.value, want[tool.id]);
+  assert.equal(bundled.tools.find(x => x.id === 'codex').version.value, '0.177.4');
+  const manifest = { ...f.manifest, release: 'pilot-29', tools: [...f.manifest.tools, ...tools] };
+  const before = readFileSync(f.receiptPath, 'utf8');
+  const plan = planUpdate(manifest, f.options);
+  assert.equal(plan.fromRelease, 'pilot-28');
+  assert.equal(plan.toRelease, 'pilot-29');
+  for (const [id, version] of Object.entries(want)) assert.equal(plan.changes.find(x => x.id === id).to.version, version);
+  assert.equal(plan.changes.find(x => x.id === 'firstmate').from.version, plan.changes.find(x => x.id === 'firstmate').to.version, 'the Firstmate pin does not move, so no /updatefirstmate');
+  assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
+});
+
 test('no-mistakes daemon status asks the receipt-recorded kit binary, not PATH', { skip: process.platform === 'win32' }, t => {
   const f = fixture(t), bin = join(f.base, 'kit-no-mistakes'), marker = join(f.base, 'asked');
   writeFileSync(bin, `#!/bin/sh\necho "$1 $2" > '${marker}'\necho "daemon running"\n`, { mode: 0o755 });

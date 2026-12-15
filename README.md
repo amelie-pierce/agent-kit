@@ -467,6 +467,13 @@ Afterwards, open Windows Terminal with your distribution's profile and run Herdr
 
 In the manifest, `verified` means the artifact's identity and integrity were checked against the approved upstream: a source commit, a published SHA-256 digest, or registry integrity in a committed npm lock. It does not mean owner approval, and no pin field claims it. The owner approves a release by merging the PR that changes the manifest. `install` installs only `verified` pins. Unverified pins are reported and skipped. Person-installed `kind: "prerequisite"` entries have a minimum version and vendor install link instead of a kit pin or artifact; `install` and `update` never stage them. `check`, `plan` and `doctor` test their `--version` on PATH. Version probes use disposable HOME state, because figma-cli can initialize its own settings even for `--version` and Codex can leave `~/.codex/tmp` behind when the probe times out; figma-cli is now detected by presence only.
 
+### Release changes (`pilot-28` -> `pilot-29`)
+
+- **axi tools.** gh-axi moves from 0.1.35 to 0.1.53, chrome-devtools-axi from 0.1.35 to 0.1.46, lavish-axi from 0.1.78 to 0.1.100 and quota-axi from 0.1.53 to 0.1.74, with their npm lock. The only transitive change is quota-axi's `undici`, 6.28.0 to 6.29.2 (security advisories). Their release notes (GitHub releases for each range) add commands and flags only; the binary names, the published skill folders the kit links (`gh-axi`, `chrome-devtools-axi`, `lavish`, `quota-axi`), the session-hook behaviour and the node engines (20, 20, 22 and 22.19) are the same as before, so nothing in the kit's install, hooks or doctor changes.
+- **Codex CLI.** The `@openai/codex` pin and its lock move from 0.167.0 to 0.177.4, with every platform package. From 0.175.0, `codex cloud` and `codex apply` are removed (use `codex exec --cloud`) and `-c`/`--config` is deprecated and limited to legacy keys. The kit uses neither: its full-access launcher only passes `--sandbox`, `--ask-for-approval`, `--enable hooks`, `--dangerously-bypass-hook-trust` and the bypass flags, all still present in 0.177.4. The Codex rows of the shortcut tables were last checked against 0.164.0 and are not re-checked in this release.
+- **Unchanged.** Firstmate `d1212d47`, Treehouse 3.1.8, tasks-axi, Herdr, no-mistakes, the Zoe pins, OpenCode, figma-cli and the Claude Code floor stay as they were.
+- **Upgrade.** The plan shows `Release: pilot-28 -> pilot-29` and the tool lines above. The Firstmate pin does not change, so no `/updatefirstmate` is needed for this move. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
+
 ### Release changes (`pilot-27` -> `pilot-28`)
 
 - **Firstmate.** The pin advances from `40c51c9f` to `d1212d47`, the head of Firstmate `main` with two fixes: [PR 56](https://github.com/pikenguyen227/firstmate/pull/56) exports a second mate's own `FM_HOME` into its pane shell, so an agent restarted in that pane keeps it, and [PR 57](https://github.com/pikenguyen227/firstmate/pull/57) keeps the watcher beating and delivering when a shared process-event lock wedges. The new source archive digest is in `manifests/pilot-skeleton.json`.
@@ -654,12 +661,12 @@ Earlier releases: `pilot-8` (from `pilot-7`) added only the WSL2 tower and runti
 | no-mistakes | 1.106.1 | github.com/kunchenguid/no-mistakes release asset |
 | ShellCheck | 0.11.0 | github.com/koalaman/shellcheck release asset |
 | actionlint | 1.7.12 | github.com/rhysd/actionlint release asset |
-| gh-axi | 0.1.35 | registry.npmjs.org via `manifests/npm/package-lock.json` |
-| chrome-devtools-axi | 0.1.35 | registry.npmjs.org via `manifests/npm/package-lock.json` |
-| lavish-axi | 0.1.78 | registry.npmjs.org via `manifests/npm/package-lock.json` |
-| quota-axi | 0.1.53 | registry.npmjs.org via `manifests/npm/package-lock.json` |
+| gh-axi | 0.1.53 | registry.npmjs.org via `manifests/npm/package-lock.json` |
+| chrome-devtools-axi | 0.1.46 | registry.npmjs.org via `manifests/npm/package-lock.json` |
+| lavish-axi | 0.1.100 | registry.npmjs.org via `manifests/npm/package-lock.json` |
+| quota-axi | 0.1.74 | registry.npmjs.org via `manifests/npm/package-lock.json` |
 | tasks-axi | 0.2.6 | registry.npmjs.org via `manifests/npm/package-lock.json` |
-| Codex CLI (`@openai/codex`) | 0.167.0 | registry.npmjs.org via `manifests/npm-codex/package-lock.json` |
+| Codex CLI (`@openai/codex`) | 0.177.4 | registry.npmjs.org via `manifests/npm-codex/package-lock.json` |
 
 ## Verification and next work
 

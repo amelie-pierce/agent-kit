@@ -4,11 +4,11 @@ This phase registers hook commands and published skills from integrity-locked np
 
 | Component | Pinned upstream evidence | Kit action |
 | --- | --- | --- |
-| gh-axi 0.1.35 | [Published package](https://registry.npmjs.org/gh-axi/-/gh-axi-0.1.35.tgz), `README.md` “Session hook” and `dist/src/commands/setup.js` (`setup hooks` delegates to `axi-sdk-js`) | SessionStart hook; published `skills/gh-axi/` |
-| chrome-devtools-axi 0.1.35 | [Published package](https://registry.npmjs.org/chrome-devtools-axi/-/chrome-devtools-axi-0.1.35.tgz), `README.md` “Session hook” and `dist/src/hooks.js` | SessionStart hook; published `skills/chrome-devtools-axi/` |
-| lavish-axi 0.1.78 | [Published package](https://registry.npmjs.org/lavish-axi/-/lavish-axi-0.1.78.tgz), `README.md` “Session hook” and `skills/lavish/SKILL.md` | SessionStart hook; published `skills/lavish/` |
+| gh-axi 0.1.53 | [Published package](https://registry.npmjs.org/gh-axi/-/gh-axi-0.1.53.tgz), `README.md` “Session hook” and `dist/src/commands/setup.js` (`setup hooks` delegates to `axi-sdk-js`) | SessionStart hook; published `skills/gh-axi/` |
+| chrome-devtools-axi 0.1.46 | [Published package](https://registry.npmjs.org/chrome-devtools-axi/-/chrome-devtools-axi-0.1.46.tgz), `README.md` “Session hook” and `dist/src/hooks.js` | SessionStart hook; published `skills/chrome-devtools-axi/` |
+| lavish-axi 0.1.100 | [Published package](https://registry.npmjs.org/lavish-axi/-/lavish-axi-0.1.100.tgz), `README.md` “Session hook” and `skills/lavish/SKILL.md` | SessionStart hook; published `skills/lavish/` |
 | tasks-axi 0.2.6 | [Published package](https://registry.npmjs.org/tasks-axi/-/tasks-axi-0.2.6.tgz), `README.md` “Session hook” and `dist/src/commands/setup.js` | SessionStart hook; published `skills/tasks-axi/` |
-| quota-axi 0.1.53 | [Published package](https://registry.npmjs.org/quota-axi/-/quota-axi-0.1.53.tgz), `skills/quota-axi/SKILL.md`; no `setup hooks` command in this version's README | Published skill only |
+| quota-axi 0.1.74 | [Published package](https://registry.npmjs.org/quota-axi/-/quota-axi-0.1.74.tgz), `skills/quota-axi/SKILL.md`; no `setup hooks` command in this version's README | Published skill only |
 
 The pinned `axi-sdk-js` 0.1.13 `dist/hooks.js` in the same lock establishes the AXI SessionStart JSON shape, a ten-second timeout, and the Codex `[features] hooks = true` setting. The kit points commands to the versioned kit npm binaries and adds a `# agent-kit:<tool>` shell comment to identify exactly its own entries. It removes/replaces only entries with that marker whose command points at a release under this kit root. A marked command pointing anywhere else, or with extra keys, is a conflict. Every linked skill must resolve to the installed package's `SKILL.md` before a global write. Removed components lose only their marked hook and kit-owned skill links; the shared Codex feature flag stays enabled, as the upstream AXI uninstaller does.
 

@@ -37,7 +37,16 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-28');
+  assert.equal(manifest.release, 'pilot-29');
+  const npmPins = { 'gh-axi': '0.1.53', 'chrome-devtools-axi': '0.1.46', 'lavish-axi': '0.1.100', 'quota-axi': '0.1.74' };
+  const npmLock = JSON.parse(readFileSync(join(root, 'manifests/npm/package-lock.json')));
+  for (const [id, version] of Object.entries(npmPins)) {
+    assert.equal(manifest.tools.find(x => x.id === id).version.value, version);
+    assert.equal(JSON.parse(readFileSync(join(root, 'manifests/npm/package.json'))).dependencies[id], version);
+    assert.equal(npmLock.packages[`node_modules/${id}`].version, version);
+  }
+  assert.equal(manifest.tools.find(x => x.id === 'codex').version.value, '0.177.4');
+  assert.equal(JSON.parse(readFileSync(join(root, 'manifests/npm-codex/package-lock.json'))).packages['node_modules/@openai/codex'].version, '0.177.4');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
   assert.equal(firstmate.version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
@@ -544,7 +553,7 @@ test('the figma-cli version probe runs with disposable HOME and never writes the
 
 test('codex version probe runs with disposable HOME and never writes the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
-  writeFileSync(join(bin, 'codex'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.codex/tmp/arg0"\necho codex-cli 0.167.0\n', { mode: 0o755 });
+  writeFileSync(join(bin, 'codex'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.codex/tmp/arg0"\necho codex-cli 0.177.4\n', { mode: 0o755 });
   const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   const result = run(['check', '--json', '--harness', 'codex'], manifest, context);
@@ -1339,8 +1348,8 @@ test('npm phase uses committed integrity lock and records exact tool versions', 
   const first = await installPlatform(f.fixtureManifest, f.options);
   assert.equal(first.components[0].status, 'installed');
   assert.equal(first.components[1].id, 'hooks');
-  assert.equal(first.components[0].packages['gh-axi'], '0.1.35');
-  assert.equal(JSON.parse(readFileSync(first.receipt)).phases.npm.packages['gh-axi'], '0.1.35');
+  assert.equal(first.components[0].packages['gh-axi'], '0.1.53');
+  assert.equal(JSON.parse(readFileSync(first.receipt)).phases.npm.packages['gh-axi'], '0.1.53');
   const second = await installPlatform(f.fixtureManifest, f.options);
   assert.equal(second.components[0].status, 'skipped');
   assert.equal(invocations, 1);

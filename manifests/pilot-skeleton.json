@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "pilot-28",
+  "release": "pilot-29",
   "nodeMinimum": "24.15.0",
   "tools": [
     {
@@ -602,7 +602,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "0.1.35",
+        "value": "0.1.53",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm/package-lock.json) from registry.npmjs.org."
       },
@@ -668,7 +668,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "0.1.35",
+        "value": "0.1.46",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm/package-lock.json) from registry.npmjs.org."
       },
@@ -734,7 +734,7 @@
       "classification": "shareable",
       "version": {
         "kind": "release",
-        "value": "0.1.78",
+        "value": "0.1.100",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm/package-lock.json) from registry.npmjs.org."
       },
@@ -800,7 +800,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "0.1.53",
+        "value": "0.1.74",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm/package-lock.json) from registry.npmjs.org."
       },
@@ -1152,7 +1152,7 @@
       "classification": "per-user-login",
       "version": {
         "kind": "release",
-        "value": "0.167.0",
+        "value": "0.177.4",
         "status": "verified",
         "reason": "Integrity-pinned in the committed npm lock (manifests/npm-codex/package-lock.json) from registry.npmjs.org."
       },
