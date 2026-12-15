@@ -1,0 +1,19 @@
+test/doctor-update.test.mjs
+  s_7c676405665cf7::t_2883513403ea38 402,405
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5e3af947b03c8115350682dcd6743abececb722",
+  "prompts": {},
+  "sessions": {
+    "s_7c676405665cf7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27960-9633-7b01-bef4-6c4fc372e08f",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}

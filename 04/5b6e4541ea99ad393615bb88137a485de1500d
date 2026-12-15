@@ -1,0 +1,25 @@
+docs/features.md
+  s_f16214718e8d75::t_9ab3ed57ca5aae 251
+docs/user-guide.md
+  s_f16214718e8d75::t_9ab3ed57ca5aae 1175,2637
+_vaults/agent-kit/wiki/architecture/firstmate-sync-audit.md
+  s_f16214718e8d75::t_9ab3ed57ca5aae 36,38
+README.md
+  s_f16214718e8d75::t_6b31328d5b8efb 503
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "045b6e4541ea99ad393615bb88137a485de1500d",
+  "prompts": {},
+  "sessions": {
+    "s_f16214718e8d75": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2797f-f792-7073-9bec-694fd6eb33e2",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}

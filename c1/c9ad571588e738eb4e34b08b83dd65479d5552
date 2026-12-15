@@ -1,0 +1,19 @@
+docs/user-guide.md
+  s_7c676405665cf7::t_572449ec2eaefe 678,680,682,684,686,2138,2140,2142,2144,2146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1c9ad571588e738eb4e34b08b83dd65479d5552",
+  "prompts": {},
+  "sessions": {
+    "s_7c676405665cf7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27960-9633-7b01-bef4-6c4fc372e08f",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
