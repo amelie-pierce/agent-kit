@@ -37,7 +37,7 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-29');
+  assert.equal(manifest.release, 'pilot-30');
   const npmPins = { 'gh-axi': '0.1.53', 'chrome-devtools-axi': '0.1.46', 'lavish-axi': '0.1.100', 'quota-axi': '0.1.74' };
   const npmLock = JSON.parse(readFileSync(join(root, 'manifests/npm/package-lock.json')));
   for (const [id, version] of Object.entries(npmPins)) {
@@ -392,7 +392,7 @@ test('plan lists the unselected harness and Figma as optional kit components', t
   const selected = run(['plan', '--json', '--harness', 'codex', '--with-figma'], manifest, context);
   assert.deepEqual(selected.result.plan.optionalComponents.map(x => x.id), ['opencode']);
   const figma = selected.result.plan.tools.find(x => x.id === 'figma-cli');
-  assert.deepEqual([figma.version, figma.lockGroup], ['c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc', 'npm-figma']);
+  assert.deepEqual([figma.version, figma.lockGroup], ['ee862981f1ab446ba228f4fc85960b8d8d218364', 'npm-figma']);
   const text = run(['plan'], manifest, context).output;
   assert.match(text, new RegExp(`- ${lock.name}: optional, not selected; ${lock.version.value.replace(/\./g, '\\.')} from ${lock.approvedUpstream}`));
   assert.deepEqual(readdirSync(home), []);
@@ -538,7 +538,7 @@ test('CLI writes no files under a temporary HOME in check or plan', t => {
 
 test('the figma-cli version probe runs with disposable HOME and never writes the teammate HOME', { skip: process.platform === 'win32' }, t => {
   const { home, bin, root } = tempFixture(t);
-  writeFileSync(join(bin, 'figma-cli'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.figma-cli/plugins"\necho 2.2.5-make.3\n', { mode: 0o755 });
+  writeFileSync(join(bin, 'figma-cli'), '#!/bin/sh\n/bin/mkdir -p "$HOME/.figma-cli/plugins"\necho 2.2.5-make.4\n', { mode: 0o755 });
   const context = { env: sandboxEnv(home, { PATH: bin }), platform: 'darwin', arch: 'arm64', nodeVersion: '24.15.0',
     applicationDirs: fakeApps(root, ['Terminal.app', 'Google Chrome.app']) };
   for (const command of ['check', 'plan']) {
@@ -1376,9 +1376,9 @@ test('with Figma, the npm-figma lock installs figma-cli from its pinned codeload
   const f = installFixture(t);
   f.fixtureManifest.tools = [structuredClone(manifest.tools.find(x => x.id === 'figma-cli'))];
   const lock = JSON.parse(readFileSync(new URL('../manifests/npm-figma/package-lock.json', import.meta.url)));
-  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].resolved, 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc');
-  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].integrity, 'sha512-6nGXYl0gCtCr4ulC0qn/0GJC/cZBwZQ3PHHBl/j3DJbNjx/LI3D1ALimAfYnikA/84jdwg/hWvmAy9WKt9vdCQ==');
-  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].version, '2.2.5-make.3');
+  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].resolved, 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/ee862981f1ab446ba228f4fc85960b8d8d218364');
+  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].integrity, 'sha512-1BK/HNY0mOlFZ++Mzgc7QqqaG4iFhv+X3DR2Qt1+BPIVAtmAJZ0UxrtStoe+EXG4q6fYQ1/bK/xJiySwa/JxrQ==');
+  assert.equal(lock.packages['node_modules/@amelie-pierce/figma-cli'].version, '2.2.5-make.4');
   assert.ok(Object.entries(lock.packages).filter(([name]) => name && name !== 'node_modules/@amelie-pierce/figma-cli').every(([, item]) => item.resolved.startsWith('https://registry.npmjs.org/') && item.integrity));
   f.options.runNpm = async stage => { mkdirSync(join(stage, 'node_modules', '.bin'), { recursive: true }); writeFileSync(join(stage, 'node_modules', '.bin', 'figma-cli'), 'fixture', { mode: 0o755 }); };
   const asked = [];

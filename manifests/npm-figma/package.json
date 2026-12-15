@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@amelie-pierce/figma-cli": "https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc"
+    "@amelie-pierce/figma-cli": "https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/ee862981f1ab446ba228f4fc85960b8d8d218364"
   }
 }

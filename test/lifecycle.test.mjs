@@ -771,31 +771,31 @@ test('pilot-25 to pilot-26 upgrade plans the Figma CLI pin without changing the 
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);
 });
 
-test('pilot-26 to pilot-27 upgrade plans the Figma CLI pin without changing the receipt', { skip: process.platform === 'win32' }, async t => {
+test('pilot-29 to pilot-30 upgrade plans the Figma CLI pin without changing the receipt', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t);
   const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
-  receipt.release = 'pilot-26';
+  receipt.release = 'pilot-29';
   receipt.setup.answers.figma = true;
   const figmaPath = join(f.root, 'releases', 'old-release', 'npm-figma', 'node_modules', '.bin');
   mkdirSync(figmaPath, { recursive: true });
   writeFileSync(join(figmaPath, 'figma-cli'), 'fixture');
   receipt.phases['npm-figma'] = { state: 'complete', version: '0.1.0', path: 'releases/old-release/npm-figma', ownedSha256: sha(`node_modules/.bin/figma-cli\0${sha('fixture')}`),
-    packages: { '@amelie-pierce/figma-cli': 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/6f5e7eaa3f8dba9f167a6bd780d600b7832e24c1' } };
+    packages: { '@amelie-pierce/figma-cli': 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc' } };
   writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
   const before = readFileSync(f.receiptPath, 'utf8');
   const fetchKit = async (commit, env, destination) => {
     await stagedKit(commit, env, destination);
     const target = structuredClone(f.manifest);
-    target.release = 'pilot-27';
+    target.release = 'pilot-30';
     target.tools.push(structuredClone(bundled.tools.find(x => x.id === 'figma-cli')));
     writeFileSync(join(destination, 'manifests', 'pilot-skeleton.json'), `${JSON.stringify(target)}\n`);
   };
   const plan = await planUpgrade({ ...f.options, resolveCommit: () => '8'.repeat(40), fetchKit });
   t.after(() => rmSync(plan.stage, { recursive: true, force: true }));
   const text = formatLifecycle(plan);
-  assert.match(text, /\nRelease: pilot-26 -> pilot-27\n/);
+  assert.match(text, /\nRelease: pilot-29 -> pilot-30\n/);
   // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
-  assert.match(text, /\n- figma-cli: 6f5e7eaa3f8dba9f167a6bd780d600b7832e24c1 -> c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc; stage and verify\n/);
+  assert.match(text, /\n- figma-cli: c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc -> ee862981f1ab446ba228f4fc85960b8d8d218364; stage and verify\n/);
   assert.equal(plan.firstmatePinChange, false);
   assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);

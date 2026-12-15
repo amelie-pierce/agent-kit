@@ -29,7 +29,7 @@
     {
       "name": "amelie-pierce",
       "repo": "amelie-pierce/figma-cli",
-      "commit": "c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc",
+      "commit": "ee862981f1ab446ba228f4fc85960b8d8d218364",
       "license": "MIT",
       "plugins": [
         {

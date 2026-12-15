@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "pilot-29",
+  "release": "pilot-30",
   "nodeMinimum": "24.15.0",
   "tools": [
     {
@@ -1284,9 +1284,9 @@
       "classification": "per-user-login",
       "version": {
         "kind": "git-commit",
-        "value": "c02ae6df8c09e054e66d156c3d1d3cb4cf5604fc",
+        "value": "ee862981f1ab446ba228f4fc85960b8d8d218364",
         "status": "verified",
-        "reason": "amelie-pierce/figma-cli 2.2.5-make.3 at commit c02ae6d; the codeload archive is integrity-pinned in manifests/npm-figma/package-lock.json, SHA-256 4bcd06d8bcd8ed944d5b88c7261c142e3de067d67a77faff84166f3ff983667a from a downloaded archive, and its dependencies come from registry.npmjs.org."
+        "reason": "amelie-pierce/figma-cli 2.2.5-make.4 at commit ee86298; the codeload archive is integrity-pinned in manifests/npm-figma/package-lock.json, SHA-256 632382c4e65f0454e647ce4cfe72fa7eefa87096687c1fff5c6b241346eb79f7 from a downloaded archive, and its dependencies come from registry.npmjs.org."
       },
       "approvedUpstream": "https://github.com/amelie-pierce/figma-cli",
       "license": {
