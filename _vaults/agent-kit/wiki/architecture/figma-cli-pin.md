@@ -10,12 +10,12 @@ The kit installs figma-cli at one commit of `amelie-pierce/figma-cli`, and that 
 
 | Place | What it holds |
 | --- | --- |
-| manifests/npm-figma/package.json:6 | the dependency URL, a codeload archive of the commit |
-| manifests/npm-figma/package-lock.json:11, 16-17 | the same URL as `resolved`, plus the archive `integrity` (sha512 of the downloaded archive); recompute it for every new commit |
-| manifests/claude-plugins.json:32 | the `amelie-pierce` marketplace `commit`, the Claude plugin that ships the same skills |
-| manifests/pilot-skeleton.json:1221, 1223 | the `figma-cli` `version.value` and the reason text, which also names the archive SHA-256 |
-| README.md:215 | the marketplace pin table row |
-| test/kit.test.mjs:378, 1252; test/extras.test.mjs:424 | tests that assert the pin, the lock URL and the marketplace commit |
+| manifests/npm-figma/package.json | the dependency URL, a codeload archive of the commit |
+| manifests/npm-figma/package-lock.json | the same URL as `resolved`, plus the archive `integrity` (sha512 of the downloaded archive); recompute it for every new commit |
+| manifests/claude-plugins.json | the `amelie-pierce` marketplace `commit`, the Claude plugin that ships the same skills |
+| manifests/pilot-skeleton.json | the `figma-cli` `version.value` and the reason text, which also names the archive SHA-256 |
+| README.md | the marketplace pin table row |
+| test/kit.test.mjs; test/extras.test.mjs | tests that assert the pin, the lock URL and the marketplace commit |
 
 The npm lock and the Claude plugin marketplace pin move together: the CLI installed from `manifests/npm-figma` and the plugin from `manifests/claude-plugins.json` are two copies of the same repository, and a teammate with Claude would otherwise get skills from one commit and a CLI from another. A pin move is a new release label (`manifests/pilot-skeleton.json:3`) with an upgrade-fixture test in test/lifecycle.test.mjs.
 
