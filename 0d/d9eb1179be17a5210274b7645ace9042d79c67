@@ -1,0 +1,19 @@
+docs/user-guide.md
+  s_606ca195a1b326::t_59eb5e8b5c6cf3 679,2143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0dd9eb1179be17a5210274b7645ace9042d79c67",
+  "prompts": {},
+  "sessions": {
+    "s_606ca195a1b326": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c90-2c9e-7301-afbb-b2c76fea971d",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
