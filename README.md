@@ -221,7 +221,7 @@ When you choose Claude, the kit installs the owner's Claude Code plugins with yo
 | --- | --- | --- | --- |
 | `codex@openai-codex` | openai/codex-plugin-cc `db52e28f` | Apache-2.0 | its SessionEnd timeout goes from 5 to 3 seconds, only while `hooks/hooks.json` matches the pinned file |
 | `cc-gemini-plugin` | thepushkarp/cc-gemini-plugin `dd745eab` | MIT, stated in its README (no LICENSE file) | |
-| `figma-cli@amelie-pierce` (Claude marketplace pin, with Figma) | amelie-pierce/figma-cli `ee86298` | MIT | |
+| `figma-cli@amelie-pierce` (Claude marketplace pin, with Figma) | amelie-pierce/figma-cli `ddcf230` | MIT | |
 | From `claude-plugins-official` at `41f619d6` (Apache-2.0): `code-review`, `code-simplifier`, `commit-commands`, `frontend-design`, `security-guidance`, `skill-creator`, `typescript-lsp`, `rust-analyzer-lsp` | that marketplace | Apache-2.0 | |
 | `atlassian` | atlassian/atlassian-mcp-server `b74220d4`, via the official marketplace | Apache-2.0 | Atlassian-hosted MCP; sign in yourself |
 | `chrome-devtools-mcp` | ChromeDevTools/chrome-devtools-mcp `a878bcad` | Apache-2.0 | `npx chrome-devtools-mcp@1.11.0`, pinned upstream (registry integrity `sha512-CytJ/5tn…` recorded) |
@@ -469,7 +469,7 @@ In the manifest, `verified` means the artifact's identity and integrity were che
 
 ### Release changes (`pilot-29` -> `pilot-30`)
 
-- **Figma CLI.** The CLI and Claude marketplace move from `c02ae6d` to `ee86298` (2.2.5-make.4). Figma Desktop renamed the marker of the Make Files workspace, which made every figma-cli Make command fail on current Figma; the CLI now finds the workspace from the visible Files pane and its Editor views navigation. The change touches only that lookup: flags, skill folders, dependencies and the node engine are the same, and the npm archive integrity is updated.
+- **Figma CLI.** The CLI and Claude marketplace move from `c02ae6d` to `ddcf230` (2.2.5-make.5). Figma Desktop renamed the marker of the Make Files workspace, which made every figma-cli Make command fail on current Figma; the CLI now finds the workspace from the visible Files pane and its Editor views navigation. Later fixes in the same release line adjust Make file-tree and durable-save handling in the CLI source: flags, skill folders, dependencies and the node engine are the same, and the npm archive integrity is updated.
 - **Unchanged.** Firstmate, Treehouse, the axi tools, the Codex CLI and every other pin stay as they were.
 - **Upgrade.** Review the plan showing `Release: pilot-29 -> pilot-30` and, when Figma was selected, the figma-cli pin change. Firstmate and all other pins stay the same; no `/updatefirstmate` is needed for this move. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
