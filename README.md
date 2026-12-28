@@ -469,7 +469,7 @@ In the manifest, `verified` means the artifact's identity and integrity were che
 
 ### Release changes (`pilot-30` -> `pilot-31`)
 
-- **Figma CLI.** The CLI and Claude marketplace move from `ddcf230` to `059ee15` (2.2.5-make.6). New saves and deploys try to add the Make chat entry that keeps comments on. Output reports its state, which can be `missing` or `unknown`; an unsupported Make build skips the entry but keeps the save. Check with `figma-cli make comments status --file <key>`. A first Make save and `make mode` also no longer fail when only a changed file's mode was read wrongly. The skill folders, dependencies and the node engine are the same, and the npm archive integrity is updated.
+- **Figma CLI.** The CLI and Claude marketplace move from `ddcf230` to `059ee15` (2.2.5-make.6). Saves and deploys now attempt to restore the Make chat entry for comments; see the [status and repair guidance](docs/user-guide.md#a78-upgrade-your-prototype-to-the-latest-atomicaui). A first Make save and `make mode` also no longer fail when only a changed file's mode was read wrongly. The skill folders, dependencies and the node engine are the same, and the npm archive integrity is updated.
 - **Unchanged.** Firstmate, Treehouse, the axi tools, the Codex CLI and every other pin stay as they were.
 - **Upgrade.** Review the plan showing `Release: pilot-30 -> pilot-31` and, when Figma was selected, the figma-cli pin change. Firstmate and all other pins stay the same; no `/updatefirstmate` is needed for this move. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 
