@@ -1,7 +1,7 @@
 ---
 title: figma-cli pin locations
 description: Every place the kit pins a figma-cli commit, and why the npm lock and the plugin marketplace pin move together
-date: 2026-11-10
+date: 2026-12-28
 ---
 
 # figma-cli pin locations
@@ -14,8 +14,10 @@ The kit installs figma-cli at one commit of `amelie-pierce/figma-cli`, and that 
 | manifests/npm-figma/package-lock.json | the same URL as `resolved`, plus the archive `integrity` (sha512 of the downloaded archive); recompute it for every new commit |
 | manifests/claude-plugins.json | the `amelie-pierce` marketplace `commit`, the Claude plugin that ships the same skills |
 | manifests/pilot-skeleton.json | the `figma-cli` `version.value` and the reason text, which also names the archive SHA-256 |
-| README.md | the marketplace pin table row |
-| test/kit.test.mjs; test/extras.test.mjs | tests that assert the pin, the lock URL and the marketplace commit |
+| README.md | the marketplace pin table row, and the "Release changes" section for the new label |
+| docs/features.md | the Figma CLI row (version label and short commit) and the release label line |
+| docs/user-guide.md | the release table row and the "Moving from" upgrade notes (short commit), for macOS and WSL2 |
+| test/kit.test.mjs; test/extras.test.mjs | tests that assert the pin, the lock URL, the version and the marketplace commit |
 
 The npm lock and the Claude plugin marketplace pin move together: the CLI installed from `manifests/npm-figma` and the plugin from `manifests/claude-plugins.json` are two copies of the same repository, and a teammate with Claude would otherwise get skills from one commit and a CLI from another. A pin move is a new release label (`manifests/pilot-skeleton.json:3`) with an upgrade-fixture test in test/lifecycle.test.mjs.
 
