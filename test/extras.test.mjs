@@ -422,7 +422,7 @@ test('the owner\'s Claude plugins are installed by pinned marketplace commit wit
   const calls = [];
   const run = args => { calls.push(args.join(' ')); return { status: 0, stdout: `${JSON.stringify({ outcome: 'ok', message: 'Successfully done' })}\n` }; };
   const table = pluginTable();
-  assert.equal(table.marketplaces.find(m => m.name === 'amelie-pierce').commit, '059ee1507b9dc951cd5e67ef0f1212cfc4c1e429');
+  assert.equal(table.marketplaces.find(m => m.name === 'amelie-pierce').commit, '1d5861882bbc56fbb4d5f56b93298d23255c416b');
   const result = await placeClaudePlugins({ harness: 'claude', figma: false }, { claude: '/bin/claude', env: f.env, home: f.home, run });
   assert.ok(calls.includes('plugin marketplace add openai/codex-plugin-cc#db52e28f4d9ded852ab3942cea316258ae4ef346 --scope user --json'));
   assert.ok(calls.includes(`plugin marketplace add anthropics/claude-plugins-official#${table.marketplaces.find(m => m.name === 'claude-plugins-official').commit} --scope user --json`));
