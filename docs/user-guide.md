@@ -676,6 +676,12 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - If you skipped question 5b, change `<release>` in your PATH line (A2.7) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (A6.1).
 
+**Updating to `pilot-32`**, when you are asked to: open your assistant in a Terminal window outside Herdr and paste this prompt.
+
+```text
+Upgrade my Agent Kit to pilot-32. I have been asked to do this. Use only the kit's own upgrade, run from my installed kit copy under ~/Agentic/.tools/kit/; do not install or update figma-cli any other way. First run the upgrade without --yes, show me the plan and wait for my yes before you apply it. If it refuses because something is still running, or asks for /updatefirstmate, tell me what I need to do and wait. Afterwards run doctor from the new kit copy and tell me the result.
+```
+
 **Moving from `pilot-31` to `pilot-32`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-31 -> pilot-32` and, if Figma was selected, a figma-cli line (`059ee15` -> `1d58618`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
 
 **Moving from `pilot-30` to `pilot-32`**, when you are asked to: run the reviewed upgrade plan. It shows `Release: pilot-30 -> pilot-32` and, if Figma was selected, a figma-cli line (`ddcf230` -> `1d58618`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
@@ -2148,6 +2154,12 @@ Like repair, upgrade refuses while Herdr, the no-mistakes daemon or the tower is
 - Set `AK` to the new kit copy (B6).
 - If you skipped question 5b, change `<release>` in your Ubuntu PATH line (B2.11) to the new release name from the plan's `Release: <old> -> <new>` line. An unchanged kit-owned block is refreshed for you. The old release folder stays in place, so an old PATH still runs the old tools and doctor reports `FAIL <tool>-path`.
 - Run doctor (B6.1).
+
+**Updating to `pilot-32`**, when you are asked to: open your assistant in an Ubuntu window outside Herdr and paste this prompt.
+
+```text
+Upgrade my Agent Kit to pilot-32. I have been asked to do this. Use only the kit's own upgrade, run from my installed kit copy under ~/Agentic/.tools/kit/ inside Ubuntu; do not install or update figma-cli any other way. First run the upgrade without --yes, show me the plan and wait for my yes before you apply it. If it refuses because something is still running, or asks for /updatefirstmate, tell me what I need to do and wait. Afterwards run doctor from the new kit copy and tell me the result.
+```
 
 **Moving from `pilot-31` to `pilot-32`**, when you are asked to: run the reviewed upgrade plan inside Ubuntu. It shows `Release: pilot-31 -> pilot-32` and, if Figma was selected, a figma-cli line (`059ee15` -> `1d58618`). Firstmate and all other pins stay, so this move does not need `/updatefirstmate`. Earlier release notes below still apply when upgrading from those versions.
 
