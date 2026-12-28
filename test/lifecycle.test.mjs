@@ -825,7 +825,7 @@ test('pilot-30 to pilot-31 upgrade plans the Figma CLI pin without changing the 
   const text = formatLifecycle(plan);
   assert.match(text, /\nRelease: pilot-30 -> pilot-31\n/);
   // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
-  assert.match(text, /\n- figma-cli: ddcf23013f3c35cc23c527d4ac4c8d23e8fceada -> MAKE6_COMMIT; stage and verify\n/);
+  assert.match(text, /\n- figma-cli: ddcf23013f3c35cc23c527d4ac4c8d23e8fceada -> 059ee1507b9dc951cd5e67ef0f1212cfc4c1e429; stage and verify\n/);
   assert.equal(plan.firstmatePinChange, false);
   assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);

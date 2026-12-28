@@ -1284,9 +1284,9 @@
       "classification": "per-user-login",
       "version": {
         "kind": "git-commit",
-        "value": "MAKE6_COMMIT",
+        "value": "059ee1507b9dc951cd5e67ef0f1212cfc4c1e429",
         "status": "verified",
-        "reason": "amelie-pierce/figma-cli 2.2.5-make.6 at commit MAKE6_COMMIT; the codeload archive is integrity-pinned in manifests/npm-figma/package-lock.json, SHA-256 MAKE6_COMMIT from a downloaded archive, and its dependencies come from registry.npmjs.org."
+        "reason": "amelie-pierce/figma-cli 2.2.5-make.6 at commit 059ee15; the codeload archive is integrity-pinned in manifests/npm-figma/package-lock.json, SHA-256 eaacd89fcb324132a52be4f24a9cc63fc9c203475ecfe7d4f2363c1527f98dc8 from a downloaded archive, and its dependencies come from registry.npmjs.org."
       },
       "approvedUpstream": "https://github.com/amelie-pierce/figma-cli",
       "license": {
