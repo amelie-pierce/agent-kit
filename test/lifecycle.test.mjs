@@ -801,6 +801,36 @@ test('pilot-29 to pilot-30 upgrade plans the Figma CLI pin without changing the 
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before);
 });
 
+test('pilot-30 to pilot-31 upgrade plans the Figma CLI pin without changing the receipt', { skip: process.platform === 'win32' }, async t => {
+  const f = fixture(t);
+  const receipt = JSON.parse(readFileSync(f.receiptPath, 'utf8'));
+  receipt.release = 'pilot-30';
+  receipt.setup.answers.figma = true;
+  const figmaPath = join(f.root, 'releases', 'old-release', 'npm-figma', 'node_modules', '.bin');
+  mkdirSync(figmaPath, { recursive: true });
+  writeFileSync(join(figmaPath, 'figma-cli'), 'fixture');
+  receipt.phases['npm-figma'] = { state: 'complete', version: '0.1.0', path: 'releases/old-release/npm-figma', ownedSha256: sha(`node_modules/.bin/figma-cli\0${sha('fixture')}`),
+    packages: { '@amelie-pierce/figma-cli': 'https://codeload.github.com/amelie-pierce/figma-cli/tar.gz/ddcf23013f3c35cc23c527d4ac4c8d23e8fceada' } };
+  writeFileSync(f.receiptPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+  const before = readFileSync(f.receiptPath, 'utf8');
+  const fetchKit = async (commit, env, destination) => {
+    await stagedKit(commit, env, destination);
+    const target = structuredClone(f.manifest);
+    target.release = 'pilot-31';
+    target.tools.push(structuredClone(bundled.tools.find(x => x.id === 'figma-cli')));
+    writeFileSync(join(destination, 'manifests', 'pilot-skeleton.json'), `${JSON.stringify(target)}\n`);
+  };
+  const plan = await planUpgrade({ ...f.options, resolveCommit: () => '8'.repeat(40), fetchKit });
+  t.after(() => rmSync(plan.stage, { recursive: true, force: true }));
+  const text = formatLifecycle(plan);
+  assert.match(text, /\nRelease: pilot-30 -> pilot-31\n/);
+  // The receipt records figma-cli as the installer writes it (scoped package, codeload URL); the plan shows that commit.
+  assert.match(text, /\n- figma-cli: ddcf23013f3c35cc23c527d4ac4c8d23e8fceada -> MAKE6_COMMIT; stage and verify\n/);
+  assert.equal(plan.firstmatePinChange, false);
+  assert.deepEqual(plan.changes.filter(x => x.from.version !== x.to.version).map(x => x.id), ['figma-cli']);
+  assert.equal(readFileSync(f.receiptPath, 'utf8'), before);
+});
+
 test('pilot-12 upgrade and guarded rollback restore Firstmate and kit-owned Figma marketplace', { skip: process.platform === 'win32' }, async t => {
   const f = fixture(t), market = pluginTable().marketplaces.find(m => m.name === 'amelie-pierce');
   const oldPin = 'cf6883a0084f4888f43e3dfcd5ce76c5f8a2a942', oldCommit = '9'.repeat(40), newCommit = '8'.repeat(40);
