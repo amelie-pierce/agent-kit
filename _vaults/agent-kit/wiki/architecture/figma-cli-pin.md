@@ -13,7 +13,7 @@ The kit installs figma-cli at one commit of `amelie-pierce/figma-cli`, and that 
 | manifests/npm-figma/package.json | the dependency URL, a codeload archive of the commit |
 | manifests/npm-figma/package-lock.json | the same URL as `resolved`, plus the archive `integrity` (sha512 of the downloaded archive); recompute it for every new commit |
 | manifests/claude-plugins.json | the `amelie-pierce` marketplace `commit`, the Claude plugin that ships the same skills |
-| manifests/pilot-skeleton.json | the `figma-cli` `version.value` and the reason text, which also names the archive SHA-256 |
+| manifests/pilot-skeleton.json | the `figma-cli` `version.value` and the reason text, which also names the archive SHA-256 (of the commit archive; the tag archive hashes differently because its top folder is named after the tag) |
 | README.md | the marketplace pin table row, and the "Release changes" section for the new label |
 | docs/features.md | the Figma CLI row (version label and short commit) and the release label line |
 | docs/user-guide.md | the release table row and the "Moving from" upgrade notes (short commit), for macOS and WSL2 |
