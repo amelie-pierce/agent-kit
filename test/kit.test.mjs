@@ -37,7 +37,7 @@ function tempFixture(t) {
 
 test('bundled manifest keeps verified source commits and macOS/Linux digests', () => {
   validateManifest(manifest);
-  assert.equal(manifest.release, 'pilot-32');
+  assert.equal(manifest.release, 'pilot-33');
   const npmPins = { 'gh-axi': '0.1.53', 'chrome-devtools-axi': '0.1.46', 'lavish-axi': '0.1.100', 'quota-axi': '0.1.74' };
   const npmLock = JSON.parse(readFileSync(join(root, 'manifests/npm/package-lock.json')));
   for (const [id, version] of Object.entries(npmPins)) {
@@ -48,9 +48,9 @@ test('bundled manifest keeps verified source commits and macOS/Linux digests', (
   assert.equal(manifest.tools.find(x => x.id === 'codex').version.value, '0.177.4');
   assert.equal(JSON.parse(readFileSync(join(root, 'manifests/npm-codex/package-lock.json'))).packages['node_modules/@openai/codex'].version, '0.177.4');
   const firstmate = manifest.tools.find(x => x.id === 'firstmate');
-  assert.equal(firstmate.version.value, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
+  assert.equal(firstmate.version.value, '74fbbb26203cad09da519e56682d2cdd15e61114');
   assert.equal(firstmate.approvedUpstream, 'https://github.com/pikenguyen227/firstmate');
-  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, 'b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5');
+  assert.equal(firstmate.artifacts['darwin-arm64'].sha256, '845818ce1ecf1fda78f37b465ca85189f80c4b383ddaf358f7290e83c835c7c8');
   const treehouse = manifest.tools.find(x => x.id === 'treehouse');
   assert.equal(treehouse.version.value, '3.1.8');
   assert.deepEqual(Object.fromEntries(['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64'].map(target => [target, treehouse.artifacts[target].sha256])), {
