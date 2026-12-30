@@ -350,11 +350,16 @@ test('pilot-27 to pilot-28 plan shows the Firstmate and Treehouse pins and is re
   const treehouse = structuredClone(bundled.tools.find(x => x.id === 'treehouse'));
   const manifest = { ...f.manifest, release: 'pilot-28', tools: [next, treehouse, ...f.manifest.tools.filter(x => x.id === 'herdr')] };
   next.version.value = 'd1212d4764ccf41ca17b5f650c1ff1c810260340';
+  for (const artifact of Object.values(next.artifacts)) {
+    if (!artifact.url) continue;
+    artifact.url = 'https://codeload.github.com/pikenguyen227/firstmate/tar.gz/d1212d4764ccf41ca17b5f650c1ff1c810260340';
+    artifact.sha256 = 'b89f89382da0fedadbf5347f837bef5e4748783545617098538930d8f8943be5';
+  }
   const before = readFileSync(f.receiptPath, 'utf8');
   const plan = planUpdate(manifest, f.options);
   assert.equal(plan.fromRelease, 'pilot-27');
   assert.equal(plan.toRelease, 'pilot-28');
-  assert.equal(plan.changes.find(x => x.id === 'firstmate').to.version, next.version.value);
+  assert.equal(plan.changes.find(x => x.id === 'firstmate').to.version, 'd1212d4764ccf41ca17b5f650c1ff1c810260340');
   assert.equal(plan.changes.find(x => x.id === 'treehouse').from.version, '3.0.1');
   assert.equal(plan.changes.find(x => x.id === 'treehouse').to.version, '3.1.8');
   assert.equal(readFileSync(f.receiptPath, 'utf8'), before, 'planning changes nothing');
