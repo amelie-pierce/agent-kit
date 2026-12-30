@@ -467,6 +467,12 @@ Afterwards, open Windows Terminal with your distribution's profile and run Herdr
 
 In the manifest, `verified` means the artifact's identity and integrity were checked against the approved upstream: a source commit, a published SHA-256 digest, or registry integrity in a committed npm lock. It does not mean owner approval, and no pin field claims it. The owner approves a release by merging the PR that changes the manifest. `install` installs only `verified` pins. Unverified pins are reported and skipped. Person-installed `kind: "prerequisite"` entries have a minimum version and vendor install link instead of a kit pin or artifact; `install` and `update` never stage them. `check`, `plan` and `doctor` test their `--version` on PATH. Version probes use disposable HOME state, because figma-cli can initialize its own settings even for `--version` and Codex can leave `~/.codex/tmp` behind when the probe times out; figma-cli is now detected by presence only.
 
+### Release changes (`pilot-32` -> `pilot-33`)
+
+- **Firstmate.** The pin advances from `d1212d47` to `74fbbb26` with one change, [PR 58](https://github.com/pikenguyen227/firstmate/pull/58): an idle home starts 17 programs per 15 seconds instead of 184. The supervision host now waits on a pipe for its watcher arm to exit instead of probing it twice a second, and the watcher skips work that has nothing to do, including the inactive-outcome scan in a home that records no task until that scan's own cadence is due. The new source archive digest is in `manifests/pilot-skeleton.json`.
+- **Unchanged.** Treehouse 3.1.8 and every other pin and minimum stay as they were.
+- **Upgrade.** The Firstmate pin changes, so run `/updatefirstmate` in your Firstmate home first, then rerun upgrade. The plan shows `Release: pilot-32 -> pilot-33` and a Firstmate pin line asking for it. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
+
 ### Release changes (`pilot-31` -> `pilot-32`)
 
 - **Figma CLI.** The CLI and Claude marketplace move from `059ee15` to `1d58618` (2.2.5-make.7); make.7 brings back commenting in Make files. The skill folders, dependencies and the node engine are the same, and the npm archive integrity is updated.

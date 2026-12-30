@@ -46,3 +46,7 @@ Use this when a release moves the Firstmate pin by many commits (`pilot-24` move
 
 - `pilot-29` moves only the npm pins (gh-axi 0.1.53, chrome-devtools-axi 0.1.46, lavish-axi 0.1.100, quota-axi 0.1.74, Codex 0.177.4); Firstmate stays `d1212d47`. lavish-axi 0.1.100 now meets the optional 0.1.80 floor noted above, and the Codex pin is well above the 0.163.0 stop-park floor.
 - What the kit relies on in these packages: the `.bin` names, the published `skills/<name>` folders listed in `src/install/hooks.mjs`, the node engines against `nodeMinimum`, and for Codex the launch flags in `templates/shortcuts/codex_launch.py`. None changed across the ranges; Codex 0.175.0 removed `codex cloud`/`codex apply` and deprecated `-c`/`--config`, neither used by the kit.
+
+## pilot-33 findings (2026-12-30)
+
+- `d1212d47` -> `74fbbb26` is one commit that cuts idle supervision program starts (`bin/fm-supervision-host.sh`, `bin/fm-watch.sh`, `bin/fm-watch-arm.sh`, `bin/fm-wake-lib.sh`, a comment in `bin/fm-inactive-reconcile.sh`, docs and tests). None of these is in the touchpoint table. `bin/fm-bootstrap.sh`, `bin/fm-install-treehouse.sh`, `.claude`, `.codex`, `.opencode` and `AGENTS.md` are unchanged, so no floor and no other pin moved.
