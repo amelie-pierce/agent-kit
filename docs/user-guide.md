@@ -30,7 +30,7 @@ This guide describes the `pilot-33` kit. `pilot-32` is the previous version. Rel
 | `pilot-30` | Re-pins Figma CLI from `c02ae6d` to `ddcf230` (current Figma Desktop renamed the Make Files workspace marker); all other pins stay. |
 | `pilot-31` | Re-pins Figma CLI from `ddcf230` to `059ee15`; saves and deploys now attempt to restore the Make chat entry for comments (see A7.8 or B7.8). All other pins stay. |
 | `pilot-32` | Re-pins Figma CLI from `059ee15` to `1d58618`; make.7 brings back commenting in Make files. All other pins stay. |
-| `pilot-33` | Re-pins Firstmate from `d1212d47` to `74fbbb26` (an idle home starts far fewer programs while it waits). Every other pin stays. An upgrade asks you to run `/updatefirstmate` first. |
+| `pilot-33` | See the [release changes](../README.md#pins-and-approval) and the upgrade instructions in A6.3 or B6.3. |
 
 **Branch-rule finder limits.** It may miss `feature/*` globs and tables headed `Naming convention`. It may over-count a sentence that mixes branch advice with a path, or file-name tables under a `Branching` heading. If this happens, record the project's branch pattern.
 
