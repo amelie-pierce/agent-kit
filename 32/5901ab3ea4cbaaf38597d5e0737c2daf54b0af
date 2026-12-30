@@ -1,0 +1,21 @@
+test/lifecycle.test.mjs
+  s_6a9fcc73b14a12::t_22251da01d742b 783,789,792
+test/doctor-update.test.mjs
+  s_6a9fcc73b14a12::t_22251da01d742b 353-357,362
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "325901ab3ea4cbaaf38597d5e0737c2daf54b0af",
+  "prompts": {},
+  "sessions": {
+    "s_6a9fcc73b14a12": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c530-cd78-73f0-8f52-f52675d12eae",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
