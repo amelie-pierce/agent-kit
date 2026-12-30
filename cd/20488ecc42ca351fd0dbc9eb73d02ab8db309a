@@ -1,0 +1,21 @@
+_vaults/agent-kit/wiki/architecture/index.md
+  s_5c13ef4cdcde39::t_120c80c9d37b91 26
+docs/user-guide.md
+  s_5c13ef4cdcde39::t_120c80c9d37b91 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd20488ecc42ca351fd0dbc9eb73d02ab8db309a",
+  "prompts": {},
+  "sessions": {
+    "s_5c13ef4cdcde39": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c537-1c8e-72e0-a4b6-8b650b2df03d",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Pike Nguyen <pikenguyen227@gmail.com>"
+    }
+  }
+}
