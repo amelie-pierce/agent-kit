@@ -6,7 +6,7 @@ Agent Kit is a per-person setup for Firstmate, Herdr, the custom Zoe fleet tower
 
 ## Install
 
-Each person signs in to GitHub with their own account first. The kit repository is private, so the installer is fetched through your own `gh` login, never with an anonymous download.
+The kit repository is public. Each person still signs in to GitHub with their own account first: the installer requires `gh` authentication and uses it to fetch the reviewed kit.
 
 macOS and Linux (and Linux inside WSL2):
 
@@ -445,7 +445,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\windows\agent-kit.ps
 
 `plan` lists the `linux-<arch>` artifacts and Linux-side paths that will be used inside WSL. Global hook and skill changes are previewed by the Linux installer inside WSL before it applies them.
 
-**Handoff.** On Windows, `--install-root` and `--firstmate-home` are Linux paths inside WSL: absolute, or starting with `~/`, using letters, digits, `.`, `_`, `-` and `/`. Windows paths and `/mnt/...` drive mounts are refused so Windows and Linux files and credential stores stay separate. Quote `~` paths in PowerShell. When WSL2 and a distribution are ready, `install` prints one `wsl.exe -d <distro> --exec bash -l -c '...'` command; `install --handoff` runs it. The command fetches this checkout's exact commit of `github.com/amelie-pierce/agent-kit` into `<install-root>/kit/<commit>` inside WSL, checks that commit, and runs the Linux `install` with your harness and Figma choice. The handoff therefore needs a clean git checkout on Windows. Inside WSL, install git and Node.js 24.15.0 or newer so `node` is on PATH for login shells, and sign in to GitHub yourself so git can fetch the private repository. Logins happen inside WSL, or in the Windows browser when a vendor's sign-in flow opens it.
+**Handoff.** On Windows, `--install-root` and `--firstmate-home` are Linux paths inside WSL: absolute, or starting with `~/`, using letters, digits, `.`, `_`, `-` and `/`. Windows paths and `/mnt/...` drive mounts are refused so Windows and Linux files and credential stores stay separate. Quote `~` paths in PowerShell. When WSL2 and a distribution are ready, `install` prints one `wsl.exe -d <distro> --exec bash -l -c '...'` command; `install --handoff` runs it. The command fetches this checkout's exact commit of `github.com/amelie-pierce/agent-kit` into `<install-root>/kit/<commit>` inside WSL, checks that commit, and runs the Linux `install` with your harness and Figma choice. The handoff therefore needs a clean git checkout on Windows. Inside WSL, install git and Node.js 24.15.0 or newer so `node` is on PATH for login shells, and sign in to GitHub yourself because the Linux installer requires `gh` authentication. The repository is public. Logins happen inside WSL, or in the Windows browser when a vendor's sign-in flow opens it.
 
 Afterwards, open Windows Terminal with your distribution's profile and run Herdr, the tower and the agent CLIs in that WSL shell. chrome-devtools-axi and Lavish open the browser on the Windows side.
 
@@ -457,7 +457,7 @@ Afterwards, open Windows Terminal with your distribution's profile and run Herdr
 - `install` refusing `--install-root /mnt/c/kit` and `C:\kit`, so Windows and Linux files stay separate;
 - on a real Windows PC with WSL2, a repeated-slash `/mnt` install root such as `//mnt/c/kit` being refused, with nothing written to C:;
 - the preflight under Windows PowerShell 5.1 and pwsh leaving your user profile folder unchanged (CI checks this on the `windows-latest` runner only);
-- `install --handoff` end to end on a real WSL2 distribution: argument passing through `wsl.exe --exec`, fetching the pinned kit commit of the private repository inside WSL, and the Linux install;
+- `install --handoff` end to end on a real WSL2 distribution: argument passing through `wsl.exe --exec`, fetching the pinned kit commit of the public repository inside WSL, and the Linux install;
 - `install.ps1` end to end on a real PC: the `gh` and `git` fetch on Windows, the `setup --handoff` into `install.sh` inside WSL, questions answered over `wsl.exe --exec`, and flag values with spaces;
 - the Windows browser opened from WSL by chrome-devtools-axi, Lavish and vendor sign-in flows;
 - the WSL2 tower release installing from its real assets, launcher `doctor`, and `open` from a Herdr pane under Windows Terminal in the WSL shell (x64 and Arm64 both not hands-on confirmed until the first teammates report);
@@ -494,7 +494,7 @@ In the manifest, `verified` means the artifact's identity and integrity were che
 ### Release changes (`pilot-28` -> `pilot-29`)
 
 - **axi tools.** gh-axi moves from 0.1.35 to 0.1.53, chrome-devtools-axi from 0.1.35 to 0.1.46, lavish-axi from 0.1.78 to 0.1.100 and quota-axi from 0.1.53 to 0.1.74, with their npm lock. The only transitive change is quota-axi's `undici`, 6.28.0 to 6.29.2 (security advisories). Their release notes (GitHub releases for each range) add commands and flags only; the binary names, the published skill folders the kit links (`gh-axi`, `chrome-devtools-axi`, `lavish`, `quota-axi`), the session-hook behaviour and the node engines (20, 20, 22 and 22.19) are the same as before, so nothing in the kit's install, hooks or doctor changes.
-- **Codex CLI.** The `@openai/codex` pin and its lock move from 0.167.0 to 0.177.4, with every platform package. From 0.175.0, `codex cloud` and `codex apply` are removed (use `codex exec --cloud`) and `-c`/`--config` is deprecated and limited to legacy keys. The kit uses neither: its full-access launcher only passes `--sandbox`, `--ask-for-approval`, `--enable hooks`, `--dangerously-bypass-hook-trust` and the bypass flags, all still present in 0.177.4. The Codex rows of the shortcut tables were last checked against 0.164.0 and are not re-checked in this release.
+- **Codex CLI.** The `@openai/codex` pin and its lock move from 0.167.0 to 0.177.4, with every platform package. From 0.175.0, `codex cloud` and `codex apply` are removed (use `codex exec --cloud`) and `-c`/`--config` is deprecated and limited to legacy keys. The kit uses neither: its full-access launcher only passes `--sandbox`, `--ask-for-approval`, `--enable hooks`, `--dangerously-bypass-hook-trust` and the bypass flags, all still present in 0.177.4. At that release, the Codex rows of the shortcut tables had last been checked against 0.164.0.
 - **Unchanged.** Firstmate `d1212d47`, Treehouse 3.1.8, tasks-axi, Herdr, no-mistakes, the Zoe pins, OpenCode, figma-cli and the Claude Code floor stay as they were.
 - **Upgrade.** The plan shows `Release: pilot-28 -> pilot-29` and the tool lines above. The Firstmate pin does not change, so no `/updatefirstmate` is needed for this move. Earlier releases also bring intervening changes; see the [macOS](docs/user-guide.md#a63-upgrade-update) and [WSL2 Ubuntu](docs/user-guide.md#b63-upgrade-update) instructions.
 

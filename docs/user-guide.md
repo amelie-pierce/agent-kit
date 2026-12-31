@@ -136,7 +136,7 @@ The kit installs the Codex CLI itself (version 0.177.4), so you do not install C
 
 You also need:
 
-- **Access to the kit's GitHub repository.** It is private. Ask for access before you start.
+- **Access to the kit's GitHub repository.** It is public. The installer still requires your GitHub CLI sign-in.
 - **About 15–30 minutes**, most of it downloads.
 - **Optional:** your own `TYPESAFE_API_KEY` from <https://console.typesafe.ai/keys>, if you want Jev routing (A6.5). You can also add it later.
 
@@ -1199,7 +1199,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## A8. Shortcuts and commands
 
-The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. Anything that could not be checked that way says **not verified**.
+The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows were checked against the pinned Codex CLI 0.177.4 source; unchecked details are marked below. Anything that could not be checked that way says **not verified**.
 
 ### A8.1 Herdr (the terminal workspace)
 
@@ -1279,10 +1279,10 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 
 | Keys or command | What it does |
 | --- | --- |
-| `$name` | Call a skill by name, for example Firstmate's `$bearings` |
+| `$name` | Call a skill by name, for example Firstmate's `$bearings` (not verified for 0.177.4) |
 | `Esc` | Interrupt the running turn |
-| `Esc` `Esc` | Edit your previous message |
-| `Ctrl+C` | Interrupt or close a view; press twice to quit (`Ctrl+D` also quits) |
+| `Esc` `Esc` | Edit your previous message (not verified for 0.177.4) |
+| `Ctrl+C` | Interrupt or close a view; press twice to quit (`Ctrl+D` also quits) (not verified for 0.177.4) |
 | `Enter` / `Tab` | Send / queue the message while Codex is busy |
 | `Shift+Enter`, `Alt+Enter` or `Ctrl+J` | New line without sending |
 | `Ctrl+R` | Search earlier prompts |
@@ -1291,10 +1291,10 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 | `/quit` or `/exit` | Quit Codex |
 | `/status`, `/model` | Session settings and token use; choose model and effort |
 | `/compact` | Shrink the conversation to free up context |
-| `/hooks` | Review the kit's hooks (asked the first time) |
+| `/hooks` | View and manage lifecycle hooks; whether review is requested the first time is not verified |
 | `/resume`, `/diff`, `/review` | Reopen a saved conversation; show changes; review changes |
 
-The Codex rows come from the Codex 0.164.0 source, and have not been re-checked against the 0.177.4 the kit now installs, because its online docs moved to a site that could not be checked.
+Codex key bindings can be customized. The default bindings and commands above were checked against the Codex 0.177.4 source, except where marked not verified.
 
 ### A8.5 Firstmate
 
@@ -1538,7 +1538,7 @@ The kit installs the Codex CLI itself (version 0.177.4), inside Ubuntu, so you d
 
 You also need:
 
-- **Access to the kit's GitHub repository.** It is private. Ask for access before you start.
+- **Access to the kit's GitHub repository.** It is public. The installer still requires your GitHub CLI sign-in.
 - **About 15–30 minutes**, most of it downloads, plus a restart if you set up WSL2 for the first time.
 - **Optional:** your own `TYPESAFE_API_KEY` from <https://console.typesafe.ai/keys>, if you want Jev routing (B6.5). You can also add it later.
 
@@ -2684,7 +2684,7 @@ A prototype that is a single Make file with no GitHub repository upgrades with `
 
 ## B8. Shortcuts and commands
 
-The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. Anything that could not be checked that way says **not verified**.
+The shortcuts here come from the help or documentation of the pinned Herdr, Firstmate and tower versions, from the kit's own code for kit-managed keys, or from the official Claude Code and Microsoft documentation. The Codex rows were checked against the pinned Codex CLI 0.177.4 source; unchecked details are marked below. Anything that could not be checked that way says **not verified**.
 
 ### B8.1 Herdr (the terminal workspace)
 
@@ -2765,10 +2765,10 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 
 | Keys or command | What it does |
 | --- | --- |
-| `$name` | Call a skill by name, for example Firstmate's `$bearings` |
+| `$name` | Call a skill by name, for example Firstmate's `$bearings` (not verified for 0.177.4) |
 | `Esc` | Interrupt the running turn |
-| `Esc` `Esc` | Edit your previous message |
-| `Ctrl+C` | Interrupt or close a view; press twice to quit (`Ctrl+D` also quits) |
+| `Esc` `Esc` | Edit your previous message (not verified for 0.177.4) |
+| `Ctrl+C` | Interrupt or close a view; press twice to quit (`Ctrl+D` also quits) (not verified for 0.177.4) |
 | `Enter` / `Tab` | Send / queue the message while Codex is busy |
 | `Shift+Enter`, `Alt+Enter` or `Ctrl+J` | New line without sending |
 | `Ctrl+R` | Search earlier prompts |
@@ -2777,10 +2777,10 @@ Inside Herdr, `Ctrl+B` is Herdr's prefix key, so Claude Code's own `Ctrl+B` (sen
 | `/quit` or `/exit` | Quit Codex |
 | `/status`, `/model` | Session settings and token use; choose model and effort |
 | `/compact` | Shrink the conversation to free up context |
-| `/hooks` | Review the kit's hooks (asked the first time) |
+| `/hooks` | View and manage lifecycle hooks; whether review is requested the first time is not verified |
 | `/resume`, `/diff`, `/review` | Reopen a saved conversation; show changes; review changes |
 
-The Codex rows come from the Codex 0.164.0 source, and have not been re-checked against the 0.177.4 the kit now installs, because its online docs moved to a site that could not be checked.
+Codex key bindings can be customized. The default bindings and commands above were checked against the Codex 0.177.4 source, except where marked not verified.
 
 ### B8.5 Firstmate
 
