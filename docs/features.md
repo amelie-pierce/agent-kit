@@ -248,7 +248,7 @@ With Figma (question 3) and question 5, the Figma CLI links two skills for the A
 
 ## 10. Shortcuts and commands
 
-Taken from the help or docs of the pinned Herdr, Firstmate and tower versions, the kit's own code for the kit-managed keys, and the official Claude Code and Microsoft docs. The Codex rows still come from Codex CLI 0.164.0 and have not been re-checked against the pinned 0.177.4. The user guide (A8 and B8) has the full tables.
+Taken from the help or docs of the pinned Herdr, Firstmate and tower versions, the kit's own code for the kit-managed keys, and the official Claude Code and Microsoft docs. The user guide has the full tables, including the Codex source-check status in [A8](user-guide.md#a8-shortcuts-and-commands) and [B8](user-guide.md#b8-shortcuts-and-commands).
 
 | Tool | Function | Keys or command | macOS | Linux | Windows (WSL2) |
 | --- | --- | --- | --- | --- | --- |
@@ -267,8 +267,7 @@ Taken from the help or docs of the pinned Herdr, Firstmate and tower versions, t
 | Claude Code | Interrupt; clear draft or rewind; switch mode | `Esc`; `Esc Esc`; `Shift+Tab` | Yes | Yes | Yes |
 | Claude Code | History; new line | `Up` / `Ctrl+R`; `\`+`Enter` or `Ctrl+J` | Yes | Yes | Yes |
 | Claude Code | Fresh conversation; shrink context; quit; help | `/clear`, `/compact`, `/exit`, `/help` | Yes | Yes | Yes |
-| Codex | Call a skill; interrupt; quit | `$name`; `Esc`; `/quit` (or `Ctrl+C` twice) | Yes | Yes | Yes |
-| Codex | New conversation; shrink context; review hooks; shortcut overview | `/new`, `/compact`, `/hooks`, `?` | Yes | Yes | Yes |
+| Codex | Shortcuts and commands | See [A8.4](user-guide.md#a84-codex) or [B8.4](user-guide.md#b84-codex) | Yes | Yes | Yes |
 | Firstmate | Summary, catch-up, away, quiet, save notes, update (Codex: `$`) | `/bearings`, `/ahoy`, `/afk`, `/quiet` (`/quiet off`), `/stow`, `/updatefirstmate` (only when asked) | Yes | Yes | Yes |
 | Kit commands | Start Firstmate; new second mate; help page; Jev on/off | `firstmate`, `fm-mate`, `fm-help`, `fm-jev` | Yes | Yes | Yes (in Ubuntu) |
 | Tower Team tab | Help; select; open / back; pause; back to live; quit | `?`; `Tab` or arrows; `Enter` / `Esc`; `Space`; `g`; `q` | Yes (not confirmed on a real run) | No | Yes (not confirmed on a real run) |
